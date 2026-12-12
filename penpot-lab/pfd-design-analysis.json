@@ -1,0 +1,175 @@
+{
+  "report": {
+    "source": "pfd.penpot",
+    "export_version": 1,
+    "penpot_version": "2.17.2",
+    "generated_at": "2026-11-13T23:54:49.062288Z",
+    "file_id": "671c86ef-9bfa-815b-8008-f08c1df50f09",
+    "file_name": "pfd",
+    "revision": 79,
+    "features": [
+      "fdata/path-data",
+      "design-tokens/v1",
+      "variants/v1",
+      "layout/grid",
+      "components/v2",
+      "fdata/shape-data-type"
+    ],
+    "project_id": "810ad0e0-a021-8047-8008-d6cf00ab9359",
+    "team_id": "810ad0e0-a021-8047-8008-d6cf00a88ec7"
+  },
+  "structure": {
+    "root_objects": 57,
+    "total_objects": 57,
+    "thumbnail_objects": 8,
+    "large_image_objects": 2,
+    "pages": 8,
+    "components": 0,
+    "color_tokens": 0,
+    "typography_tokens": 0,
+    "design_tokens": 0
+  },
+  "pages": [
+    {
+      "id": "3a9616e6-6d5e-8094-8008-f093ffe17d64",
+      "name": "PFD-Main-Day",
+      "index": 1,
+      "object_count": 110,
+      "sub_pages": [
+        "3a9616e6-6d5e-8094-8008-f093ffe23604",
+        "3a9616e6-6d5e-8094-8008-f093ffe2fe3a",
+        "3a9616e6-6d5e-8094-8008-f093ffe2fe3a",
+        "3a9616e6-6d5e-8094-8008-f093ffe34555",
+        "3a9616e6-6d5e-8094-8008-f093ffe34555",
+        "3a9616e6-6d5e-8094-8008-f093ffe4294d",
+        "3a9616e6-6d5e-8094-8008-f093ffe4294d",
+        "671c86ef-9bfa-815b-8008-f08c1df50f0a",
+        "671c86ef-9bfa-815b-8008-f08c1df50f0a"
+      ]
+    },
+    {
+      "id": "3a9616e6-6d5e-8094-8008-f093ffe23604",
+      "name": "PFD-Main-Day variant",
+      "index": 2
+    },
+    {
+      "id": "3a9616e6-6d5e-8094-8008-f093ffe2fe3a",
+      "name": "PFD-Main-Day variant",
+      "index": 3
+    },
+    {
+      "id": "3a9616e6-6d5e-8094-8008-f093ffe2fe3a",
+      "name": "PFD-Main-Day variant",
+      "index": 4
+    },
+    {
+      "id": "3a9616e6-6d5e-8094-8008-f093ffe34555",
+      "name": "PFD-Main-Day variant",
+      "index": 5
+    },
+    {
+      "id": "3a9616e6-6d5e-8094-8008-f093ffe34555",
+      "name": "PFD-Main-Day variant",
+      "index": 6
+    },
+    {
+      "id": "3a9616e6-6d5e-8094-8008-f093ffe4294d",
+      "name": "PFD-Main-Day variant",
+      "index": 7
+    },
+    {
+      "id": "3a9616e6-6d5e-8094-8008-f093ffe4294d",
+      "name": "PFD-Main-Day variant",
+      "index": 8
+    }
+  ],
+  "design_tokens": {
+    "colors": {
+      "directory": "files/671c86ef-9bfa-815b-8008-f08c1df50f09/colors/",
+      "description": "Color palette definitions for the PFD design"
+    },
+    "typographies": {
+      "directory": "files/671c86ef-9bfa-815b-8008-f08c1df50f09/typographies/",
+      "description": "Typography scale and text styles"
+    },
+    "tokens": {
+      "file": "files/671c86ef-9bfa-815b-8008-f08c1df50f09/tokens.json",
+      "size_bytes": 2591,
+      "description": "Design tokens including colors, spacing, sizing, etc."
+    }
+  },
+  "components": {
+    "directory": "files/671c86ef-9bfa-815b-8008-f08c1df50f09/components/",
+    "count": 0,
+    "description": "Reusable component definitions (v2)"
+  },
+  "thumbnails": {
+    "count": 8,
+    "directory": "files/671c86ef-9bfa-815b-8008-f08c1df50f09/thumbnails/",
+    "largest": {
+      "id": "02c70c3a-a154-4ffe-934c-ca5cf76cf95c.png",
+      "size_bytes": 110110
+    },
+    "others": [
+      "10328a98-84a9-42fd-b620-e4d52f495076.png (1180 bytes)",
+      "14a1a094-5f21-43ec-927d-8ea923d9d1b3.png (12219 bytes)",
+      "14b87200-dd0d-4df4-a2b3-e7c752d5e463.png (5963 bytes)",
+      "1c47142c-1020-4694-b6e7-862d9ea03594.png (1294 bytes)",
+      "1e325af2-71da-4a81-8468-fa7891ea4367.png (5383 bytes)",
+      "22a5e707-331c-4036-ae0f-24f173000abe.png (27899 bytes)",
+      "3a7ad182-6210-4244-bf64-2080c6aa01c9.png (8223 bytes)"
+    ]
+  },
+  "objects": {
+    "total": 57,
+    "by_type": {
+      "page_meta": 110,
+      "thumbnail_metadata": 8,
+      "large_image_metadata": 2,
+      "small_metadata": 47
+    },
+    "large_objects": [
+      {
+        "id": "02c70c3a-a154-4ffe-934c-ca5cf76cf95c",
+        "size_bytes": 110110,
+        "type": "thumbnail",
+        "content_type": "image/png"
+      },
+      {
+        "id": "14a1a094-5f21-43ec-927d-8ea923d9d1b3",
+        "size_bytes": 12219,
+        "type": "thumbnail",
+        "content_type": "image/png"
+      },
+      {
+        "id": "22a5e707-331c-4036-ae0f-24f173000abe",
+        "size_bytes": 27899,
+        "type": "thumbnail",
+        "content_type": "image/png"
+      }
+    ]
+  },
+  "design_elements_summary": {
+    "pages": 8,
+    "page_variants": 7,
+    "main_page": "PFD-Main-Day",
+    "total_objects_in_main": 110,
+    "components": 0,
+    "color_tokens": "Defined in colors/ directory",
+    "typography_tokens": "Defined in typographies/ directory",
+    "design_tokens": "Defined in tokens.json (2591 bytes)",
+    "components_v2": true,
+    "layout_grid": true,
+    "variants_v1": true,
+    "design_tokens_v1": true,
+    "path_data": true,
+    "shape_data_type": true
+  },
+  "file_sizes": {
+    "pfd.penpot": 1273248,
+    "manifest.json": 422,
+    "tokens.json": 2591,
+    "page_main": 28536,
+    "total_export": 1273248
+  }
+}
