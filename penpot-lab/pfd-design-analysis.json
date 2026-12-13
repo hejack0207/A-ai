@@ -109,7 +109,23 @@
         "path": "",
         "modified_at": "2026-11-13T14:16:08.143Z",
         "main_instance_id": "3a9616e6-6d5e-8094-8008-f09517e876eb",
-        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555"
+        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555",
+        "category": "Test",
+        "properties": {
+          "type": "generic_test",
+          "variants": [],
+          "overrides_supported": ["visibility", "position", "size"]
+        },
+        "references": {
+          "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555 (PFD-Main-Day variant)",
+          "instances": [
+            {
+              "instance_id": "3a9616e6-6d5e-8094-8008-f09517e876eb",
+              "page": "3a9616e6-6d5e-8094-8008-f093ffe34555",
+              "purpose": "Development verification"
+            }
+          ]
+        }
       },
       {
         "id": "3a9616e6-6d5e-8094-8008-f09532dedbbf",
@@ -117,7 +133,53 @@
         "path": "ADI / ADI",
         "modified_at": "2026-11-13T14:16:38.315Z",
         "main_instance_id": "3a9616e6-6d5e-8094-8008-f09532bbe297",
-        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555"
+        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555",
+        "category": "ADI",
+        "properties": {
+          "type": "attitude_display",
+          "variants": [
+            "Normal",
+            "Degraded (single ADIRU loss)",
+            "Failed (ATT FAIL - red diagonal hatch)",
+            "UnusualAttitude (pitch>30/roll>60, saturation -50%, symbol 1.2x)"
+          ],
+          "overrides_supported": [
+            "pitch_deg", "roll_deg", "yaw_deg",
+            "slip_skid", "fd_pitch_cmd", "fd_roll_cmd",
+            "validity_flags", "symbol_scale", "sky_ground_saturation"
+          ],
+          "ui_spec_refs": [
+            "REQ-3.1.1 (sky radius 280px)",
+            "REQ-3.1.2 (ground radius 280px)",
+            "REQ-3.1.3 (horizon 560px)",
+            "REQ-3.1.4 (pitch scale ±90°)",
+            "REQ-3.1.5 (roll scale ±180°)",
+            "REQ-3.1.7 (aircraft symbol 120px)",
+            "REQ-3.1.8 (FD cross)",
+            "REQ-3.1.11 (UAP saturation/scale)",
+            "REQ-3.1.13 (ATT FAIL red hatch)"
+          ]
+        },
+        "references": {
+          "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555 (PFD-Main-Day variant)",
+          "instances": [
+            {
+              "instance_id": "3a9616e6-6d5e-8094-8008-f09532bbe297",
+              "page": "3a9616e6-6d5e-8094-8008-f093ffe34555",
+              "purpose": "Primary ADI on PFD-Main-Day"
+            },
+            {
+              "instance_id": "potential_reversion",
+              "page": "PFD-Reversion (standby/reversion mode)",
+              "purpose": "Backup attitude display (same component, different position/size)"
+            },
+            {
+              "instance_id": "potential_standby",
+              "page": "Standby Display",
+              "purpose": "Reduced-size attitude indicator"
+            }
+          ]
+        }
       },
       {
         "id": "3a9616e6-6d5e-8094-8008-f095330380d3",
@@ -125,7 +187,50 @@
         "path": "Tape / Tape",
         "modified_at": "2026-11-13T14:16:38.315Z",
         "main_instance_id": "3a9616e6-6d5e-8094-8008-f09532e140d2",
-        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555"
+        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555",
+        "category": "Tape",
+        "properties": {
+          "type": "vertical_tape",
+          "variants": [
+            "Normal",
+            "PLI_Pulse (RED_LOWER < Vs0, opacity 0.5-1.0 @ 1Hz)",
+            "RedUpper_Flash (RED_UPPER > Vmo, opacity 0-1 @ 2Hz)",
+            "VSpeed_Markers (V1/VR/V2 white, Vref/Vls green/amber, Vfe/Vle white)"
+          ],
+          "overrides_supported": [
+            "current_ias_kt", "tas_kt", "mach",
+            "trend_ktps", "trend_color",
+            "speed_bands[6] (upper/lower/color/flash_hz)",
+            "v_speeds (value/label/color/show_flag)",
+            "tape_range_kt (0-400)", "px_per_kt"
+          ],
+          "ui_spec_refs": [
+            "REQ-3.2.1 (tape width 180px)",
+            "REQ-3.2.2 (band colors: red/amber/yellow/green/white + flash)",
+            "REQ-3.2.3 (V-speed positions)",
+            "REQ-3.2.4 (trend vector 10s prediction)"
+          ]
+        },
+        "references": {
+          "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555 (PFD-Main-Day variant)",
+          "instances": [
+            {
+              "instance_id": "3a9616e6-6d5e-8094-8008-f09532e140d2",
+              "page": "3a9616e6-6d5e-8094-8008-f093ffe34555",
+              "purpose": "Primary speed tape (left side)"
+            },
+            {
+              "instance_id": "potential_reversion",
+              "page": "PFD-Reversion",
+              "purpose": "Combined layout speed tape"
+            },
+            {
+              "instance_id": "potential_standby",
+              "page": "Standby Display",
+              "purpose": "Simplified speed tape"
+            }
+          ]
+        }
       },
       {
         "id": "3a9616e6-6d5e-8094-8008-f09533241bbb",
@@ -133,7 +238,51 @@
         "path": "Tape / Tape",
         "modified_at": "2026-11-13T14:16:38.315Z",
         "main_instance_id": "3a9616e6-6d5e-8094-8008-f0953305faa9",
-        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555"
+        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555",
+        "category": "Tape",
+        "properties": {
+          "type": "vertical_tape",
+          "variants": [
+            "Normal (smooth scroll 50ms interp, ±5000ft range)",
+            "Deviation_900ft (SEL ALT amber flash 1Hz)",
+            "Deviation_300ft_VS (SEL ALT red flash 2Hz + VS red arc + ALTITUDE aural)",
+            "DH_Approach (DH green flash 1Hz + MINIMUMS aural)",
+            "DH_Crossing (DH red flash 2Hz + DECIDE aural)"
+          ],
+          "overrides_supported": [
+            "baro_alt_ft", "radio_alt_ft", "sel_alt_ft",
+            "vs_fpm", "dh_ft", "mda_ft",
+            "baro_setting_hpa", "alert_flags (bit0-3)",
+            "scroll_pos", "tape_range_ft (±5000ft)"
+          ],
+          "ui_spec_refs": [
+            "REQ-3.3.2 (tape elements, ±5000ft, 50ms interp)",
+            "REQ-3.3.3 (SEL ALT cyan)",
+            "REQ-3.3.4 (DH amber)",
+            "REQ-3.3.5 (MDA white)",
+            "REQ-3.3.6 (radio alt green)",
+            "REQ-3.3.7 (VS pointer)",
+            "REQ-3.3.9 (deviation >900ft)",
+            "REQ-3.3.10 (deviation >300ft + VS toward)",
+            "REQ-3.3.11 (DH approach MINIMUMS)",
+            "REQ-3.3.12 (DH crossing DECIDE)"
+          ]
+        },
+        "references": {
+          "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555 (PFD-Main-Day variant)",
+          "instances": [
+            {
+              "instance_id": "3a9616e6-6d5e-8094-8008-f0953305faa9",
+              "page": "3a9616e6-6d5e-8094-8008-f093ffe34555",
+              "purpose": "Primary altitude tape (right side)"
+            },
+            {
+              "instance_id": "potential_reversion",
+              "page": "PFD-Reversion",
+              "purpose": "Combined layout altitude tape"
+            }
+          ]
+        }
       },
       {
         "id": "3a9616e6-6d5e-8094-8008-f095335023e1",
@@ -141,7 +290,46 @@
         "path": "Tape / Tape",
         "modified_at": "2026-11-13T14:16:38.315Z",
         "main_instance_id": "3a9616e6-6d5e-8094-8008-f095332751e5",
-        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555"
+        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555",
+        "category": "Tape",
+        "properties": {
+          "type": "heading_arc",
+          "variants": [
+            "ARC (default, ±60° arc view)",
+            "PLAN (full 360°, north-up/track-up)",
+            "ROSE_VOR/ROSE_ILS (VOR/ILS mode)"
+          ],
+          "overrides_supported": [
+            "current_hdg_deg", "sel_hdg_deg", "fpl_hdg_deg",
+            "vor_ils_1_deg", "vor_ils_2_deg",
+            "hcdi_dots", "wind_vector (mag/deg)",
+            "track_vector (mag/deg)", "mode (ARC/PLAN)"
+          ],
+          "ui_spec_refs": [
+            "REQ-3.4.1 (arc view ±60°)",
+            "REQ-3.4.3 (SEL HDG cyan)",
+            "REQ-3.4.4 (FPL HDG white)",
+            "REQ-3.4.5 (VOR/ILS pointers)",
+            "REQ-3.4.6 (HCDI ±160 dots)",
+            "REQ-3.4.7 (wind vector)",
+            "REQ-3.4.8 (track vector)"
+          ]
+        },
+        "references": {
+          "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555 (PFD-Main-Day variant)",
+          "instances": [
+            {
+              "instance_id": "3a9616e6-6d5e-8094-8008-f095332751e5",
+              "page": "3a9616e6-6d5e-8094-8008-f093ffe34555",
+              "purpose": "Primary heading arc (bottom)"
+            },
+            {
+              "instance_id": "nd_instance",
+              "page": "ND Page (ROSE_NAV/ROSE_VOR/ROSE_ILS/PLAN/MAP)",
+              "purpose": "Heading on Navigation Display"
+            }
+          ]
+        }
       },
       {
         "id": "3a9616e6-6d5e-8094-8008-f09533708641",
@@ -149,7 +337,42 @@
         "path": "FMA / FMA",
         "modified_at": "2026-11-13T14:16:38.315Z",
         "main_instance_id": "3a9616e6-6d5e-8094-8008-f0953352949e",
-        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555"
+        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555",
+        "category": "FMA",
+        "properties": {
+          "type": "fma_matrix",
+          "variants": [
+            "ARMED (white text, cyan background pulse 1Hz 5s)",
+            "CAPTURE (cyan flash 1Hz → green steady, armed→capture≤500ms)",
+            "ACTIVE (green steady)",
+            "DEGRADED (amber flash 1Hz)",
+            "FAILED (red frame 1s → amber flash 2Hz)"
+          ],
+          "overrides_supported": [
+            "modes[5][3] (LATERAL/VERTICAL/THRUST/APPROACH/LAND × 3 rows)",
+            "per_cell: text, color, flash_hz, background_color, animation_state",
+            "sequence_counter"
+          ],
+          "ui_spec_refs": [
+            "REQ-3.5.1 (3×5 matrix)",
+            "REQ-3.5.2 (color semantics: green/white/cyan/amber/red)",
+            "REQ-3.5.3 (capture flash 500ms, armed→capture≤500ms, capture→active≤1s, total≤1.5s)",
+            "REQ-3.5.4 (degraded flash)",
+            "REQ-3.5.5 (failed red frame)",
+            "REQ-3.5.7-10 (animations: slide-in, pulse, fade-out, red-frame)",
+            "REQ-3.1.15 (long-press >300ms → AFDS detail popup)"
+          ]
+        },
+        "references": {
+          "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555 (PFD-Main-Day variant)",
+          "instances": [
+            {
+              "instance_id": "3a9616e6-6d5e-8094-8008-f0953352949e",
+              "page": "3a9616e6-6d5e-8094-8008-f093ffe34555",
+              "purpose": "Primary FMA (top of PFD)"
+            }
+          ]
+        }
       },
       {
         "id": "3a9616e6-6d5e-8094-8008-f0953391efd3",
@@ -157,7 +380,43 @@
         "path": "Alert / Alert",
         "modified_at": "2026-11-13T14:16:38.315Z",
         "main_instance_id": "3a9616e6-6d5e-8094-8008-f0953372ec6f",
-        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555"
+        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555",
+        "category": "Alert",
+        "properties": {
+          "type": "alert_visual",
+          "priority": "WARNING",
+          "variants": [
+            "RA_Active (red square 24x24px + vertical arrow + VS red no-fly arc)",
+            "RA_Clear (restore previous ND mode in 500ms)"
+          ],
+          "overrides_supported": [
+            "ra_target (relative bearing, range, altitude)",
+            "vertical_speed_command (fpm)",
+            "no_fly_arc (start/end angle)",
+            "aural_code (TCAS_CLIMB=0x07, TCAS_DESCEND=0x08)"
+          ],
+          "ui_spec_refs": [
+            "REQ-4.2.1 (TCAS RA preemption to ROSE_NAV 10NM within 200ms)",
+            "REQ-4.3.8 (RA symbol: red square 24x24px + vertical arrow)",
+            "REQ-6.2.2 (VS tape red no-fly arc)",
+            "REQ-6.2.3 (TCAS aural: CLIMB/DESCEND)"
+          ]
+        },
+        "references": {
+          "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555 (PFD-Main-Day variant)",
+          "instances": [
+            {
+              "instance_id": "3a9616e6-6d5e-8094-8008-f0953372ec6f",
+              "page": "3a9616e6-6d5e-8094-8008-f093ffe34555",
+              "purpose": "TCAS RA alert on PFD (modal + ND preemption)"
+            },
+            {
+              "instance_id": "nd_ra_symbol",
+              "page": "ND Page (ROSE_NAV forced)",
+              "purpose": "RA target symbol on Navigation Display"
+            }
+          ]
+        }
       },
       {
         "id": "3a9616e6-6d5e-8094-8008-f09533b29ac9",
@@ -165,7 +424,36 @@
         "path": "Alert / Alert",
         "modified_at": "2026-11-13T14:16:38.315Z",
         "main_instance_id": "3a9616e6-6d5e-8094-8008-f09533943ff9",
-        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555"
+        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555",
+        "category": "Alert",
+        "properties": {
+          "type": "alert_visual",
+          "priority": "CAUTION/WARNING",
+          "variants": [
+            "CAUTION (amber fill + TERRAIN text + TERRAIN TERRAIN aural)",
+            "WARNING (red fill + TERRAIN + PULL UP text + PULL UP aural)",
+            "PULL_UP (discrete output for autopilot disconnect)"
+          ],
+          "overrides_supported": [
+            "threat_level (NONE/CAUTION/WARNING/PULL_UP)",
+            "terrain_alt_ft", "aircraft_alt_ft",
+            "aural_code (TERRAIN=0x09)"
+          ],
+          "ui_spec_refs": [
+            "REQ-6.2.3 (CAUTION amber + TERRAIN aural @ terrain>ac+1000ft)",
+            "REQ-6.2.4 (WARNING red + PULL UP aural @ terrain>ac+2000ft)"
+          ]
+        },
+        "references": {
+          "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555 (PFD-Main-Day variant)",
+          "instances": [
+            {
+              "instance_id": "3a9616e6-6d5e-8094-8008-f09533943ff9",
+              "page": "3a9616e6-6d5e-8094-8008-f093ffe34555",
+              "purpose": "TAWS alert on PFD"
+            }
+          ]
+        }
       },
       {
         "id": "3a9616e6-6d5e-8094-8008-f09533d24ff6",
@@ -173,7 +461,35 @@
         "path": "Alert / Alert",
         "modified_at": "2026-11-13T14:16:38.315Z",
         "main_instance_id": "3a9616e6-6d5e-8094-8008-f09533b4f9e2",
-        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555"
+        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555",
+        "category": "Alert",
+        "properties": {
+          "type": "alert_visual",
+          "priority": "CAUTION/WARNING",
+          "variants": [
+            "CAUTION (amber WINDSHEAR AHEAD + aural)",
+            "WARNING (red WINDSHEAR + TO/GA prompt + WINDSHEAR×3 aural)"
+          ],
+          "overrides_supported": [
+            "threat_level (NONE/CAUTION/WARNING)",
+            "predictive/reactive flag",
+            "aural_code (WINDSHEAR_AHEAD=0x0A, WINDSHEAR=0x02)"
+          ],
+          "ui_spec_refs": [
+            "REQ-6.2.6 (CAUTION amber + aural predictive)",
+            "REQ-6.2.7 (WARNING red + TO/GA + aural reactive)"
+          ]
+        },
+        "references": {
+          "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555 (PFD-Main-Day variant)",
+          "instances": [
+            {
+              "instance_id": "3a9616e6-6d5e-8094-8008-f09533b4f9e2",
+              "page": "3a9616e6-6d5e-8094-8008-f093ffe34555",
+              "purpose": "WindShear alert on PFD"
+            }
+          ]
+        }
       },
       {
         "id": "3a9616e6-6d5e-8094-8008-f09533f0b958",
@@ -181,7 +497,41 @@
         "path": "Alert / Alert",
         "modified_at": "2026-11-13T14:16:38.315Z",
         "main_instance_id": "3a9616e6-6d5e-8094-8008-f09533d48911",
-        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555"
+        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555",
+        "category": "Alert",
+        "properties": {
+          "type": "alert_modal",
+          "priority": "WARNING",
+          "variants": [
+            "STALL_ACTIVE (full-screen red border flash 2Hz + modal STALL + PUSH FORWARD + THRUST MAX + stick shaker 5Hz + STALL STALL aural)",
+            "STALL_RECOVERING (AOA < threshold-5deg AND IAS > Vls+10kt AND VS>0 for 3s)"
+          ],
+          "overrides_supported": [
+            "trigger_source (AOA_path / PLI_path)",
+            "aoa_deg", "aoa_threshold_deg",
+            "ias_kt", "vls_kt", "vs_fpm",
+            "stick_shaker_hz (5Hz)", "aural_code (STALL=0x01)"
+          ],
+          "ui_spec_refs": [
+            "REQ-6.2.1 (red border 2Hz, STALL modal, PUSH FORWARD, THRUST MAX, stick shaker 5Hz, STALL STALL aural)",
+            "REQ-6.2.2 (trigger: AOA>threshold-2deg OR IAS<Vls+3kt & VS<-500)"
+          ]
+        },
+        "references": {
+          "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555 (PFD-Main-Day variant)",
+          "instances": [
+            {
+              "instance_id": "3a9616e6-6d5e-8094-8008-f09533d48911",
+              "page": "3a9616e6-6d5e-8094-8008-f093ffe34555",
+              "purpose": "Stall warning modal on PFD"
+            },
+            {
+              "instance_id": "speed_tape_pli",
+              "page": "SpeedTape component (PLI pulse sync)",
+              "purpose": "PLI (RED_LOWER) pulse 1Hz synchronized with stall warning"
+            }
+          ]
+        }
       }
     ]
   },
