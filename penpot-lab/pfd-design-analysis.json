@@ -24,7 +24,7 @@
     "thumbnail_objects": 8,
     "large_image_objects": 2,
     "pages": 8,
-    "components": 0,
+    "components": 10,
     "color_tokens": 0,
     "typography_tokens": 0,
     "design_tokens": 0
@@ -100,8 +100,90 @@
   },
   "components": {
     "directory": "files/671c86ef-9bfa-815b-8008-f08c1df50f09/components/",
-    "count": 0,
-    "description": "Reusable component definitions (v2)"
+    "count": 10,
+    "description": "Reusable component definitions (v2)",
+    "list": [
+      {
+        "id": "3a9616e6-6d5e-8094-8008-f095180095b6",
+        "name": "Test-Component-2",
+        "path": "",
+        "modified_at": "2026-11-13T14:16:08.143Z",
+        "main_instance_id": "3a9616e6-6d5e-8094-8008-f09517e876eb",
+        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555"
+      },
+      {
+        "id": "3a9616e6-6d5e-8094-8008-f09532dedbbf",
+        "name": "AttitudeIndicator",
+        "path": "ADI / ADI",
+        "modified_at": "2026-11-13T14:16:38.315Z",
+        "main_instance_id": "3a9616e6-6d5e-8094-8008-f09532bbe297",
+        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555"
+      },
+      {
+        "id": "3a9616e6-6d5e-8094-8008-f095330380d3",
+        "name": "SpeedTape",
+        "path": "Tape / Tape",
+        "modified_at": "2026-11-13T14:16:38.315Z",
+        "main_instance_id": "3a9616e6-6d5e-8094-8008-f09532e140d2",
+        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555"
+      },
+      {
+        "id": "3a9616e6-6d5e-8094-8008-f09533241bbb",
+        "name": "AltitudeTape",
+        "path": "Tape / Tape",
+        "modified_at": "2026-11-13T14:16:38.315Z",
+        "main_instance_id": "3a9616e6-6d5e-8094-8008-f0953305faa9",
+        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555"
+      },
+      {
+        "id": "3a9616e6-6d5e-8094-8008-f095335023e1",
+        "name": "HeadingTape",
+        "path": "Tape / Tape",
+        "modified_at": "2026-11-13T14:16:38.315Z",
+        "main_instance_id": "3a9616e6-6d5e-8094-8008-f095332751e5",
+        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555"
+      },
+      {
+        "id": "3a9616e6-6d5e-8094-8008-f09533708641",
+        "name": "ModeAnnunciator",
+        "path": "FMA / FMA",
+        "modified_at": "2026-11-13T14:16:38.315Z",
+        "main_instance_id": "3a9616e6-6d5e-8094-8008-f0953352949e",
+        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555"
+      },
+      {
+        "id": "3a9616e6-6d5e-8094-8008-f0953391efd3",
+        "name": "TCAS-RA",
+        "path": "Alert / Alert",
+        "modified_at": "2026-11-13T14:16:38.315Z",
+        "main_instance_id": "3a9616e6-6d5e-8094-8008-f0953372ec6f",
+        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555"
+      },
+      {
+        "id": "3a9616e6-6d5e-8094-8008-f09533b29ac9",
+        "name": "TAWS",
+        "path": "Alert / Alert",
+        "modified_at": "2026-11-13T14:16:38.315Z",
+        "main_instance_id": "3a9616e6-6d5e-8094-8008-f09533943ff9",
+        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555"
+      },
+      {
+        "id": "3a9616e6-6d5e-8094-8008-f09533d24ff6",
+        "name": "WindShear",
+        "path": "Alert / Alert",
+        "modified_at": "2026-11-13T14:16:38.315Z",
+        "main_instance_id": "3a9616e6-6d5e-8094-8008-f09533b4f9e2",
+        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555"
+      },
+      {
+        "id": "3a9616e6-6d5e-8094-8008-f09533f0b958",
+        "name": "Stall",
+        "path": "Alert / Alert",
+        "modified_at": "2026-11-13T14:16:38.315Z",
+        "main_instance_id": "3a9616e6-6d5e-8094-8008-f09533d48911",
+        "main_instance_page": "3a9616e6-6d5e-8094-8008-f093ffe34555"
+      }
+    ]
   },
   "thumbnails": {
     "count": 8,
@@ -154,7 +236,14 @@
     "page_variants": 7,
     "main_page": "PFD-Main-Day",
     "total_objects_in_main": 110,
-    "components": 0,
+    "components": 10,
+    "component_categories": {
+      "ADI": 1,
+      "Tape": 3,
+      "FMA": 1,
+      "Alert": 4,
+      "Test": 1
+    },
     "color_tokens": "Defined in colors/ directory",
     "typography_tokens": "Defined in typographies/ directory",
     "design_tokens": "Defined in tokens.json (2591 bytes)",
