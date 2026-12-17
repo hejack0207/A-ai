@@ -1,0 +1,5 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Resistor_SMD")(type "KiCad")(uri "/nix/store/fi3c0gahi86cf1rij99grz062ig1sm2r-kicad-footprints-9969403365/share/kicad/footprints/Resistor_SMD.pretty")(options "")(descr ""))
+  (lib (name "LED_SMD")(type "KiCad")(uri "/nix/store/fi3c0gahi86cf1rij99grz062ig1sm2r-kicad-footprints-9969403365/share/kicad/footprints/LED_SMD.pretty")(options "")(descr ""))
+)

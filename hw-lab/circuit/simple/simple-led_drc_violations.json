@@ -1,0 +1,39 @@
+{
+  "board": "/home/he/ai/hw-lab/circuit/simple/simple-led.kicad_pcb",
+  "timestamp": "2026-12-18T06:41:02",
+  "total_violations": 1,
+  "violation_counts": {
+    "isolated_copper": 1
+  },
+  "severity_counts": {
+    "error": 0,
+    "warning": 1,
+    "info": 0
+  },
+  "category_counts": {
+    "violations": 1
+  },
+  "violations": [
+    {
+      "type": "isolated_copper",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Isolated copper fill",
+      "location": {
+        "x": -0.05,
+        "y": -0.05,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Zone [unconnected-(D1-K-Pad1)] on B.Cu, priority 0",
+          "uuid": "26dde583-b6dc-4324-bd32-93eafd1303a7",
+          "pos": {
+            "x": -0.05,
+            "y": -0.05
+          }
+        }
+      ]
+    }
+  ]
+}

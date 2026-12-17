@@ -1,787 +1,1795 @@
-{
-    "components": [
-        {
-            "fields": {
-                "Reference": "U1",
-                "Value": "ESP32-WROOM-32E",
-                "Footprint": "RF_Module:ESP32-WROOM-32E",
-                "Datasheet": "https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf",
-                "MPN": "ESP32-WROOM-32E",
-                "LCSC": "C2880600"
-            },
-            "lib_id": "ESP32-WROOM-32E",
-            "lib_source": "local",
-            "properties": {
-                "exclude_from_bom": false,
-                "exclude_from_board": false,
-                "do_not_populate": false
-            },
-            "unit": 1,
-            "uuid": "esp32-uuid-001"
-        },
-        {
-            "fields": {
-                "Reference": "U2",
-                "Value": "AP2112K-3.3TRG1",
-                "Footprint": "Package_TO_SOT_SMD:SOT-23-5",
-                "Datasheet": "https://www.diodes.com/assets/Datasheets/AP2112.pdf",
-                "MPN": "AP2112K-3.3TRG1",
-                "LCSC": "C179454"
-            },
-            "lib_id": "AP2112K-3.3",
-            "lib_source": "local",
-            "properties": {
-                "exclude_from_bom": false,
-                "exclude_from_board": false,
-                "do_not_populate": false
-            },
-            "unit": 1,
-            "uuid": "ldo-uuid-002"
-        },
-        {
-            "fields": {
-                "Reference": "C1",
-                "Value": "10uF",
-                "Footprint": "Capacitor_SMD:C_0603_1608Metric",
-                "Datasheet": "",
-                "MPN": "CL10A106MQ8NRNC",
-                "LCSC": "C17622"
-            },
-            "lib_id": "C_10uF",
-            "lib_source": "local",
-            "properties": {
-                "exclude_from_bom": false,
-                "exclude_from_board": false,
-                "do_not_populate": false
-            },
-            "unit": 1,
-            "uuid": "cap-uuid-003"
-        },
-        {
-            "fields": {
-                "Reference": "C2",
-                "Value": "10uF",
-                "Footprint": "Capacitor_SMD:C_0603_1608Metric",
-                "Datasheet": "",
-                "MPN": "CL10A106MQ8NRNC",
-                "LCSC": "C17622"
-            },
-            "lib_id": "C_10uF",
-            "lib_source": "local",
-            "properties": {
-                "exclude_from_bom": false,
-                "exclude_from_board": false,
-                "do_not_populate": false
-            },
-            "unit": 1,
-            "uuid": "cap-uuid-004"
-        },
-        {
-            "fields": {
-                "Reference": "C3",
-                "Value": "100nF",
-                "Footprint": "Capacitor_SMD:C_0402_1005Metric",
-                "Datasheet": "",
-                "MPN": "CL05B104KP5NNNC",
-                "LCSC": "C15310"
-            },
-            "lib_id": "C_100nF",
-            "lib_source": "local",
-            "properties": {
-                "exclude_from_bom": false,
-                "exclude_from_board": false,
-                "do_not_populate": false
-            },
-            "unit": 1,
-            "uuid": "cap-uuid-005"
-        },
-        {
-            "fields": {
-                "Reference": "C4",
-                "Value": "100nF",
-                "Footprint": "Capacitor_SMD:C_0402_1005Metric",
-                "Datasheet": "",
-                "MPN": "CL05B104KP5NNNC",
-                "LCSC": "C15310"
-            },
-            "lib_id": "C_100nF",
-            "lib_source": "local",
-            "properties": {
-                "exclude_from_bom": false,
-                "exclude_from_board": false,
-                "do_not_populate": false
-            },
-            "unit": 1,
-            "uuid": "cap-uuid-006"
-        },
-        {
-            "fields": {
-                "Reference": "C5",
-                "Value": "100nF",
-                "Footprint": "Capacitor_SMD:C_0402_1005Metric",
-                "Datasheet": "",
-                "MPN": "CL05B104KP5NNNC",
-                "LCSC": "C15310"
-            },
-            "lib_id": "C_100nF",
-            "lib_source": "local",
-            "properties": {
-                "exclude_from_bom": false,
-                "exclude_from_board": false,
-                "do_not_populate": false
-            },
-            "unit": 1,
-            "uuid": "cap-uuid-007"
-        },
-        {
-            "fields": {
-                "Reference": "C6",
-                "Value": "100nF",
-                "Footprint": "Capacitor_SMD:C_0402_1005Metric",
-                "Datasheet": "",
-                "MPN": "CL05B104KP5NNNC",
-                "LCSC": "C15310"
-            },
-            "lib_id": "C_100nF",
-            "lib_source": "local",
-            "properties": {
-                "exclude_from_bom": false,
-                "exclude_from_board": false,
-                "do_not_populate": false
-            },
-            "unit": 1,
-            "uuid": "cap-uuid-008"
-        },
-        {
-            "fields": {
-                "Reference": "C7",
-                "Value": "100nF",
-                "Footprint": "Capacitor_SMD:C_0402_1005Metric",
-                "Datasheet": "",
-                "MPN": "CL05B104KP5NNNC",
-                "LCSC": "C15310"
-            },
-            "lib_id": "C_100nF",
-            "lib_source": "local",
-            "properties": {
-                "exclude_from_bom": false,
-                "exclude_from_board": false,
-                "do_not_populate": false
-            },
-            "unit": 1,
-            "uuid": "cap-uuid-009"
-        },
-        {
-            "fields": {
-                "Reference": "R1",
-                "Value": "10k",
-                "Footprint": "Resistor_SMD:R_0402_1005Metric",
-                "Datasheet": "",
-                "MPN": "RC0402FR-0710KL",
-                "LCSC": "C18855"
-            },
-            "lib_id": "R_10k",
-            "lib_source": "local",
-            "properties": {
-                "exclude_from_bom": false,
-                "exclude_from_board": false,
-                "do_not_populate": false
-            },
-            "unit": 1,
-            "uuid": "res-uuid-010"
-        },
-        {
-            "fields": {
-                "Reference": "R2",
-                "Value": "10k",
-                "Footprint": "Resistor_SMD:R_0402_1005Metric",
-                "Datasheet": "",
-                "MPN": "RC0402FR-0710KL",
-                "LCSC": "C18855"
-            },
-            "lib_id": "R_10k",
-            "lib_source": "local",
-            "properties": {
-                "exclude_from_bom": false,
-                "exclude_from_board": false,
-                "do_not_populate": false
-            },
-            "unit": 1,
-            "uuid": "res-uuid-011"
-        },
-        {
-            "fields": {
-                "Reference": "R3",
-                "Value": "4.7k",
-                "Footprint": "Resistor_SMD:R_0402_1005Metric",
-                "Datasheet": "",
-                "MPN": "RC0402FR-074K7L",
-                "LCSC": "C18854"
-            },
-            "lib_id": "R_4.7k",
-            "lib_source": "local",
-            "properties": {
-                "exclude_from_bom": false,
-                "exclude_from_board": false,
-                "do_not_populate": false
-            },
-            "unit": 1,
-            "uuid": "res-uuid-012"
-        },
-        {
-            "fields": {
-                "Reference": "R4",
-                "Value": "4.7k",
-                "Footprint": "Resistor_SMD:R_0402_1005Metric",
-                "Datasheet": "",
-                "MPN": "RC0402FR-074K7L",
-                "LCSC": "C18854"
-            },
-            "lib_id": "R_4.7k",
-            "lib_source": "local",
-            "properties": {
-                "exclude_from_bom": false,
-                "exclude_from_board": false,
-                "do_not_populate": false
-            },
-            "unit": 1,
-            "uuid": "res-uuid-013"
-        },
-        {
-            "fields": {
-                "Reference": "R5",
-                "Value": "0",
-                "Footprint": "Resistor_SMD:R_0402_1005Metric",
-                "Datasheet": "",
-                "MPN": "RC0402JR-070RL",
-                "LCSC": "C18848"
-            },
-            "lib_id": "R_0",
-            "lib_source": "local",
-            "properties": {
-                "exclude_from_bom": false,
-                "exclude_from_board": false,
-                "do_not_populate": false
-            },
-            "unit": 1,
-            "uuid": "res-uuid-014"
-        },
-        {
-            "fields": {
-                "Reference": "D1",
-                "Value": "SS14",
-                "Footprint": "Diode_SMD:D_SOD-123",
-                "Datasheet": "https://www.vishay.com/docs/88522/ss14.pdf",
-                "MPN": "SS14",
-                "LCSC": "C84634"
-            },
-            "lib_id": "SS14",
-            "lib_source": "local",
-            "properties": {
-                "exclude_from_bom": false,
-                "exclude_from_board": false,
-                "do_not_populate": false
-            },
-            "unit": 1,
-            "uuid": "dio-uuid-015"
-        },
-        {
-            "fields": {
-                "Reference": "J1",
-                "Value": "USB_C_Receptacle_USB2.0",
-                "Footprint": "Connector_USB:USB_C_Receptacle_USB2.0_16P",
-                "Datasheet": "",
-                "MPN": "TYPE-C-31-M-12",
-                "LCSC": "C2882472"
-            },
-            "lib_id": "USB_C_Receptacle",
-            "lib_source": "local",
-            "properties": {
-                "exclude_from_bom": false,
-                "exclude_from_board": false,
-                "do_not_populate": false
-            },
-            "unit": 1,
-            "uuid": "conn-uuid-016"
-        },
-        {
-            "fields": {
-                "Reference": "J2",
-                "Value": "PinHeader_2x05_P2.54mm",
-                "Footprint": "Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical",
-                "Datasheet": "",
-                "MPN": "2510-6002UB",
-                "LCSC": "C149893"
-            },
-            "lib_id": "PinHeader_2x05",
-            "lib_source": "local",
-            "properties": {
-                "exclude_from_bom": false,
-                "exclude_from_board": false,
-                "do_not_populate": false
-            },
-            "unit": 1,
-            "uuid": "conn-uuid-017"
-        },
-        {
-            "fields": {
-                "Reference": "J3",
-                "Value": "PinHeader_1x06_P2.54mm",
-                "Footprint": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical",
-                "Datasheet": "",
-                "MPN": "2510-6002UB",
-                "LCSC": "C149893"
-            },
-            "lib_id": "PinHeader_1x06",
-            "lib_source": "local",
-            "properties": {
-                "exclude_from_bom": false,
-                "exclude_from_board": false,
-                "do_not_populate": false
-            },
-            "unit": 1,
-            "uuid": "conn-uuid-018"
-        },
-        {
-            "fields": {
-                "Reference": "SW1",
-                "Value": "Reset_Button",
-                "Footprint": "Button_Switch_SMD:SW_SPST_6x6mm",
-                "Datasheet": "",
-                "MPN": "SKRPAFE010",
-                "LCSC": "C117352"
-            },
-            "lib_id": "Reset_Button",
-            "lib_source": "local",
-            "properties": {
-                "exclude_from_bom": false,
-                "exclude_from_board": false,
-                "do_not_populate": false
-            },
-            "unit": 1,
-            "uuid": "btn-uuid-019"
-        },
-        {
-            "fields": {
-                "Reference": "SW2",
-                "Value": "Boot_Button",
-                "Footprint": "Button_Switch_SMD:SW_SPST_6x6mm",
-                "Datasheet": "",
-                "MPN": "SKRPAFE010",
-                "LCSC": "C117352"
-            },
-            "lib_id": "Boot_Button",
-            "lib_source": "local",
-            "properties": {
-                "exclude_from_bom": false,
-                "exclude_from_board": false,
-                "do_not_populate": false
-            },
-            "unit": 1,
-            "uuid": "btn-uuid-020"
-        },
-        {
-            "fields": {
-                "Reference": "LED1",
-                "Value": "LED_0603_Blue",
-                "Footprint": "LED_SMD:LED_0603_1608Metric",
-                "Datasheet": "",
-                "MPN": "LTST-C170TBKT",
-                "LCSC": "C79630"
-            },
-            "lib_id": "LED_Blue",
-            "lib_source": "local",
-            "properties": {
-                "exclude_from_bom": false,
-                "exclude_from_board": false,
-                "do_not_populate": false
-            },
-            "unit": 1,
-            "uuid": "led-uuid-021"
-        },
-        {
-            "fields": {
-                "Reference": "LED2",
-                "Value": "LED_0603_Red",
-                "Footprint": "LED_SMD:LED_0603_1608Metric",
-                "Datasheet": "",
-                "MPN": "LTST-C170CKT",
-                "LCSC": "C79624"
-            },
-            "lib_id": "LED_Red",
-            "lib_source": "local",
-            "properties": {
-                "exclude_from_bom": false,
-                "exclude_from_board": false,
-                "do_not_populate": false
-            },
-            "unit": 1,
-            "uuid": "led-uuid-022"
-        },
-        {
-            "fields": {
-                "Reference": "Y1",
-                "Value": "40MHz",
-                "Footprint": "Crystal:Crystal_SMD_3225_4Pin",
-                "Datasheet": "",
-                "MPN": "FA-238A 40MHz",
-                "LCSC": "C153671"
-            },
-            "lib_id": "Crystal_40MHz",
-            "lib_source": "local",
-            "properties": {
-                "exclude_from_bom": false,
-                "exclude_from_board": false,
-                "do_not_populate": false
-            },
-            "unit": 1,
-            "uuid": "xtal-uuid-023"
-        },
-        {
-            "fields": {
-                "Reference": "U3",
-                "Value": "CH340C",
-                "Footprint": "Package_SO:SSOP-16_150mil",
-                "Datasheet": "http://www.wch.cn/downloads/CH340DS1_PDF.html",
-                "MPN": "CH340C",
-                "LCSC": "C133097"
-            },
-            "lib_id": "CH340C",
-            "lib_source": "local",
-            "properties": {
-                "exclude_from_bom": false,
-                "exclude_from_board": false,
-                "do_not_populate": false
-            },
-            "unit": 1,
-            "uuid": "uart-uuid-024"
-        },
-        {
-            "fields": {
-                "Reference": "C8",
-                "Value": "100nF",
-                "Footprint": "Capacitor_SMD:C_0402_1005Metric",
-                "Datasheet": "",
-                "MPN": "CL05B104KP5NNNC",
-                "LCSC": "C15310"
-            },
-            "lib_id": "C_100nF",
-            "lib_source": "local",
-            "properties": {
-                "exclude_from_bom": false,
-                "exclude_from_board": false,
-                "do_not_populate": false
-            },
-            "unit": 1,
-            "uuid": "cap-uuid-025"
-        },
-        {
-            "fields": {
-                "Reference": "C9",
-                "Value": "100nF",
-                "Footprint": "Capacitor_SMD:C_0402_1005Metric",
-                "Datasheet": "",
-                "MPN": "CL05B104KP5NNNC",
-                "LCSC": "C15310"
-            },
-            "lib_id": "C_100nF",
-            "lib_source": "local",
-            "properties": {
-                "exclude_from_bom": false,
-                "exclude_from_board": false,
-                "do_not_populate": false
-            },
-            "unit": 1,
-            "uuid": "cap-uuid-026"
-        }
-    ],
-    "lib_symbols": [
-        {
-            "name": "ESP32-WROOM-32E",
-            "pins": [
-                {"name": "EN", "number": "1", "type": "input"},
-                {"name": "VP", "number": "2", "type": "input"},
-                {"name": "VN", "number": "3", "type": "input"},
-                {"name": "IO34", "number": "4", "type": "bidirectional"},
-                {"name": "IO35", "number": "5", "type": "bidirectional"},
-                {"name": "IO32", "number": "6", "type": "bidirectional"},
-                {"name": "IO33", "number": "7", "type": "bidirectional"},
-                {"name": "IO25", "number": "8", "type": "bidirectional"},
-                {"name": "IO26", "number": "9", "type": "bidirectional"},
-                {"name": "IO27", "number": "10", "type": "bidirectional"},
-                {"name": "IO14", "number": "11", "type": "bidirectional"},
-                {"name": "IO12", "number": "12", "type": "bidirectional"},
-                {"name": "GND", "number": "13", "type": "power_in"},
-                {"name": "IO13", "number": "14", "type": "bidirectional"},
-                {"name": "SHD/SD2", "number": "15", "type": "bidirectional"},
-                {"name": "SWP/SD3", "number": "16", "type": "bidirectional"},
-                {"name": "SCK/CLK", "number": "17", "type": "bidirectional"},
-                {"name": "SD1", "number": "18", "type": "bidirectional"},
-                {"name": "SD0", "number": "19", "type": "bidirectional"},
-                {"name": "CMD", "number": "20", "type": "bidirectional"},
-                {"name": "IO2", "number": "21", "type": "bidirectional"},
-                {"name": "IO0", "number": "22", "type": "bidirectional"},
-                {"name": "IO4", "number": "23", "type": "bidirectional"},
-                {"name": "IO16", "number": "24", "type": "bidirectional"},
-                {"name": "IO17", "number": "25", "type": "bidirectional"},
-                {"name": "IO5", "number": "26", "type": "bidirectional"},
-                {"name": "IO18", "number": "27", "type": "bidirectional"},
-                {"name": "IO19", "number": "28", "type": "bidirectional"},
-                {"name": "IO21", "number": "29", "type": "bidirectional"},
-                {"name": "RXD0", "number": "30", "type": "input"},
-                {"name": "TXD0", "number": "31", "type": "output"},
-                {"name": "IO22", "number": "32", "type": "bidirectional"},
-                {"name": "IO23", "number": "33", "type": "bidirectional"},
-                {"name": "3V3", "number": "34", "type": "power_in"},
-                {"name": "GND", "number": "35", "type": "power_in"},
-                {"name": "IO15", "number": "36", "type": "bidirectional"},
-                {"name": "IO14", "number": "37", "type": "bidirectional"},
-                {"name": "GND", "number": "38", "type": "power_in"}
-            ],
-            "properties": {
-                "reference": "U",
-                "value": "ESP32-WROOM-32E",
-                "footprint": "RF_Module:ESP32-WROOM-32E"
-            }
-        },
-        {
-            "name": "AP2112K-3.3",
-            "pins": [
-                {"name": "IN", "number": "1", "type": "power_in"},
-                {"name": "GND", "number": "2", "type": "power_in"},
-                {"name": "EN", "number": "3", "type": "input"},
-                {"name": "NC", "number": "4", "type": "passive"},
-                {"name": "OUT", "number": "5", "type": "power_out"}
-            ],
-            "properties": {
-                "reference": "U",
-                "value": "AP2112K-3.3",
-                "footprint": "Package_TO_SOT_SMD:SOT-23-5"
-            }
-        },
-        {
-            "name": "CH340C",
-            "pins": [
-                {"name": "VDD", "number": "1", "type": "power_in"},
-                {"name": "TXD", "number": "2", "type": "output"},
-                {"name": "RXD", "number": "3", "type": "input"},
-                {"name": "RTS", "number": "4", "type": "output"},
-                {"name": "DTR", "number": "5", "type": "output"},
-                {"name": "D+", "number": "6", "type": "bidirectional"},
-                {"name": "D-", "number": "7", "type": "bidirectional"},
-                {"name": "GND", "number": "8", "type": "power_in"},
-                {"name": "XI", "number": "9", "type": "input"},
-                {"name": "XO", "number": "10", "type": "output"},
-                {"name": "V3", "number": "11", "type": "power_out"},
-                {"name": "NC", "number": "12", "type": "passive"},
-                {"name": "NC", "number": "13", "type": "passive"},
-                {"name": "NC", "number": "14", "type": "passive"},
-                {"name": "NC", "number": "15", "type": "passive"},
-                {"name": "GND", "number": "16", "type": "power_in"}
-            ],
-            "properties": {
-                "reference": "U",
-                "value": "CH340C",
-                "footprint": "Package_SO:SSOP-16_150mil"
-            }
-        }
-    ],
-    "nets": [
-        {"name": "VCC_5V", "nodes": [{"ref": "J1", "pin": "VBUS"}, {"ref": "D1", "pin": "A"}]},
-        {"name": "VCC_3V3", "nodes": [{"ref": "D1", "pin": "K"}, {"ref": "U2", "pin": "IN"}, {"ref": "U2", "pin": "OUT"}, {"ref": "C1", "pin": "1"}, {"ref": "C2", "pin": "1"}, {"ref": "U1", "pin": "3V3"}]},
-        {"name": "GND", "nodes": [{"ref": "J1", "pin": "GND"}, {"ref": "U2", "pin": "GND"}, {"ref": "C1", "pin": "2"}, {"ref": "C2", "pin": "2"}, {"ref": "C3", "pin": "2"}, {"ref": "C4", "pin": "2"}, {"ref": "C5", "pin": "2"}, {"ref": "C6", "pin": "2"}, {"ref": "C7", "pin": "2"}, {"ref": "U1", "pin": "GND"}, {"ref": "U1", "pin": "GND"}, {"ref": "U1", "pin": "GND"}, {"ref": "U3", "pin": "GND"}, {"ref": "U3", "pin": "GND"}, {"ref": "J2", "pin": "GND"}, {"ref": "J3", "pin": "GND"}]},
-        {"name": "EN", "nodes": [{"ref": "U1", "pin": "EN"}, {"ref": "R1", "pin": "1"}, {"ref": "R2", "pin": "2"}, {"ref": "SW1", "pin": "1"}]},
-        {"name": "IO0", "nodes": [{"ref": "U1", "pin": "IO0"}, {"ref": "R3", "pin": "1"}, {"ref": "SW2", "pin": "1"}]},
-        {"name": "RXD0", "nodes": [{"ref": "U1", "pin": "RXD0"}, {"ref": "U3", "pin": "TXD"}]},
-        {"name": "TXD0", "nodes": [{"ref": "U1", "pin": "TXD0"}, {"ref": "U3", "pin": "RXD"}]},
-        {"name": "USB_D+", "nodes": [{"ref": "J1", "pin": "D+"}, {"ref": "U3", "pin": "D+"}, {"ref": "C8", "pin": "1"}]},
-        {"name": "USB_D-", "nodes": [{"ref": "J1", "pin": "D-"}, {"ref": "U3", "pin": "D-"}, {"ref": "C9", "pin": "1"}]},
-        {"name": "RTS", "nodes": [{"ref": "U3", "pin": "RTS"}, {"ref": "C5", "pin": "1"}, {"ref": "R4", "pin": "1"}, {"ref": "U1", "pin": "EN"}]},
-        {"name": "DTR", "nodes": [{"ref": "U3", "pin": "DTR"}, {"ref": "C6", "pin": "1"}, {"ref": "R5", "pin": "1"}, {"ref": "U1", "pin": "IO0"}]},
-        {"name": "IO2", "nodes": [{"ref": "U1", "pin": "IO2"}, {"ref": "LED1", "pin": "A"}]},
-        {"name": "IO4", "nodes": [{"ref": "U1", "pin": "IO4"}, {"ref": "LED2", "pin": "A"}]},
-        {"name": "IO5", "nodes": [{"ref": "U1", "pin": "IO5"}, {"ref": "J2", "pin": "1"}]},
-        {"name": "IO18", "nodes": [{"ref": "U1", "pin": "IO18"}, {"ref": "J2", "pin": "2"}]},
-        {"name": "IO19", "nodes": [{"ref": "U1", "pin": "IO19"}, {"ref": "J2", "pin": "3"}]},
-        {"name": "IO21", "nodes": [{"ref": "U1", "pin": "IO21"}, {"ref": "J2", "pin": "4"}]},
-        {"name": "IO22", "nodes": [{"ref": "U1", "pin": "IO22"}, {"ref": "J2", "pin": "5"}]},
-        {"name": "IO23", "nodes": [{"ref": "U1", "pin": "IO23"}, {"ref": "J2", "pin": "6"}]},
-        {"name": "IO25", "nodes": [{"ref": "U1", "pin": "IO25"}, {"ref": "J2", "pin": "7"}]},
-        {"name": "IO26", "nodes": [{"ref": "U1", "pin": "IO26"}, {"ref": "J2", "pin": "8"}]},
-        {"name": "IO27", "nodes": [{"ref": "U1", "pin": "IO27"}, {"ref": "J2", "pin": "9"}]},
-        {"name": "IO32", "nodes": [{"ref": "U1", "pin": "IO32"}, {"ref": "J2", "pin": "10"}]},
-        {"name": "IO33", "nodes": [{"ref": "U1", "pin": "IO33"}, {"ref": "J3", "pin": "1"}]},
-        {"name": "IO34", "nodes": [{"ref": "U1", "pin": "IO34"}, {"ref": "J3", "pin": "2"}]},
-        {"name": "IO35", "nodes": [{"ref": "U1", "pin": "IO35"}, {"ref": "J3", "pin": "3"}]},
-        {"name": "IO36", "nodes": [{"ref": "U1", "pin": "VP"}, {"ref": "J3", "pin": "4"}]},
-        {"name": "IO39", "nodes": [{"ref": "U1", "pin": "VN"}, {"ref": "J3", "pin": "5"}]},
-        {"name": "XTAL_IN", "nodes": [{"ref": "U1", "pin": "IO14"}, {"ref": "Y1", "pin": "1"}, {"ref": "C3", "pin": "1"}]},
-        {"name": "XTAL_OUT", "nodes": [{"ref": "U1", "pin": "IO12"}, {"ref": "Y1", "pin": "2"}, {"ref": "C4", "pin": "1"}]},
-        {"name": "UART_TX", "nodes": [{"ref": "U3", "pin": "TXD"}, {"ref": "U1", "pin": "RXD0"}]},
-        {"name": "UART_RX", "nodes": [{"ref": "U3", "pin": "RXD"}, {"ref": "U1", "pin": "TXD0"}]}
-    ],
-    "page_settings": [
-        {
-            "height": 11.69,
-            "page_number": 1,
-            "width": 8.27
-        }
-    ],
-    "paper": "A4",
-    "schematic_setup": {
-        "annotation": {
-            "auto_annotate_hierarchical": true,
-            "auto_annotate_start_num": 1,
-            "hierarchical_prefix_separator": "/",
-            "hierarchical_sheet_notation": "Path"
-        },
-        "bus_definition": {
-            "separator_1": "[",
-            "separator_2": "]"
-        },
-        "design_rules": {
-            "bus_label_font": {
-                "bold": false,
-                "face": "Arial",
-                "italic": false,
-                "size": 1.27
-            },
-            "default_line_width": 0.2,
-            "er": {
-                "check_contacts": true,
-                "check_duplicated_ref": true,
-                "check_duplicated_sheet_names": true,
-                "check_extra_label": true,
-                "check_footprint": true,
-                "check_gap": true,
-                "check_illegal_overlap": true,
-                "check_items_corner_overlap": true,
-                "check_junctions": true,
-                "check_label_dangling": true,
-                "check_missing_driven": true,
-                "check_missing_footprint": true,
-                "check_net_not_driven": true,
-                "check_net_not_driver": true,
-                "check_no_connect": true,
-                "check_pin_not_connected": true,
-                "check_pin_not_driven": true,
-                "check_power_driven": true,
-                "check_sheet_entry": true,
-                "check_sheet_label": true,
-                "check_sheet_pin": true,
-                "check_unconnected_items": true,
-                "check_units": true,
-                "check_wire_dangling": true,
-                "max_error": 0,
-                "max_warning": 0,
-                "pin_conflict_map": [],
-                "violation_severity": "error"
-            },
-            "global_label_font": {
-                "bold": false,
-                "face": "Arial",
-                "italic": false,
-                "size": 1.27
-            },
-            "hierarchical_label_font": {
-                "bold": false,
-                "face": "Arial",
-                "italic": false,
-                "size": 1.27
-            },
-            "label_font": {
-                "bold": false,
-                "face": "Arial",
-                "italic": false,
-                "size": 1.27
-            },
-            "net_class_clearances": {
-                "Default": 0.2,
-                "Power": 0.3,
-                "RF": 0.3
-            },
-            "net_class_track_widths": {
-                "Default": 0.25,
-                "Power": 0.5,
-                "RF": 0.3
-            },
-            "net_class_via_sizes": {
-                "Default": {
-                    "diameter": 0.6,
-                    "drill": 0.4
-                },
-                "Power": {
-                    "diameter": 0.8,
-                    "drill": 0.4
-                },
-                "RF": {
-                    "diameter": 0.6,
-                    "drill": 0.4
-                }
-            },
-            "net_label_font": {
-                "bold": false,
-                "face": "Arial",
-                "italic": false,
-                "size": 1.27
-            },
-            "sheet_border_line_width": 0.2,
-            "sheet_file_bold": false,
-            "sheet_file_font_face": "Arial",
-            "sheet_file_italic": false,
-            "sheet_file_size": 1.27,
-            "sheet_name_bold": true,
-            "sheet_name_font_face": "Arial",
-            "sheet_name_italic": false,
-            "sheet_name_size": 1.27,
-            "sheet_name_line_width": 0.2,
-            "sheet_pin_font": {
-                "bold": false,
-                "face": "Arial",
-                "italic": false,
-                "size": 1.27
-            },
-            "text_font": {
-                "bold": false,
-                "face": "Arial",
-                "italic": false,
-                "size": 1.27
-            },
-            "text_line_width": 0.15
-        },
-        "page_layout": {
-            "background": {
-                "filename": ""
-            },
-            "date": "2024-12-14",
-            "logo_filename": "",
-            "mirror_margin": false,
-            "orientation": "portrait",
-            "page_number": 1,
-            "paper_size": "A4",
-            "rev": "1.0",
-            "title_block": "default"
-        },
-        "text_variables": {
-            "company": "WiFi Controller Design",
-            "date": "2024-12-14",
-            "rev": "1.0",
-            "title": "ESP32 WiFi Controller"
-        }
-    },
-    "sheets": [
-        {
-            "file_path": "wifi-controller.kicad_sch",
-            "name": "Root",
-            "uuid": "wifi-controller-schematic-uuid-001"
-        }
-    ],
-    "title_block": {
-        "company": "WiFi Controller Design",
-        "date": "2024-12-14",
-        "rev": "1.0",
-        "title": "ESP32 WiFi Controller"
-    },
-    "uuid": "wifi-controller-schematic-uuid-001",
-    "version": 20231214
-}
+(kicad_sch
+  (version 20231214)
+  (generator "kicad-mcp")
+  (generator_version "1.0")
+  (paper "A4")
+  (title_block
+    (title "ESP32 WiFi Controller")
+    (date "2024-12-15")
+    (rev "1.0")
+    (company "WiFi Controller Design")
+    (comment 1 "")
+    (comment 2 "")
+    (comment 3 "")
+    (comment 4 "")
+    (comment 5 "")
+    (comment 6 "")
+    (comment 7 "")
+    (comment 8 "")
+    (comment 9 "")
+  )
+  (schematic_setup
+    (paper "A4")
+    (width 210)
+    (height 297)
+    (margin 10)
+    (text_variables
+      (company "WiFi Controller Design")
+      (date "2024-12-15")
+      (rev "1.0")
+      (title "ESP32 WiFi Controller")
+    )
+    (annotation
+      (auto_annotate_hierarchical yes)
+      (auto_annotate_start_num 1)
+      (hierarchical_prefix_separator "/")
+      (hierarchical_sheet_notation "Path")
+    )
+    (bus_definition
+      (separator_1 "[")
+      (separator_2 "]")
+    )
+    (design_rules
+      (bus_label_font
+        (bold no)
+        (face "Arial")
+        (italic no)
+        (size 1.27)
+      )
+      (default_line_width 0.2)
+      (er
+        (check_contacts yes)
+        (check_duplicated_ref yes)
+        (check_duplicated_sheet_names yes)
+        (check_extra_label yes)
+        (check_footprint yes)
+        (check_gap yes)
+        (check_illegal_overlap yes)
+        (check_items_corner_overlap yes)
+        (check_junctions yes)
+        (check_label_dangling yes)
+        (check_missing_driven yes)
+        (check_missing_footprint yes)
+        (check_net_not_driven yes)
+        (check_net_not_driver yes)
+        (check_no_connect yes)
+        (check_pin_not_connected yes)
+        (check_pin_not_driven yes)
+        (check_power_driven yes)
+        (check_sheet_entry yes)
+        (check_sheet_label yes)
+        (check_sheet_pin yes)
+        (check_unconnected_items yes)
+        (check_units yes)
+        (check_wire_dangling yes)
+        (max_error 0)
+        (max_warning 0)
+        (violation_severity "error")
+      )
+      (global_label_font
+        (bold no)
+        (face "Arial")
+        (italic no)
+        (size 1.27)
+      )
+      (hierarchical_label_font
+        (bold no)
+        (face "Arial")
+        (italic no)
+        (size 1.27)
+      )
+      (label_font
+        (bold no)
+        (face "Arial")
+        (italic no)
+        (size 1.27)
+      )
+      (net_class_clearances
+        (Default 0.2)
+        (Power 0.3)
+        (RF 0.3)
+      )
+      (net_class_track_widths
+        (Default 0.25)
+        (Power 0.5)
+        (RF 0.3)
+      )
+      (net_class_via_sizes
+        (Default
+          (diameter 0.6)
+          (drill 0.4)
+        )
+        (Power
+          (diameter 0.8)
+          (drill 0.4)
+        )
+        (RF
+          (diameter 0.6)
+          (drill 0.4)
+        )
+      )
+      (net_label_font
+        (bold no)
+        (face "Arial")
+        (italic no)
+        (size 1.27)
+      )
+      (sheet_border_line_width 0.2)
+      (sheet_file_bold no)
+      (sheet_file_font_face "Arial")
+      (sheet_file_italic no)
+      (sheet_file_size 1.27)
+      (sheet_name_bold yes)
+      (sheet_name_font_face "Arial")
+      (sheet_name_italic no)
+      (sheet_name_size 1.27)
+      (sheet_name_line_width 0.2)
+      (sheet_pin_font
+        (bold no)
+        (face "Arial")
+        (italic no)
+        (size 1.27)
+      )
+      (text_font
+        (bold no)
+        (face "Arial")
+        (italic no)
+        (size 1.27)
+      )
+      (text_line_width 0.15)
+    )
+    (page_layout
+      (background
+        (filename "")
+      )
+      (date "2024-12-15")
+      (logo_filename "")
+      (mirror_margin no)
+      (orientation "portrait")
+      (page_number 1)
+      (paper_size "A4")
+      (rev "1.0")
+      (title_block "default")
+    )
+    (text_variables
+      (company "WiFi Controller Design")
+      (date "2024-12-15")
+      (rev "1.0")
+      (title "ESP32 WiFi Controller")
+    )
+  )
+  (lib_symbols
+    (symbol
+      (name "ESP32-WROOM-32E")
+      (pin
+        (name "EN")
+        (number "1")
+        (type "input")
+      )
+      (pin
+        (name "VP")
+        (number "2")
+        (type "input")
+      )
+      (pin
+        (name "VN")
+        (number "3")
+        (type "input")
+      )
+      (pin
+        (name "IO34")
+        (number "4")
+        (type "bidirectional")
+      )
+      (pin
+        (name "IO35")
+        (number "5")
+        (type "bidirectional")
+      )
+      (pin
+        (name "IO32")
+        (number "6")
+        (type "bidirectional")
+      )
+      (pin
+        (name "IO33")
+        (number "7")
+        (type "bidirectional")
+      )
+      (pin
+        (name "IO25")
+        (number "8")
+        (type "bidirectional")
+      )
+      (pin
+        (name "IO26")
+        (number "9")
+        (type "bidirectional")
+      )
+      (pin
+        (name "IO27")
+        (number "10")
+        (type "bidirectional")
+      )
+      (pin
+        (name "IO14")
+        (number "11")
+        (type "bidirectional")
+      )
+      (pin
+        (name "IO12")
+        (number "12")
+        (type "bidirectional")
+      )
+      (pin
+        (name "GND")
+        (number "13")
+        (type "power_in")
+      )
+      (pin
+        (name "IO13")
+        (number "14")
+        (type "bidirectional")
+      )
+      (pin
+        (name "SHD/SD2")
+        (number "15")
+        (type "bidirectional")
+      )
+      (pin
+        (name "SWP/SD3")
+        (number "16")
+        (type "bidirectional")
+      )
+      (pin
+        (name "SCK/CLK")
+        (number "17")
+        (type "bidirectional")
+      )
+      (pin
+        (name "SD1")
+        (number "18")
+        (type "bidirectional")
+      )
+      (pin
+        (name "SD0")
+        (number "19")
+        (type "bidirectional")
+      )
+      (pin
+        (name "CMD")
+        (number "20")
+        (type "bidirectional")
+      )
+      (pin
+        (name "IO2")
+        (number "21")
+        (type "bidirectional")
+      )
+      (pin
+        (name "IO0")
+        (number "22")
+        (type "bidirectional")
+      )
+      (pin
+        (name "IO4")
+        (number "23")
+        (type "bidirectional")
+      )
+      (pin
+        (name "IO16")
+        (number "24")
+        (type "bidirectional")
+      )
+      (pin
+        (name "IO17")
+        (number "25")
+        (type "bidirectional")
+      )
+      (pin
+        (name "IO5")
+        (number "26")
+        (type "bidirectional")
+      )
+      (pin
+        (name "IO18")
+        (number "27")
+        (type "bidirectional")
+      )
+      (pin
+        (name "IO19")
+        (number "28")
+        (type "bidirectional")
+      )
+      (pin
+        (name "IO21")
+        (number "29")
+        (type "bidirectional")
+      )
+      (pin
+        (name "RXD0")
+        (number "30")
+        (type "input")
+      )
+      (pin
+        (name "TXD0")
+        (number "31")
+        (type "output")
+      )
+      (pin
+        (name "IO22")
+        (number "32")
+        (type "bidirectional")
+      )
+      (pin
+        (name "IO23")
+        (number "33")
+        (type "bidirectional")
+      )
+      (pin
+        (name "3V3")
+        (number "34")
+        (type "power_in")
+      )
+      (pin
+        (name "GND")
+        (number "35")
+        (type "power_in")
+      )
+      (pin
+        (name "IO15")
+        (number "36")
+        (type "bidirectional")
+      )
+      (pin
+        (name "IO14")
+        (number "37")
+        (type "bidirectional")
+      )
+      (pin
+        (name "GND")
+        (number "38")
+        (type "power_in")
+      )
+      (property
+        (name "reference")
+        (value "U")
+      )
+      (property
+        (name "value")
+        (value "ESP32-WROOM-32E")
+      )
+      (property
+        (name "footprint")
+        (value "RF_Module:ESP32-WROOM-32E")
+      )
+      (property
+        (name "datasheet")
+        (value "https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf")
+      )
+      (property
+        (name "mpn")
+        (value "ESP32-WROOM-32E")
+      )
+      (property
+        (name "lcsc")
+        (value "C2880600")
+      )
+    )
+    (symbol
+      (name "AP2112K-3.3")
+      (pin
+        (name "IN")
+        (number "1")
+        (type "power_in")
+      )
+      (pin
+        (name "GND")
+        (number "2")
+        (type "power_in")
+      )
+      (pin
+        (name "EN")
+        (number "3")
+        (type "input")
+      )
+      (pin
+        (name "NC")
+        (number "4")
+        (type "passive")
+      )
+      (pin
+        (name "OUT")
+        (number "5")
+        (type "power_out")
+      )
+      (property
+        (name "reference")
+        (value "U")
+      )
+      (property
+        (name "value")
+        (value "AP2112K-3.3")
+      )
+      (property
+        (name "footprint")
+        (value "Package_TO_SOT_SMD:SOT-23-5")
+      )
+      (property
+        (name "datasheet")
+        (value "https://www.diodes.com/assets/Datasheets/AP2112.pdf")
+      )
+      (property
+        (name "mpn")
+        (value "AP2112K-3.3TRG1")
+      )
+      (property
+        (name "lcsc")
+        (value "C179454")
+      )
+    )
+    (symbol
+      (name "CH340C")
+      (pin
+        (name "VDD")
+        (number "1")
+        (type "power_in")
+      )
+      (pin
+        (name "TXD")
+        (number "2")
+        (type "output")
+      )
+      (pin
+        (name "RXD")
+        (number "3")
+        (type "input")
+      )
+      (pin
+        (name "RTS")
+        (number "4")
+        (type "output")
+      )
+      (pin
+        (name "DTR")
+        (number "5")
+        (type "output")
+      )
+      (pin
+        (name "D+")
+        (number "6")
+        (type "bidirectional")
+      )
+      (pin
+        (name "D-")
+        (number "7")
+        (type "bidirectional")
+      )
+      (pin
+        (name "GND")
+        (number "8")
+        (type "power_in")
+      )
+      (pin
+        (name "XI")
+        (number "9")
+        (type "input")
+      )
+      (pin
+        (name "XO")
+        (number "10")
+        (type "output")
+      )
+      (pin
+        (name "V3")
+        (number "11")
+        (type "power_out")
+      )
+      (pin
+        (name "NC")
+        (number "12")
+        (type "passive")
+      )
+      (pin
+        (name "NC")
+        (number "13")
+        (type "passive")
+      )
+      (pin
+        (name "NC")
+        (number "14")
+        (type "passive")
+      )
+      (pin
+        (name "NC")
+        (number "15")
+        (type "passive")
+      )
+      (pin
+        (name "GND")
+        (number "16")
+        (type "power_in")
+      )
+      (property
+        (name "reference")
+        (value "U")
+      )
+      (property
+        (name "value")
+        (value "CH340C")
+      )
+      (property
+        (name "footprint")
+        (value "Package_SO:SSOP-16_150mil")
+      )
+      (property
+        (name "datasheet")
+        (value "http://www.wch.cn/downloads/CH340DS1_PDF.html")
+      )
+      (property
+        (name "mpn")
+        (value "CH340C")
+      )
+      (property
+        (name "lcsc")
+        (value "C133097")
+      )
+    )
+    (symbol
+      (name "C_10uF")
+      (pin
+        (name "1")
+        (number "1")
+        (type "passive")
+      )
+      (pin
+        (name "2")
+        (number "2")
+        (type "passive")
+      )
+      (property
+        (name "reference")
+        (value "C")
+      )
+      (property
+        (name "value")
+        (value "10uF")
+      )
+      (property
+        (name "footprint")
+        (value "Capacitor_SMD:C_0603_1608Metric")
+      )
+    )
+    (symbol
+      (name "C_100nF")
+      (pin
+        (name "1")
+        (number "1")
+        (type "passive")
+      )
+      (pin
+        (name "2")
+        (number "2")
+        (type "passive")
+      )
+      (property
+        (name "reference")
+        (value "C")
+      )
+      (property
+        (name "value")
+        (value "100nF")
+      )
+      (property
+        (name "footprint")
+        (value "Capacitor_SMD:C_0402_1005Metric")
+      )
+    )
+    (symbol
+      (name "R_10k")
+      (pin
+        (name "1")
+        (number "1")
+        (type "passive")
+      )
+      (pin
+        (name "2")
+        (number "2")
+        (type "passive")
+      )
+      (property
+        (name "reference")
+        (value "R")
+      )
+      (property
+        (name "value")
+        (value "10k")
+      )
+      (property
+        (name "footprint")
+        (value "Resistor_SMD:R_0402_1005Metric")
+      )
+    )
+    (symbol
+      (name "R_4.7k")
+      (pin
+        (name "1")
+        (number "1")
+        (type "passive")
+      )
+      (pin
+        (name "2")
+        (number "2")
+        (type "passive")
+      )
+      (property
+        (name "reference")
+        (value "R")
+      )
+      (property
+        (name "value")
+        (value "4.7k")
+      )
+      (property
+        (name "footprint")
+        (value "Resistor_SMD:R_0402_1005Metric")
+      )
+    )
+    (symbol
+      (name "R_0")
+      (pin
+        (name "1")
+        (number "1")
+        (type "passive")
+      )
+      (pin
+        (name "2")
+        (number "2")
+        (type "passive")
+      )
+      (property
+        (name "reference")
+        (value "R")
+      )
+      (property
+        (name "value")
+        (value "0")
+      )
+      (property
+        (name "footprint")
+        (value "Resistor_SMD:R_0402_1005Metric")
+      )
+    )
+    (symbol
+      (name "SS14")
+      (pin
+        (name "A")
+        (number "1")
+        (type "passive")
+      )
+      (pin
+        (name "K")
+        (number "2")
+        (type "passive")
+      )
+      (property
+        (name "reference")
+        (value "D")
+      )
+      (property
+        (name "value")
+        (value "SS14")
+      )
+      (property
+        (name "footprint")
+        (value "Diode_SMD:D_SOD-123")
+      )
+    )
+    (symbol
+      (name "USB_C_Receptacle")
+      (pin
+        (name "VBUS")
+        (number "A1")
+        (type "power_in")
+      )
+      (pin
+        (name "GND")
+        (number "A12")
+        (type "power_in")
+      )
+      (pin
+        (name "D+")
+        (number "A6")
+        (type "bidirectional")
+      )
+      (pin
+        (name "D-")
+        (number "A7")
+        (type "bidirectional")
+      )
+      (property
+        (name "reference")
+        (value "J")
+      )
+      (property
+        (name "value")
+        (value "USB_C_Receptacle_USB2.0")
+      )
+      (property
+        (name "footprint")
+        (value "Connector_USB:USB_C_Receptacle_USB2.0_16P")
+      )
+    )
+    (symbol
+      (name "PinHeader_2x05")
+      (pin
+        (name "1")
+        (number "1")
+        (type "passive")
+      )
+      (pin
+        (name "2")
+        (number "2")
+        (type "passive")
+      )
+      (pin
+        (name "3")
+        (number "3")
+        (type "passive")
+      )
+      (pin
+        (name "4")
+        (number "4")
+        (type "passive")
+      )
+      (pin
+        (name "5")
+        (number "5")
+        (type "passive")
+      )
+      (pin
+        (name "6")
+        (number "6")
+        (type "passive")
+      )
+      (pin
+        (name "7")
+        (number "7")
+        (type "passive")
+      )
+      (pin
+        (name "8")
+        (number "8")
+        (type "passive")
+      )
+      (pin
+        (name "9")
+        (number "9")
+        (type "passive")
+      )
+      (pin
+        (name "10")
+        (number "10")
+        (type "passive")
+      )
+      (property
+        (name "reference")
+        (value "J")
+      )
+      (property
+        (name "value")
+        (value "PinHeader_2x05_P2.54mm")
+      )
+      (property
+        (name "footprint")
+        (value "Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical")
+      )
+    )
+    (symbol
+      (name "PinHeader_1x06")
+      (pin
+        (name "1")
+        (number "1")
+        (type "passive")
+      )
+      (pin
+        (name "2")
+        (number "2")
+        (type "passive")
+      )
+      (pin
+        (name "3")
+        (number "3")
+        (type "passive")
+      )
+      (pin
+        (name "4")
+        (number "4")
+        (type "passive")
+      )
+      (pin
+        (name "5")
+        (number "5")
+        (type "passive")
+      )
+      (pin
+        (name "6")
+        (number "6")
+        (type "passive")
+      )
+      (property
+        (name "reference")
+        (value "J")
+      )
+      (property
+        (name "value")
+        (value "PinHeader_1x06_P2.54mm")
+      )
+      (property
+        (name "footprint")
+        (value "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical")
+      )
+    )
+    (symbol
+      (name "Reset_Button")
+      (pin
+        (name "1")
+        (number "1")
+        (type "passive")
+      )
+      (pin
+        (name "2")
+        (number "2")
+        (type "passive")
+      )
+      (property
+        (name "reference")
+        (value "SW")
+      )
+      (property
+        (name "value")
+        (value "Reset_Button")
+      )
+      (property
+        (name "footprint")
+        (value "Button_Switch_SMD:SW_SPST_6x6mm")
+      )
+    )
+    (symbol
+      (name "LED_Blue")
+      (pin
+        (name "A")
+        (number "1")
+        (type "passive")
+      )
+      (pin
+        (name "K")
+        (number "2")
+        (type "passive")
+      )
+      (property
+        (name "reference")
+        (value "LED")
+      )
+      (property
+        (name "value")
+        (value "LED_0603_Blue")
+      )
+      (property
+        (name "footprint")
+        (value "LED_SMD:LED_0603_1608Metric")
+      )
+    )
+    (symbol
+      (name "LED_Red")
+      (pin
+        (name "A")
+        (number "1")
+        (type "passive")
+      )
+      (pin
+        (name "K")
+        (number "2")
+        (type "passive")
+      )
+      (property
+        (name "reference")
+        (value "LED")
+      )
+      (property
+        (name "value")
+        (value "LED_0603_Red")
+      )
+      (property
+        (name "footprint")
+        (value "LED_SMD:LED_0603_1608Metric")
+      )
+    )
+    (symbol
+      (name "Crystal_40MHz")
+      (pin
+        (name "1")
+        (number "1")
+        (type "passive")
+      )
+      (pin
+        (name "2")
+        (number "2")
+        (type "passive")
+      )
+      (property
+        (name "reference")
+        (value "Y")
+      )
+      (property
+        (name "value")
+        (value "40MHz")
+      )
+      (property
+        (name "footprint")
+        (value "Crystal:Crystal_SMD_3225_4Pin")
+      )
+    )
+    (symbol
+      (name "Power_VCC_5V")
+      (pin
+        (name "1")
+        (number "1")
+        (type "power_in")
+      )
+      (property
+        (name "reference")
+        (value "#PWR")
+      )
+      (property
+        (name "value")
+        (value "VCC_5V")
+      )
+    )
+    (symbol
+      (name "Power_VCC_3V3")
+      (pin
+        (name "1")
+        (number "1")
+        (type "power_in")
+      )
+      (property
+        (name "reference")
+        (value "#PWR")
+      )
+      (property
+        (name "value")
+        (value "VCC_3V3")
+      )
+    )
+    (symbol
+      (name "Power_GND")
+      (pin
+        (name "1")
+        (number "1")
+        (type "power_in")
+      )
+      (property
+        (name "reference")
+        (value "#PWR")
+      )
+      (property
+        (name "value")
+        (value "GND")
+      )
+    )
+  )
+  (components
+    (comp
+      (ref "U1")
+      (value "ESP32-WROOM-32E")
+      (lib_id "ESP32-WROOM-32E")
+      (unit 1)
+      (uuid "esp32-uuid-001")
+    )
+    (comp
+      (ref "U2")
+      (value "AP2112K-3.3TRG1")
+      (lib_id "AP2112K-3.3")
+      (unit 1)
+      (uuid "ldo-uuid-002")
+    )
+    (comp
+      (ref "U3")
+      (value "CH340C")
+      (lib_id "CH340C")
+      (unit 1)
+      (uuid "uart-uuid-024")
+    )
+    (comp
+      (ref "C1")
+      (value "10uF")
+      (lib_id "C_10uF")
+      (unit 1)
+      (uuid "cap-uuid-003")
+    )
+    (comp
+      (ref "C2")
+      (value "10uF")
+      (lib_id "C_10uF")
+      (unit 1)
+      (uuid "cap-uuid-004")
+    )
+    (comp
+      (ref "C3")
+      (value "100nF")
+      (lib_id "C_100nF")
+      (unit 1)
+      (uuid "cap-uuid-005")
+    )
+    (comp
+      (ref "C4")
+      (value "100nF")
+      (lib_id "C_100nF")
+      (unit 1)
+      (uuid "cap-uuid-006")
+    )
+    (comp
+      (ref "C5")
+      (value "100nF")
+      (lib_id "C_100nF")
+      (unit 1)
+      (uuid "cap-uuid-007")
+    )
+    (comp
+      (ref "C6")
+      (value "100nF")
+      (lib_id "C_100nF")
+      (unit 1)
+      (uuid "cap-uuid-008")
+    )
+    (comp
+      (ref "C7")
+      (value "100nF")
+      (lib_id "C_100nF")
+      (unit 1)
+      (uuid "cap-uuid-009")
+    )
+    (comp
+      (ref "C8")
+      (value "100nF")
+      (lib_id "C_100nF")
+      (unit 1)
+      (uuid "cap-uuid-025")
+    )
+    (comp
+      (ref "C9")
+      (value "100nF")
+      (lib_id "C_100nF")
+      (unit 1)
+      (uuid "cap-uuid-026")
+    )
+    (comp
+      (ref "R1")
+      (value "10k")
+      (lib_id "R_10k")
+      (unit 1)
+      (uuid "res-uuid-010")
+    )
+    (comp
+      (ref "R2")
+      (value "10k")
+      (lib_id "R_10k")
+      (unit 1)
+      (uuid "res-uuid-011")
+    )
+    (comp
+      (ref "R3")
+      (value "4.7k")
+      (lib_id "R_4.7k")
+      (unit 1)
+      (uuid "res-uuid-012")
+    )
+    (comp
+      (ref "R4")
+      (value "4.7k")
+      (lib_id "R_4.7k")
+      (unit 1)
+      (uuid "res-uuid-013")
+    )
+    (comp
+      (ref "R5")
+      (value "0")
+      (lib_id "R_0")
+      (unit 1)
+      (uuid "res-uuid-014")
+    )
+    (comp
+      (ref "D1")
+      (value "SS14")
+      (lib_id "SS14")
+      (unit 1)
+      (uuid "dio-uuid-015")
+    )
+    (comp
+      (ref "J1")
+      (value "USB_C_Receptacle_USB2.0")
+      (lib_id "USB_C_Receptacle")
+      (unit 1)
+      (uuid "conn-uuid-016")
+    )
+    (comp
+      (ref "J2")
+      (value "PinHeader_2x05_P2.54mm")
+      (lib_id "PinHeader_2x05")
+      (unit 1)
+      (uuid "conn-uuid-017")
+    )
+    (comp
+      (ref "J3")
+      (value "PinHeader_1x06_P2.54mm")
+      (lib_id "PinHeader_1x06")
+      (unit 1)
+      (uuid "conn-uuid-018")
+    )
+    (comp
+      (ref "SW1")
+      (value "Reset_Button")
+      (lib_id "Reset_Button")
+      (unit 1)
+      (uuid "btn-uuid-019")
+    )
+    (comp
+      (ref "SW2")
+      (value "Boot_Button")
+      (lib_id "Reset_Button")
+      (unit 1)
+      (uuid "btn-uuid-020")
+    )
+    (comp
+      (ref "LED1")
+      (value "LED_0603_Blue")
+      (lib_id "LED_Blue")
+      (unit 1)
+      (uuid "led-uuid-021")
+    )
+    (comp
+      (ref "LED2")
+      (value "LED_0603_Red")
+      (lib_id "LED_Red")
+      (unit 1)
+      (uuid "led-uuid-022")
+    )
+    (comp
+      (ref "Y1")
+      (value "40MHz")
+      (lib_id "Crystal_40MHz")
+      (unit 1)
+      (uuid "xtal-uuid-023")
+    )
+    (comp
+      (ref "#PWR1")
+      (value "VCC_5V")
+      (lib_id "Power_VCC_5V")
+      (unit 1)
+      (uuid "pwr-uuid-001")
+    )
+    (comp
+      (ref "#PWR2")
+      (value "VCC_3V3")
+      (lib_id "Power_VCC_3V3")
+      (unit 1)
+      (uuid "pwr-uuid-002")
+    )
+    (comp
+      (ref "#PWR3")
+      (value "GND")
+      (lib_id "Power_GND")
+      (unit 1)
+      (uuid "pwr-uuid-003")
+    )
+    (comp
+      (ref "#PWR4")
+      (value "GND")
+      (lib_id "Power_GND")
+      (unit 1)
+      (uuid "pwr-uuid-004")
+    )
+    (comp
+      (ref "#PWR5")
+      (value "GND")
+      (lib_id "Power_GND")
+      (unit 1)
+      (uuid "pwr-uuid-005")
+    )
+    (comp
+      (ref "#PWR6")
+      (value "GND")
+      (lib_id "Power_GND")
+      (unit 1)
+      (uuid "pwr-uuid-006")
+    )
+    (comp
+      (ref "#PWR7")
+      (value "GND")
+      (lib_id "Power_GND")
+      (unit 1)
+      (uuid "pwr-uuid-007")
+    )
+    (comp
+      (ref "#PWR8")
+      (value "GND")
+      (lib_id "Power_GND")
+      (unit 1)
+      (uuid "pwr-uuid-008")
+    )
+    (comp
+      (ref "#PWR9")
+      (value "GND")
+      (lib_id "Power_GND")
+      (unit 1)
+      (uuid "pwr-uuid-009")
+    )
+    (comp
+      (ref "#PWR10")
+      (value "GND")
+      (lib_id "Power_GND")
+      (unit 1)
+      (uuid "pwr-uuid-010")
+    )
+    (comp
+      (ref "#PWR11")
+      (value "VCC_3V3")
+      (lib_id "Power_VCC_3V3")
+      (unit 1)
+      (uuid "pwr-uuid-011")
+    )
+    (comp
+      (ref "#PWR12")
+      (value "VCC_3V3")
+      (lib_id "Power_VCC_3V3")
+      (unit 1)
+      (uuid "pwr-uuid-012")
+    )
+  )
+  (nets
+    (net
+      (name "VCC_5V")
+      (code 1)
+      (node
+        (ref "J1")
+        (pin "A1")
+      )
+      (node
+        (ref "D1")
+        (pin "1")
+      )
+      (node
+        (ref "#PWR1")
+        (pin "1")
+      )
+    )
+    (net
+      (name "VCC_3V3")
+      (code 2)
+      (node
+        (ref "D1")
+        (pin "2")
+      )
+      (node
+        (ref "U2")
+        (pin "1")
+      )
+      (node
+        (ref "U2")
+        (pin "5")
+      )
+      (node
+        (ref "C1")
+        (pin "1")
+      )
+      (node
+        (ref "C2")
+        (pin "1")
+      )
+      (node
+        (ref "U1")
+        (pin "34")
+      )
+      (node
+        (ref "#PWR2")
+        (pin "1")
+      )
+      (node
+        (ref "#PWR11")
+        (pin "1")
+      )
+      (node
+        (ref "#PWR12")
+        (pin "1")
+      )
+    )
+    (net
+      (name "GND")
+      (code 3)
+      (node
+        (ref "J1")
+        (pin "A12")
+      )
+      (node
+        (ref "U2")
+        (pin "2")
+      )
+      (node
+        (ref "C1")
+        (pin "2")
+      )
+      (node
+        (ref "C2")
+        (pin "2")
+      )
+      (node
+        (ref "C3")
+        (pin "2")
+      )
+      (node
+        (ref "C4")
+        (pin "2")
+      )
+      (node
+        (ref "C5")
+        (pin "2")
+      )
+      (node
+        (ref "C6")
+        (pin "2")
+      )
+      (node
+        (ref "C7")
+        (pin "2")
+      )
+      (node
+        (ref "U1")
+        (pin "13")
+      )
+      (node
+        (ref "U1")
+        (pin "35")
+      )
+      (node
+        (ref "U1")
+        (pin "38")
+      )
+      (node
+        (ref "U3")
+        (pin "8")
+      )
+      (node
+        (ref "U3")
+        (pin "16")
+      )
+      (node
+        (ref "J2")
+        (pin "10")
+      )
+      (node
+        (ref "J3")
+        (pin "6")
+      )
+      (node
+        (ref "#PWR3")
+        (pin "1")
+      )
+      (node
+        (ref "#PWR4")
+        (pin "1")
+      )
+      (node
+        (ref "#PWR5")
+        (pin "1")
+      )
+      (node
+        (ref "#PWR6")
+        (pin "1")
+      )
+      (node
+        (ref "#PWR7")
+        (pin "1")
+      )
+      (node
+        (ref "#PWR8")
+        (pin "1")
+      )
+      (node
+        (ref "#PWR9")
+        (pin "1")
+      )
+      (node
+        (ref "#PWR10")
+        (pin "1")
+      )
+    )
+    (net
+      (name "EN")
+      (code 4)
+      (node
+        (ref "U1")
+        (pin "1")
+      )
+      (node
+        (ref "R1")
+        (pin "1")
+      )
+      (node
+        (ref "R2")
+        (pin "2")
+      )
+      (node
+        (ref "SW1")
+        (pin "1")
+      )
+      (node
+        (ref "U3")
+        (pin "4")
+      )
+    )
+    (net
+      (name "IO0")
+      (code 5)
+      (node
+        (ref "U1")
+        (pin "22")
+      )
+      (node
+        (ref "R3")
+        (pin "1")
+      )
+      (node
+        (ref "SW2")
+        (pin "1")
+      )
+      (node
+        (ref "U3")
+        (pin "5")
+      )
+    )
+    (net
+      (name "RXD0")
+      (code 6)
+      (node
+        (ref "U1")
+        (pin "30")
+      )
+      (node
+        (ref "U3")
+        (pin "2")
+      )
+    )
+    (net
+      (name "TXD0")
+      (code 7)
+      (node
+        (ref "U1")
+        (pin "31")
+      )
+      (node
+        (ref "U3")
+        (pin "3")
+      )
+    )
+    (net
+      (name "USB_D+")
+      (code 8)
+      (node
+        (ref "J1")
+        (pin "A6")
+      )
+      (node
+        (ref "U3")
+        (pin "6")
+      )
+      (node
+        (ref "C8")
+        (pin "1")
+      )
+    )
+    (net
+      (name "USB_D-")
+      (code 9)
+      (node
+        (ref "J1")
+        (pin "A7")
+      )
+      (node
+        (ref "U3")
+        (pin "7")
+      )
+      (node
+        (ref "C9")
+        (pin "1")
+      )
+    )
+    (net
+      (name "RTS")
+      (code 10)
+      (node
+        (ref "U3")
+        (pin "4")
+      )
+      (node
+        (ref "C5")
+        (pin "1")
+      )
+      (node
+        (ref "R4")
+        (pin "1")
+      )
+      (node
+        (ref "U1")
+        (pin "1")
+      )
+    )
+    (net
+      (name "DTR")
+      (code 11)
+      (node
+        (ref "U3")
+        (pin "5")
+      )
+      (node
+        (ref "C6")
+        (pin "1")
+      )
+      (node
+        (ref "R5")
+        (pin "1")
+      )
+      (node
+        (ref "U1")
+        (pin "22")
+      )
+    )
+    (net
+      (name "IO2")
+      (code 12)
+      (node
+        (ref "U1")
+        (pin "21")
+      )
+      (node
+        (ref "LED1")
+        (pin "1")
+      )
+    )
+    (net
+      (name "IO4")
+      (code 13)
+      (node
+        (ref "U1")
+        (pin "23")
+      )
+      (node
+        (ref "LED2")
+        (pin "1")
+      )
+    )
+    (net
+      (name "IO5")
+      (code 14)
+      (node
+        (ref "U1")
+        (pin "26")
+      )
+      (node
+        (ref "J2")
+        (pin "1")
+      )
+    )
+    (net
+      (name "IO18")
+      (code 15)
+      (node
+        (ref "U1")
+        (pin "27")
+      )
+      (node
+        (ref "J2")
+        (pin "2")
+      )
+    )
+    (net
+      (name "IO19")
+      (code 16)
+      (node
+        (ref "U1")
+        (pin "28")
+      )
+      (node
+        (ref "J2")
+        (pin "3")
+      )
+    )
+    (net
+      (name "IO21")
+      (code 17)
+      (node
+        (ref "U1")
+        (pin "29")
+      )
+      (node
+        (ref "J2")
+        (pin "4")
+      )
+    )
+    (net
+      (name "IO22")
+      (code 18)
+      (node
+        (ref "U1")
+        (pin "32")
+      )
+      (node
+        (ref "J2")
+        (pin "5")
+      )
+    )
+    (net
+      (name "IO23")
+      (code 19)
+      (node
+        (ref "U1")
+        (pin "33")
+      )
+      (node
+        (ref "J2")
+        (pin "6")
+      )
+    )
+    (net
+      (name "IO25")
+      (code 20)
+      (node
+        (ref "U1")
+        (pin "8")
+      )
+      (node
+        (ref "J2")
+        (pin "7")
+      )
+    )
+    (net
+      (name "IO26")
+      (code 21)
+      (node
+        (ref "U1")
+        (pin "9")
+      )
+      (node
+        (ref "J2")
+        (pin "8")
+      )
+    )
+    (net
+      (name "IO27")
+      (code 22)
+      (node
+        (ref "U1")
+        (pin "10")
+      )
+      (node
+        (ref "J2")
+        (pin "9")
+      )
+    )
+    (net
+      (name "IO32")
+      (code 23)
+      (node
+        (ref "U1")
+        (pin "6")
+      )
+      (node
+        (ref "J2")
+        (pin "10")
+      )
+    )
+    (net
+      (name "IO33")
+      (code 24)
+      (node
+        (ref "U1")
+        (pin "7")
+      )
+      (node
+        (ref "J3")
+        (pin "1")
+      )
+    )
+    (net
+      (name "IO34")
+      (code 25)
+      (node
+        (ref "U1")
+        (pin "4")
+      )
+      (node
+        (ref "J3")
+        (pin "2")
+      )
+    )
+    (net
+      (name "IO35")
+      (code 26)
+      (node
+        (ref "U1")
+        (pin "5")
+      )
+      (node
+        (ref "J3")
+        (pin "3")
+      )
+    )
+    (net
+      (name "IO36")
+      (code 27)
+      (node
+        (ref "U1")
+        (pin "2")
+      )
+      (node
+        (ref "J3")
+        (pin "4")
+      )
+    )
+    (net
+      (name "IO39")
+      (code 28)
+      (node
+        (ref "U1")
+        (pin "3")
+      )
+      (node
+        (ref "J3")
+        (pin "5")
+      )
+    )
+    (net
+      (name "XTAL_IN")
+      (code 29)
+      (node
+        (ref "U1")
+        (pin "11")
+      )
+      (node
+        (ref "Y1")
+        (pin "1")
+      )
+      (node
+        (ref "C3")
+        (pin "1")
+      )
+    )
+    (net
+      (name "XTAL_OUT")
+      (code 30)
+      (node
+        (ref "U1")
+        (pin "12")
+      )
+      (node
+        (ref "Y1")
+        (pin "2")
+      )
+      (node
+        (ref "C4")
+        (pin "1")
+      )
+    )
+  )
+  (uuid "wifi-controller-schematic-uuid-001")
+)

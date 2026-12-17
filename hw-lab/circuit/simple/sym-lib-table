@@ -1,0 +1,5 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Device")(type "KiCad")(uri "/nix/store/5dgbp1z1xf62idk8zgjdp4jx9haaplh2-kicad-symbols-402e704beb/share/kicad/symbols/Device.kicad_sym")(options "")(descr ""))
+  (lib (name "power")(type "KiCad")(uri "/nix/store/5dgbp1z1xf62idk8zgjdp4jx9haaplh2-kicad-symbols-402e704beb/share/kicad/symbols/power.kicad_sym")(options "")(descr ""))
+)
