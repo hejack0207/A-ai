@@ -1,0 +1,28 @@
+(symbol
+  (name "ESP32")
+  (pin
+    (name "GPIO0")
+    (number "1")
+    (type "input")
+  )
+  (pin
+    (name "GPIO2")
+    (number "2")
+    (type "output")
+  )
+  (pin
+    (name "VCC")
+    (number "3")
+    (type "power_in")
+  )
+  (pin
+    (name "GND")
+    (number "4")
+    (type "power_out")
+  )
+  (property (name "value") (value "ESP32-WROOM-32"))
+  (property (name "reference") (value "U1"))
+  (property (name "footprint") (value "ESP32:ESP32"))
+  (property (name "datasheet") (value "https://www.espressif.com/sites/default/files/esp32-datasheet.pdf"))
+  (property (name "mpn") (value "ESP32-WROOM-32"))
+)
