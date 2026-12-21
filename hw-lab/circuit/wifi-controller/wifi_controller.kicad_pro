@@ -1,0 +1,16 @@
+(kicad_pro
+  (version 20240108)
+  (generator "kicad-mcp")
+  (generator_version "1.0")
+  (libraries
+    (lib
+      (name "local")
+      (type "Legacy")
+      (uri "${KIPRJMOD}/cache.lib")
+      (options "")
+      (descr "")
+    )
+  )
+  (board ...)
+  (schematic ...)
+)

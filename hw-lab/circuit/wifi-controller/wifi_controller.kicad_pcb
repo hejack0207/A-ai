@@ -1,0 +1,30 @@
+(kicad_pcb
+  (version 20240108)
+  (generator "kicad-mcp")
+  (generator_version "1.0")
+  (layers
+    (0 "F.Cu" signal)
+    (31 "B.Cu" signal)
+    (32 "F.SilkS" signal)
+    (33 "B.SilkS" signal)
+    (34 "Edge.Cuts" edge_cuts)
+  )
+  (setup
+    (net_class "default"
+      (width 0.254)
+      (clearance 0.254)
+    )
+  )
+  (board_setup)
+  (general
+    (thickness 1.6)
+    (core_thickness 1.6)
+  )
+  (net (name "VCC"
+    (node (ref "#PWR1") (pin "1")))
+  )
+  (net (name "GND"
+    (node (ref "#PWR1") (pin "1")))
+  )
+  (uuid "wifi-controller-pcb-uuid-001")
+)

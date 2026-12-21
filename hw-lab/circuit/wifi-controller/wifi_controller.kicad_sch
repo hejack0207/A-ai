@@ -1,0 +1,14 @@
+(kicad_sch
+  (version 20231214)
+  (generator "kicad-mcp")
+  (generator_version "1.0")
+  (paper "A4")
+  (title_block
+    (position 0 0)
+    (sheet_name "WiFi Controller")
+  )
+  (lib_symbols)
+  (components)
+  (nets)
+  (uuid "wifi-controller-uuid-001")
+)
