@@ -5,43 +5,167 @@
   (paper "A4")
   (title_block
     (position 0 0)
-    (sheet_name "WiFi Controller")
+    (sheet_name "WiFi Controller v2 - Power Added")
   )
+  
   (lib_symbols
-    (symbol "ESP32"
+    (symbol "ESP32-WROOM-32"
       (pin (name "GPIO0") (number "1") (type "input"))
       (pin (name "GPIO2") (number "2") (type "output"))
       (pin (name "VCC") (number "3") (type "power_in"))
       (pin (name "GND") (number "4") (type "power_out"))
+      (pin (name "GPIO15") (number "5") (type "output")) ; UART TX
+      (pin (name "GPIO16") (number "6") (type "input"))  ; UART RX
       (property (name "value") (value "ESP32-WROOM-32"))
       (property (name "reference") (value "U1"))
       (property (name "footprint") (value "ESP32:ESP32"))
       (property (name "datasheet") (value "https://www.espressif.com/sites/default/files/esp32-datasheet.pdf"))
       (property (name "mpn") (value "ESP32-WROOM-32"))
     )
+    (symbol "AMS1117-3.3"                  ; LDO 稳压器
+      (pin "IN" "VIN" "power_in")
+      (pin "OUT" "VO" "power_out")
+      (pin "ADJ" "NC" "no_connect")
+      (property (name "value") (value "AMS1117-3.3"))
+      (property (name "reference") (value "U2"))
+    )
+    (symbol "SW_RESET"                     ; 复位按键
+      (pin "1" "NC")
+      (pin "2" "NC")
+      (pin "3" "NC")
+      (property (name "value") (value "SW_RESET"))
+      (property (name "reference") (value "SW1"))
+    )
+    (symbol "LED_POWER"                    ; 电源指示灯
+      (pin "A" "A" "no_connect")           ; 阴极 (anode is usually the longer leg, but in schematics we define ports)
+      (pin "K" "K" "anode")                ; 阳极
+      (property (name "value") (value "LED_POWER"))
+      (property (name "reference") (value "D1"))
+    )
+    (symbol "LED_WIFI"                     ; WiFi 状态灯
+      (property (name "value") (value "LED_WIFI"))
+      (property (name "reference") (value "D2"))
+    )
+    (symbol "CAP_AC"                       ; 去耦电容标准符号
+      (pin "1" "V+" "power_in")
+      (pin "2" "V-" "ground")
+      (property (name "value") (value "CAP_AC"))
+    )
+    (symbol "RESISTOR_R"                   ; 标准电阻符号
+      (pin "1" "A" "signal_in")
+      (pin "2" "B" "signal_out")
+      (pin "3" "C" "no_connect")
+      (property (name "value") (value "R"))
+      (property (name "reference") (value "R"))
+    )
   )
+  
   (components
     (comp
       (ref "U1")
       (value "ESP32-WROOM-32")
-      (lib_id "ESP32")
+      (lib_id "ESP32-WROOM-32")
       (unit 1)
       (uuid "wifi-controller-esp32-uuid-001")
     )
+    (comp
+      (ref "U2")
+      (value "AMS1117-3.3")
+      (lib_id "AMS1117-3.3")
+      (uuid "wifi-controller-vreg-uuid-001")
+    )
+    (comp
+      (ref "SW1")
+      (value "SW_RESET")
+      (lib_id "SW_RESET")
+      (uuid "wifi-controller-reset-uuid-001")
+    )
+    (comp
+      (ref "D1")
+      (value "LED_POWER")
+      (lib_id "LED_POWER")
+      (uuid "wifi-controller-led-power-uuid-001")
+    )
+    (comp
+      (ref "D2")
+      (value "LED_WIFI")
+      (lib_id "LED_WIFI")
+      (uuid "wifi-controller-led-wifi-uuid-001")
+    )
+    (comp
+      (ref "R1")
+      (value "330")
+      (lib_id "RESISTOR_R")
+      (uuid "wifi-controller-r1-uuid-001")
+    )
+    (comp
+      (ref "R2")
+      (value "330")
+      (lib_id "RESISTOR_R")
+      (uuid "wifi-controller-r2-uuid-001")
+    )
   )
+  
   (nets
-    (net (name "VCC")
-      (node (ref "U1") (pin "VCC"))
+    ; === 电源网络 ===
+    (net "VCC"
+      (node (ref "U2") "VO")      ; LDO 输出
+      (node (ref "U1") "VCC")     ; ESP32 电源输入
     )
-    (net (name "GND")
-      (node (ref "U1") (pin "GND"))
+    (net "GND"
+      ; 公共地
     )
-    (net (name "GPIO0")
-      (node (ref "U1") (pin "GPIO0"))
+    
+    ; === LDO 输入电源 ===
+    (net "VIN"
+      (node (ref "U2") "IN")      ; LDO 输入
     )
-    (net (name "GPIO2")
-      (node (ref "U1") (pin "GPIO2"))
+    
+    ; === 电源去耦电容 ===
+    (net "CAP_VCC1"
+      (node (ref "U1") "VCC")    ; ESP32 VCC 脚
+      (node "C1")                 ; 10μF 电容
     )
+    (net "CAP_VCC2"
+      (node (ref "U1") "VCC")    ; ESP32 VCC 脚
+      (node "C2")                 ; 0.1μF 陶瓷电容
+    )
+    (net "GND_CAP"
+      (node "C1")                 ; 10μF 电容负极
+      (node "C2")                 ; 0.1μF 陶瓷电容负极
+      ; 公共地网络
+    )
+    
+    ; === 复位网终 ===
+    (net "EN"        ; ESP32 使能引脚
+      (node (ref "U1") "EN")
+      (node "SW1")               ; 复位按键
+    )
+    
+    ; === LED 网络 (包含限流电阻) ===
+    (net "LED_PWR"
+      (node (ref "D1") "A")       ; 电源灯阳极
+      (node "R1")                ; 限流电阻
+      (node "VCC")               ; 电源
+    )
+    (net "LED_WIFI"
+      (node (ref "D2") "A")       ; WiFi 灯阳极
+      (node "R2")                ; 限流电阻
+      (node "VCC")               ; 电源
+    )
+    
+    ; === UART 调试接口 ===
+    (net "UART_TX"
+      (node (ref "U1") "GPIO15") ; ESP32 TX (连接至串口模块 RX)
+    )
+    (net "UART_RX"
+      (node (ref "U1") "GPIO16") ; ESP32 RX (连接至串口模块 TX)
+    )
+    
+    ; === 保留的 GPIO 网络 ===
+    (net "GPIO0" (node (ref "U1") "GPIO0"))
+    (net "GPIO2" (node (ref "U1") "GPIO2"))
   )
-  (uuid "wifi-controller-sch-uuid-001")
+  
+  (uuid "wifi-controller-sch-uuid-002")
 )
