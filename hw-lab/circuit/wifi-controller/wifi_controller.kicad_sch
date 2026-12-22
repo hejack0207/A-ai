@@ -5,7 +5,7 @@
   (paper "A4")
   (title_block
     (position 0 0)
-    (sheet_name "WiFi Controller v2 - Power Added")
+    (sheet_name "WiFi Controller v2 - Power + Config Added")
   )
   
   (lib_symbols
@@ -37,8 +37,8 @@
       (property (name "reference") (value "SW1"))
     )
     (symbol "LED_POWER"                    ; 电源指示灯
-      (pin "A" "A" "no_connect")           ; 阴极 (anode is usually the longer leg, but in schematics we define ports)
-      (pin "K" "K" "anode")                ; 阳极
+      (pin "A" "A" "no_connect")
+      (pin "K" "K" "anode")
       (property (name "value") (value "LED_POWER"))
       (property (name "reference") (value "D1"))
     )
@@ -104,6 +104,12 @@
       (lib_id "RESISTOR_R")
       (uuid "wifi-controller-r2-uuid-001")
     )
+    (comp
+      (ref "R3")
+      (value "10k")
+      (lib_id "RESISTOR_R")
+      (uuid "wifi-controller-r3-uuid-001")
+    )
   )
   
   (nets
@@ -136,7 +142,7 @@
       ; 公共地网络
     )
     
-    ; === 复位网终 ===
+    ; === 复位网络 ===
     (net "EN"        ; ESP32 使能引脚
       (node (ref "U1") "EN")
       (node "SW1")               ; 复位按键
@@ -162,10 +168,17 @@
       (node (ref "U1") "GPIO16") ; ESP32 RX (连接至串口模块 TX)
     )
     
+    ; === 启动配置网络 ===
+    (net "GPIO0_PU"  ; GPIO0 上拉电阻网络 (确定启动模式)
+      (node (ref "U1") "GPIO0") ; ESP32 GPIO0 引脚
+      (node "R3")              ; 10k 上拉电阻
+      (node "VCC")             ; 电源电压
+    )
+    
     ; === 保留的 GPIO 网络 ===
     (net "GPIO0" (node (ref "U1") "GPIO0"))
     (net "GPIO2" (node (ref "U1") "GPIO2"))
   )
   
-  (uuid "wifi-controller-sch-uuid-002")
+  (uuid "wifi-controller-sch-uuid-003")
 )
