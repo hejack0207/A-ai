@@ -5,7 +5,7 @@
   (paper "A4")
   (title_block
     (position 0 0)
-    (sheet_name "WiFi Controller v2 - Power + Config Added")
+    (sheet_name "WiFi Controller v2 - Power + Config + Debug")
   )
   
   (lib_symbols
@@ -57,6 +57,13 @@
       (pin "3" "C" "no_connect")
       (property (name "value") (value "R"))
       (property (name "reference") (value "R"))
+    )
+    (symbol "USB_UART"                     ; USB转串口模块 (CH340)
+      (pin "TX" "RXD" "uart_rx")         ; 模块接收端 (连接 ESP32 GPIO16)
+      (pin "RX" "TXD" "uart_tx")         ; 模块发送端 (连接 ESP32 GPIO15)
+      (pin "GND" "GND" "ground")         ; 公共地
+      (property (name "value") (value "CH340"))
+      (property (name "reference") (value "U3"))
     )
   )
   
@@ -110,6 +117,12 @@
       (lib_id "RESISTOR_R")
       (uuid "wifi-controller-r3-uuid-001")
     )
+    (comp
+      (ref "U3")
+      (value "CH340")
+      (lib_id "CH340")
+      (uuid "wifi-controller-uart-uuid-001")
+    )
   )
   
   (nets
@@ -160,12 +173,14 @@
       (node "VCC")               ; 电源
     )
     
-    ; === UART 调试接口 ===
+    ; === UART 调试接口网络 ===
     (net "UART_TX"
       (node (ref "U1") "GPIO15") ; ESP32 TX (连接至串口模块 RX)
+      (node (ref "U3") "TXD")   ; CH340 模块发送 (接收 ESP32 数据)
     )
     (net "UART_RX"
       (node (ref "U1") "GPIO16") ; ESP32 RX (连接至串口模块 TX)
+      (node (ref "U3") "RXD")   ; CH340 模块接收 (发送 ESP32 数据)
     )
     
     ; === 启动配置网络 ===
@@ -180,5 +195,5 @@
     (net "GPIO2" (node (ref "U1") "GPIO2"))
   )
   
-  (uuid "wifi-controller-sch-uuid-003")
+  (uuid "wifi-controller-sch-uuid-004")
 )
