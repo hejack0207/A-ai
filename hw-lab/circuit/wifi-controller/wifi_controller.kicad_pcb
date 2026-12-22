@@ -3,28 +3,195 @@
   (generator "kicad-mcp")
   (generator_version "1.0")
   (layers
-    (0 "F.Cu" signal)
-    (31 "B.Cu" signal)
-    (32 "F.SilkS" signal)
-    (33 "B.SilkS" signal)
-    (34 "Edge.Cuts" edge_cuts)
+    (0 "F.Cu" signal)          ; 顶层铜
+    (1 "B.Cu" signal)          ; 底层铜
+    (2 "F.SilkS" signal)       ; 顶层丝印
+    (3 "B.SilkS" signal)       ; 底层丝印
+    (3 "Edge.Cuts" edge_cuts)  ; 板子轮廓
+    (4 "F.Paste" user)         ; 顶层助焊膏
+    (5 "B.Paste" user)         ; 底层助焊膏
+    (6 "F.Adhes" user "F.Adhesive")
+    (7 "B.Adhes" user "B.Adhesive")
   )
   (setup
     (net_class "default"
-      (width 0.254)
-      (clearance 0.254)
+      (width 0.254)           ; 10mil 线宽
+      (clearance 0.254)      ; 10mil 线对线间距
     )
   )
-  (board_setup)
   (general
-    (thickness 1.6)
-    (core_thickness 1.6)
+    (thickness 1.6)           ; 板子厚度 1.6mm
+    (core_thickness 1.6)    ; 核心厚度
+    (board_outline (rect (0 0) (100 80))) ; 板子尺寸约 100x80mm
   )
+  
+  (board_setup)
+  
   (net (name "VCC"
-    (node (ref "#PWR1") (pin "1")))
+    (node (ref "U2") "VO")     ; LDO 输出连接
+    (node (ref "U1") "VCC")    ; ESP32 VCC
   )
   (net (name "GND"
-    (node (ref "#PWR1") (pin "1")))
+    ; 公共地网络将自动连接所有 GND 节点
   )
-  (uuid "wifi-controller-pcb-uuid-001")
+  )
+  (net (name "CAP_VCC1"
+    (node "C1")                 ; 10μF 电容
+  )
+  (net (name "CAP_VCC2"
+    (node "C2")                 ; 0.1μF 电容
+  )
+  (net (name "GND_CAP"
+    (node "C1")                 ; 10μF 电容负极
+    (node "C2")                 ; 0.1μF 电容负极
+  )
+  (net (name "VIN"
+    (node (ref "U2") "IN")      ; LDO 输入
+  )
+  (net (name "EN"
+    (node (ref "U1") "EN")      ; ESP32 使能引脚
+    (node "SW1")                ; 复位按键
+  )
+  (net (name "LED_PWR"
+    (node (ref "D1") "A")       ; 电源灯阳极
+    (node "R1")                 ; 限流电阻
+    (node "VCC")                ; 电源
+  )
+  (net (name "LED_WIFI"
+    (node (ref "D2") "A")       ; WiFi 灯阳极
+    (node "R2")                 ; 限流电阻
+    (node "VCC")                ; 电源
+  )
+  (net (name "UART_TX"
+    (node (ref "U1") "GPIO15") ; ESP32 GPIO15 (TX)
+    (node (ref "U3") "TXD")    ; CH340模块 TXD
+  )
+  (net (name "UART_RX"
+    (node (ref "U1") "GPIO16") ; ESP32 GPIO16 (RX)
+    (node (ref "U3") "RXD")    ; CH340模块 RXD
+  )
+  (net (name "GPIO0_PU"
+    (node (ref "U1") "GPIO0")  ; ESP32 GPIO0
+    (node "R3")               ; 10k 上拉电阻
+    (node "VCC")              ; 电源
+  )
+  (net (name "GPIO0"
+    (node (ref "U1") "GPIO0")
+  )
+  (net (name "GPIO2"
+    (node (ref "U1") "GPIO2")
+  )
+  
+  ; === 元件定位约束 ===
+  (setting
+    (before_cell (x 5 y 5))           ; 原点偏移
+    (grid (x 0.5 y 0.5))              ; 网格 0.5mm
+    (mirror_enable yes)               ; 镜像启用
+    (grid_origin (x 0 y 0))           ; 网格原点
+    (thickness (at (x 0 y 0) (t 1.6))) ; 板子厚度
+  )
+  
+  ; === 元件实例定位 (约始位置) ===
+  (comp_instance
+    (comp_ref "U1")
+    (value "ESP32-WROOM-32")
+    (at (x 20 y 20))                   ; ESP32 靠左上角
+    (orientation 0)
+    (net_ids
+      (net_id "VCC") (net_id "GND") (net_id "GPIO0") (net_id "GPIO2")
+      (net_id "GPIO15") (net_id "GPIO16")
+    )
+  )
+  (comp_instance
+    (comp_ref "U2")
+    (value "AMS1117-3.3")
+    (at (x 80 y 20))                   ; LDO 靠右上角
+    (orientation 0)
+    (net_ids
+      (net_id "VIN") (net_id "VO") (net_id "GND")
+    )
+  )
+  (comp_instance
+    (comp_ref "SW1")
+    (value "SW_RESET")
+    (at (x 20 y 70))                   ; 复位按键靠左下角
+    (orientation 0)
+    (net_ids
+      (net_id "EN") (net_id "GND")
+    )
+  )
+  (comp_instance
+    (comp_ref "D1")
+    (value "LED_POWER")
+    (at (x 60 y 20))                   ; 电源灯靠中上
+    (orientation 0)
+    (net_ids
+      (net_id "LED_PWR") (net_id "VCC") (net_id "GND")
+    )
+  )
+  (comp_instance
+    (comp_ref "D2")
+    (value "LED_WIFI")
+    (at (x 60 y 50))                   ; WiFi灯靠中下
+    (orientation 0)
+    (net_ids
+      (net_id "LED_WIFI") (net_id "VCC") (net_id "GND")
+    )
+  )
+  (comp_instance
+    (comp_ref "R1")
+    (value "330")
+    (at (x 40 y 20))                   ; LED限流电阻
+    (orientation 0)
+    (net_ids
+      (net_id "LED_PWR")
+    )
+  )
+  (comp_instance
+    (comp_ref "R2")
+    (value "330")
+    (at (x 40 y 50))                   ; WiFi灯限流电阻
+    (orientation 0)
+    (net_ids
+      (net_id "LED_WIFI")
+    )
+  )
+  (comp_instance
+    (comp_ref "R3")
+    (value "10k")
+    (at (x 30 y 35))                   ; GPIO0上拉电阻
+    (orientation 0)
+    (net_ids
+      (net_id "GPIO0_PU")
+    )
+  )
+  (comp_instance
+    (comp_ref "C1")
+    (value "10uF")
+    (at (x 25 y 20))                   ; 10μF去耦电容
+    (orientation 0)
+    (net_ids
+      (net_id "CAP_VCC1") (net_id "GND_CAP")
+    )
+  )
+  (comp_instance
+    (comp_ref "C2")
+    (value "0.1uF")
+    (at (x 25 y 35))                   ; 0.1μF去耦电容
+    (orientation 0)
+    (net_ids
+      (net_id "CAP_VCC2") (net_id "GND_CAP")
+    )
+  )
+  (comp_instance
+    (comp_ref "U3")
+    (value "CH340")
+    (at (x 90 y 50))                   ; CH340 USB转串口靠右下
+    (orientation 0)
+    (net_ids
+      (net_id "UART_TX") (net_id "UART_RX") (net_id "GND")
+    )
+  )
+  
+  (uuid "wifi-controller-pcb-uuid-002")
 )
