@@ -1,0 +1,120 @@
+{
+  "document": {
+    "id": "PFD-SVS-2024-001",
+    "version": "1.0",
+    "date": "2024-11",
+    "title": "软件验证标准 - PFD 主飞行显示器",
+    "dal": "A",
+    "standard": "DO-178C / ED-12C",
+    "related_psac": "PFD-PSAC-2024-001",
+    "related_srs": "PFD-SRS-2024-001"
+  },
+  "verification_approach": {
+    "requirements_based_testing": {
+      "description": "所有需求通过测试验证。测试用例从 SRS verification_criteria 派生。",
+      "coverage_goal": "100% SRS 需求追溯至至少一条测试用例",
+      "pass_fail_criteria": "每个测试用例有来自 SRS 的明确通过/失败判据"
+    },
+    "structural_coverage": {
+      "statement": "100%",
+      "decision": "100%",
+      "mc_dc": "100% (DAL A)",
+      "function_call": "100%",
+      "tool": "LDRA / VectorCAST 按 DO-330 确认",
+      "justification": "未覆盖代码需理由并经 SQA 批准"
+    },
+    "robustness_testing": {
+      "boundary_values": "所有输入范围在 min, max, min-1, max+1, 标称值测试",
+      "equivalence_partitioning": "每个输入的有效/无效等价类",
+      "error_injection": "无效数据、缺失数据、越界、时序违规",
+      "stress_timing": "最大速率输入、同时故障、资源耗尽"
+    }
+  },
+  "verification_levels": {
+    "unit_test": {
+      "scope": "单个函数 / 生成代码模块",
+      "environment": "宿主机 (x86-64) + 模拟 RTOS",
+      "coverage": "模块级 MC/DC",
+      "automation": "CI 每次提交自动运行",
+      "entry": "代码评审完成、静态分析干净",
+      "exit": "所有单测通过、MC/DC 100%、无高/中发现"
+    },
+    "component_integration_test": {
+      "scope": "组件内部接口、数据流",
+      "environment": "目标硬件板",
+      "coverage": "按 SDS 的接口覆盖",
+      "automation": "自动化测试桩",
+      "entry": "单测通过",
+      "exit": "所有组件集成测试通过"
+    },
+    "subsystem_integration_test": {
+      "scope": "子系统外部接口 (ADIRU, FCU, FMC, EICAS, TCAS, 显示, DCP)",
+      "environment": "带 I/O 激励器的目标硬件",
+      "coverage": "按 ICD 的接口覆盖",
+      "automation": "激励脚本半自动",
+      "entry": "组件集成测试通过",
+      "exit": "所有子系统测试通过、时序验证"
+    },
+    "system_test": {
+      "scope": "目标处理器上完整 PFD 系统 + RTOS",
+      "environment": "铁鸟 / HIL 仿真器 + 真实航电总线",
+      "coverage": "按 SRS 的需求覆盖",
+      "automation": "按 VTP 执行测试大纲",
+      "entry": "子系统测试通过、VTP 批准",
+      "exit": "所有系统测试通过、需求覆盖 100%"
+    },
+    "aircraft_integration_test": {
+      "scope": "PFD 与飞机航电集成",
+      "environment": "试飞飞机",
+      "coverage": "按 CS-25 的运行场景",
+      "automation": "按飞行测试计划人工执行",
+      "entry": "系统测试通过、试飞就绪",
+      "exit": "飞行测试报告、异常解决"
+    }
+  },
+  "test_categories": {
+    "functional": "按 verification_criteria 验证每个 SRS 需求",
+    "interface": "验证 ICD 合规 (ARINC 429/664 标签、ARINC 661 SVD、DCP 离散)",
+    "performance": "延迟 ≤100ms、帧率 60Hz、CPU ≤70%、内存 ≤80%",
+    "timing": "确定性、抖动、调度合规、中断延迟",
+    "robustness": "边界、错误注入、容错、降级",
+    "safety": "失效条件仿真、告警优先级、BIT 有效性",
+    "security": "不适用 (封闭系统、无外部网络)",
+    "human_factors": "显示可读性、色彩一致性、告警识别、模式感知"
+  },
+  "test_environment": {
+    "host": "Linux x86-64, CI/CD 流水线",
+    "target": "PFD 处理器板 + RTOS",
+    "simulators": ["ADIRU 激励器", "FCU 模拟器", "FMC 模拟器", "EICAS 模拟器", "TCAS/TAWS 模拟器", "显示捕获/分析", "DCP 模拟器", "环境光模拟器"],
+    "tools": ["LDRA (覆盖率)", "VectorCAST (单测)", "Polyspace (静态分析)", "Wireshark (总线分析)", "示波器 (时序)", "光度计/色度计 (显示)"],
+    "automation_framework": "Python/pytest + 自定义硬件抽象层"
+  },
+  "anomaly_handling": {
+    "classification": {
+      "Critical": "安全影响、DAL A 需求失败、数据损坏、系统崩溃",
+      "High": "无安全影响的 DAL A 需求失败",
+      "Medium": "DAL B/C 需求失败、性能退化",
+      "Low": "外观、文档"
+    },
+    "process": "记录 -> 评估 -> 根因 -> 修复 -> 回归 -> 验证 -> 关闭",
+    "regression": "关键/高跑全回归套件；中/低跑受影响区域"
+  },
+  "coverage_analysis": {
+    "collection": "目标机插桩构建采集",
+    "analysis": "合并所有测试层级覆盖率",
+    "reporting": "按模块、按需求、按测试层级",
+    "uncovered_code": "每个未覆盖元素需理由"
+  },
+  "verification_records": {
+    "required": [
+      "测试大纲 (VTP)",
+      "带通过/失败判据的测试用例",
+      "测试结果 (实际 vs 期望)",
+      "覆盖率分析报告",
+      "异常报告",
+      "回归测试记录",
+      "工具确认证据"
+    ],
+    "retention": "项目寿命 + 10 年"
+  }
+}

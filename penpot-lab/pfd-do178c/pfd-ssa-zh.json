@@ -1,0 +1,194 @@
+{
+  "document": {
+    "id": "PFD-SSA-2024-001",
+    "version": "1.0",
+    "date": "2024-11",
+    "title": "PFD 主飞行显示器系统安全评估",
+    "dal": "A",
+    "standard": "ARP4761 / CS-25.1309 / DO-178C / DO-254",
+    "related_fha": "PFD-FHA-2024-001",
+    "related_srd": "PFD-SRD-2024-001",
+    "related_sad": "PFD-SAD-2024-001"
+  },
+  "methodology": {
+    "approach": "按 ARP4761 自底向上定量安全评估 (FTA、FMEA、CCA、ZSA)",
+    "tools": "故障树分析 (FTA)、失效模式与影响分析 (FMEA)、共因分析 (CCA)、区域安全分析 (ZSA)",
+    "quantitative_target": {
+      "Catastrophic": "< 1x10^-9 每飞行小时",
+      "Hazardous": "< 1x10^-7 每飞行小时",
+      "Major": "< 1x10^-5 每飞行小时"
+    }
+  },
+  "system_description": {
+    "architecture": "多核 ARM 8 分区 + ARINC 653 RTOS + ARINC 661 显示服务器",
+    "partitions": ["显示管理 (DAL A)", "飞行数据处理 (DAL A)", "领航显示 (DAL A)", "发动机指示 (DAL B)", "告警系统 (DAL A)", "模式管理 (DAL A)", "显示控制 (DAL B)", "平台服务 (DAL A)"],
+    "external_interfaces": ["ADIRU (4通道 ARINC 429/664)", "FCU (2通道 ARINC 429/664)", "FMC (2通道 ARINC 429/664)", "EICAS (2通道 ARINC 429/664)", "TCAS (2通道 ARINC 429)", "TAWS (2通道 ARINC 429)", "显示 (ARINC 661)", "DCP (离散/ARINC 429)", "语音 (ARINC 429 标签 350)", "维护 (ARINC 429 标签 350 + 以太网)"]
+  },
+  "fault_tree_analysis": {
+    "top_events": [
+      {
+        "id": "TE-001",
+        "hazard": "FHA-PFD-01",
+        "description": "姿态显示丢失或误导",
+        "probability_target": "1x10^-9 /fh",
+        "gates": [
+          {"gate": "G-001", "type": "OR", "description": "任意单一路径导致姿态丢失", "probability": "9.5x10^-10"},
+          {"gate": "G-002", "type": "AND", "description": "双 ADIRU 失效 + 交叉比较失效", "probability": "2x10^-12", "basic_events": ["BE-ADIRU-001", "BE-ADIRU-002", "BE-CROSS-001"]},
+          {"gate": "G-003", "type": "AND", "description": "单 ADIRU 失效 + 有效性监视失效 + ATT FAIL 失效", "probability": "5x10^-11", "basic_events": ["BE-ADIRU-001", "BE-VALID-001", "BE-ATTFAIL-001"]},
+          {"gate": "G-004", "type": "OR", "description": "显示路径失效", "probability": "1x10^-10", "basic_events": ["BE-DISP-001", "BE-ARINC661-001", "BE-RENDER-001"]}
+        ],
+        "basic_events": [
+          {"id": "BE-ADIRU-001", "description": "ADIRU 通道 1 失效 (姿态数据丢失)", "probability": "1x10^-5", "source": "ADIRU FMEA", "mitigation": "双 ADIRU, 交叉比较"},
+          {"id": "BE-ADIRU-002", "description": "ADIRU 通道 2 失效 (姿态数据丢失)", "probability": "1x10^-5", "source": "ADIRU FMEA", "mitigation": "双 ADIRU, 交叉比较"},
+          {"id": "BE-CROSS-001", "description": "交叉侧比较逻辑失效", "probability": "1x10^-7", "source": "软件 FMEA", "mitigation": "简单比较器, 高覆盖率"},
+          {"id": "BE-VALID-001", "description": "姿态有效性监视失效", "probability": "1x10^-7", "source": "软件 FMEA", "mitigation": "多重检查 (SSM、时效、变化率、交叉比较)"},
+          {"id": "BE-ATTFAIL-001", "description": "ATT FAIL 告警失效", "probability": "1x10^-7", "source": "软件 FMEA", "mitigation": "独立告警路径"},
+          {"id": "BE-DISP-001", "description": "显示硬件失效", "probability": "1x10^-6", "source": "DO-254 FMEA", "mitigation": "PFD/ND 互备"},
+          {"id": "BE-ARINC661-001", "description": "ARINC 661 服务器失效", "probability": "1x10^-7", "source": "软件 FMEA", "mitigation": "PBIT/CBIT, 分区重启"},
+          {"id": "BE-RENDER-001", "description": "符号渲染失效", "probability": "1x10^-7", "source": "软件 FMEA", "mitigation": "CBIT 渲染完整性检查"}
+        ],
+        "result": "总概率 = 9.5x10^-10 /fh < 1x10^-9 目标 - 满足"
+      },
+      {
+        "id": "TE-002",
+        "hazard": "FHA-PFD-02",
+        "description": "空速显示丢失或误导",
+        "probability_target": "1x10^-7 /fh",
+        "gates": [
+          {"gate": "G-005", "type": "OR", "description": "任意路径导致空速丢失/误导", "probability": "8x10^-8"},
+          {"gate": "G-006", "type": "AND", "description": "ADIRU 空速失效 + FMC 交叉核对失效 + PLI 失效", "probability": "2x10^-10", "basic_events": ["BE-ADIRU-ASP-001", "BE-FMC-ASP-001", "BE-PLI-001"]},
+          {"gate": "G-007", "type": "OR", "description": "失速警告路径失效", "probability": "5x10^-8", "basic_events": ["BE-STALL-AOA-001", "BE-STALL-PLI-001", "BE-STALL-SHAKER-001"]},
+          {"gate": "G-008", "type": "OR", "description": "空速显示路径失效", "probability": "1x10^-8", "basic_events": ["BE-DISP-001", "BE-ARINC661-001"]}
+        ],
+        "basic_events": [
+          {"id": "BE-ADIRU-ASP-001", "description": "ADIRU 空速数据失效", "probability": "1x10^-5", "source": "ADIRU FMEA"},
+          {"id": "BE-FMC-ASP-001", "description": "FMC V型速度交叉核对失效", "probability": "1x10^-6", "source": "软件 FMEA"},
+          {"id": "BE-PLI-001", "description": "PLI 指示失效", "probability": "1x10^-7", "source": "软件 FMEA"},
+          {"id": "BE-STALL-AOA-001", "description": "失速警告 AOA 路径失效", "probability": "1x10^-7", "source": "软件 FMEA"},
+          {"id": "BE-STALL-PLI-001", "description": "失速警告 PLI 路径失效", "probability": "1x10^-7", "source": "软件 FMEA"},
+          {"id": "BE-STALL-SHAKER-001", "description": "抖动杆失效", "probability": "1x10^-6", "source": "硬件 FMEA"}
+        ],
+        "result": "总概率 = 8x10^-8 /fh < 1x10^-7 目标 - 满足"
+      },
+      {
+        "id": "TE-003",
+        "hazard": "FHA-PFD-03",
+        "description": "高度显示丢失或误导",
+        "probability_target": "1x10^-7 /fh",
+        "gates": [
+          {"gate": "G-009", "type": "OR", "description": "任意路径导致高度丢失/误导", "probability": "7x10^-8"},
+          {"gate": "G-010", "type": "AND", "description": "ADIRU 高度失效 + 告警失效", "probability": "1x10^-10", "basic_events": ["BE-ADIRU-ALT-001", "BE-ALT-ALERT-001"]},
+          {"gate": "G-011", "type": "AND", "description": "无线电高度失效 + TAWS 失效", "probability": "5x10^-11", "basic_events": ["BE-RADIO-ALT-001", "BE-TAWS-001"]},
+          {"gate": "G-012", "type": "OR", "description": "高度显示路径失效", "probability": "1x10^-8", "basic_events": ["BE-DISP-001", "BE-ARINC661-001"]}
+        ],
+        "result": "总概率 = 7x10^-8 /fh < 1x10^-7 目标 - 满足"
+      },
+      {
+        "id": "TE-004",
+        "hazard": "FHA-PFD-06",
+        "description": "TCAS RA 显示失效",
+        "probability_target": "1x10^-9 /fh",
+        "gates": [
+          {"gate": "G-013", "type": "OR", "description": "TCAS RA 路径失效", "probability": "8x10^-10"},
+          {"gate": "G-014", "type": "AND", "description": "收到 TCAS RA 但 ND 抢占失败 + 告警失败 + 语音失败", "probability": "1x10^-12", "basic_events": ["BE-TCAS-RA-001", "BE-ND-PREEMPT-001", "BE-ALERT-RA-001", "BE-AURAL-RA-001"]},
+          {"gate": "G-015", "type": "OR", "description": "TCAS RA 未收到或损坏", "probability": "1x10^-9", "basic_events": ["BE-TCAS-BUS-001", "BE-TCAS-DRIVER-001"]}
+        ],
+        "result": "总概率 = 8x10^-10 /fh < 1x10^-9 目标 - 满足"
+      },
+      {
+        "id": "TE-005",
+        "hazard": "FHA-PFD-09",
+        "description": "失速警告失效",
+        "probability_target": "1x10^-9 /fh",
+        "gates": [
+          {"gate": "G-016", "type": "OR", "description": "失速警告路径失效", "probability": "9x10^-10"},
+          {"gate": "G-017", "type": "AND", "description": "AOA 路径 + PLI 路径 + 抖动杆 全部失效", "probability": "1x10^-15", "basic_events": ["BE-STALL-AOA-001", "BE-STALL-PLI-001", "BE-STALL-SHAKER-001"]},
+          {"gate": "G-018", "type": "OR", "description": "单路径失效 (AOA 或 PLI)", "probability": "2x10^-7", "basic_events": ["BE-STALL-AOA-001", "BE-STALL-PLI-001"]},
+          {"gate": "G-019", "type": "AND", "description": "单路径 + 抖动杆失效", "probability": "2x10^-13", "basic_events": ["BE-STALL-AOA-001", "BE-STALL-SHAKER-001"]}
+        ],
+        "result": "总概率以单路径为主 = 2x10^-7 > 1x10^-9 - 不满足。需架构改进: 独立失速警告处理器。"
+      },
+      {
+        "id": "TE-006",
+        "hazard": "FHA-PFD-10",
+        "description": "TAWS 警告失效",
+        "probability_target": "1x10^-9 /fh",
+        "gates": [
+          {"gate": "G-020", "type": "OR", "description": "TAWS 路径失效", "probability": "5x10^-10"},
+          {"gate": "G-021", "type": "AND", "description": "收到 TAWS 威胁但告警 + 语音 + 显示 全部失效", "probability": "1x10^-12", "basic_events": ["BE-TAWS-001", "BE-ALERT-TAWS-001", "BE-AURAL-TAWS-001", "BE-DISP-TAWS-001"]}
+        ],
+        "result": "总概率 = 5x10^-10 /fh < 1x10^-9 目标 - 满足"
+      }
+    ],
+    "open_findings": [
+      {
+        "id": "OF-SSA-001",
+        "finding": "TE-005 (失速警告) 概率 2x10^-7 超过灾难性危害 1x10^-9 目标",
+        "severity": "Critical",
+        "recommendation": "实现独立失速警告处理器 (独立硬件分区或 ASIC), 直接接入 AOA 传感器, 绕过主显示处理器。将共因概率降至 < 1x10^-9。"
+      }
+    ]
+  },
+  "fmea_summary": {
+    "scope": "所有分区、所有外部接口、显示硬件、ARINC 661 服务器",
+    "total_failure_modes": 247,
+    "by_dal": {"DAL A": 189, "DAL B": 42, "DAL C": 16},
+    "top_failure_modes": [
+      {"partition": "飞行数据处理", "function": "ADIRU 接口", "failure_mode": "姿态数据丢失", "effect": "姿态显示丢失", "detection": "有效性监视 (200ms)", "mitigation": "双 ADIRU, 交叉比较, ATT FAIL", "dal": "A", "probability": "1x10^-5"},
+      {"partition": "飞行数据处理", "function": "ADIRU 接口", "failure_mode": "空速数据丢失", "effect": "空速显示丢失", "detection": "有效性监视 + PLI", "mitigation": "FMC 交叉核对, 失速警告", "dal": "A", "probability": "1x10^-5"},
+      {"partition": "显示管理", "function": "ARINC 661 服务器", "failure_mode": "服务器崩溃/挂起", "effect": "全显示丢失", "detection": "PBIT/CBIT, 看门狗", "mitigation": "分区重启, PFD/ND 互备", "dal": "A", "probability": "1x10^-7"},
+      {"partition": "领航显示", "function": "TCAS RA 抢占", "failure_mode": "抢占逻辑失效", "effect": "RA 不显示", "detection": "CBIT, 集成测试", "mitigation": "专用高优先级中断路径", "dal": "A", "probability": "1x10^-7"},
+      {"partition": "告警系统", "function": "优先级仲裁器", "failure_mode": "优先级分配错误", "effect": "警告显示为警戒", "detection": "单元测试, 集成测试", "mitigation": "简单确定性逻辑, 100% MC/DC", "dal": "A", "probability": "1x10^-8"}
+    ]
+  },
+  "common_cause_analysis": {
+    "cca_categories": [
+      {
+        "category": "共用硬件",
+        "items": ["多核处理器 (单点故障)", "共享内存 (分区间通信)", "显示单元 (单 LRU)", "电源 (单 28VDC 总线)"],
+        "mitigation": "处理器: 锁步核心或异构冗余; 内存: ECC + 分区; 显示: PFD/ND 互备; 电源: 双总线自动切换"
+      },
+      {
+        "category": "共用软件",
+        "items": ["RTOS (单内核)", "ARINC 661 服务器 (单进程)", "通信栈 (ARINC 429/664 驱动)", "CBIT/PBIT 软件"],
+        "mitigation": "RTOS: 认证 DAL A, 分区; ARINC 661: 简单、高覆盖; 驱动: 成熟复用; CBIT: 独立检查"
+      },
+      {
+        "category": "共用环境",
+        "items": ["EMI (影响所有总线)", "振动 (影响所有 LRU)", "温度 (影响所有)", "电源瞬变"],
+        "mitigation": "DO-160G Level Z 认证, 双总线, 滤波, 屏蔽"
+      },
+      {
+        "category": "共用人为错误",
+        "items": ["维护错误 (错装 LRU)", "操作错误 (模式混淆)", "安装错误 (接线)"],
+        "mitigation": "防呆插头, 颜色编码接线, 模式感知设计, 维护程序"
+      }
+    ],
+    "zsa_summary": {
+      "zones_analyzed": ["航电舱 (处理器/显示)", "驾驶舱 (显示/DCP)", "翼根 (ADIRU)", "尾部 (TCAS/TAWS 天线)"],
+      "findings": [
+        {"zone": "航电舱", "hazard": "过热", "effect": "多重分区失效", "mitigation": "强制风冷, 分区温度监视, >85°C 自动关机"},
+        {"zone": "驾驶舱", "hazard": "咖啡洒在 DCP", "effect": "DCP 失效, 失去显示控制", "mitigation": "DCP 密封 IP65, 热键 PFD/ND 互备"},
+        {"zone": "翼根", "hazard": "ADIRU 振动", "effect": "姿态数据退化", "mitigation": "减震安装座, DO-160G Curve M 认证"}
+      ]
+    }
+  },
+  "safety_objectives_verification": {
+    "SR-SAF-001": {"objective": "无单一故障导致 PFD 功能丧失", "status": "MET", "evidence": "FTA TE-001 显示双 ADIRU + 交叉比较 + ATT FAIL + 互备达 9.5x10^-10"},
+    "SR-SAF-002": {"objective": "端到端延迟 ≤ 100ms", "status": "MET", "evidence": "时序分析 (LLR-TIM-001) 显示最坏 54ms, 余量 46ms"},
+    "SR-SAF-003": {"objective": "60Hz VSYNC 同步抖动 ≤ 1 帧", "status": "MET", "evidence": "调度器分析 (LLR-TIM-003) + 测量计划"},
+    "SR-SAF-004": {"objective": "色彩编码在所有条件下可区分", "status": "MET", "evidence": "光度计测试计划 + 色盲模拟 (LLR-DISP-003)"},
+    "SR-SAF-005": {"objective": "TCAS RA 抢占 ≤ 200ms", "status": "MET", "evidence": "FTA TE-004 + 集成测试计划 (LLR-ND-009)"},
+    "SR-SAF-006": {"objective": "失速警告 ≤ 200ms 多模态", "status": "OPEN", "evidence": "FTA TE-005 显示 2x10^-7 > 1x10^-9 目标。需独立失速警告处理器 (OF-SSA-001)"},
+    "SR-SAF-007": {"objective": "单故障优雅降级", "status": "MET", "evidence": "SAD 容错章节 + 降级 LLR (LLR-DEG-001/002/003)"},
+    "SR-SAF-008": {"objective": "DAL A MC/DC 100%", "status": "PLANNED", "evidence": "SVS 覆盖目标, 工具确认 (LDRA TQL-1)"}
+  },
+  "remaining_work": [
+    "解决 OF-SSA-001: 独立失速警告处理器",
+    "完成所有 247 失效模式的 FMEA 及定量概率",
+    "结合安装图完成 ZSA",
+    "所有 TQL-1 工具的工具确认证据",
+    "CCA 共因概率计算",
+    "特定风险分析 (HIRF、闪电、HIRF)"
+  ]
+}

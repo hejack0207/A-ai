@@ -1,0 +1,126 @@
+{
+  "document": {
+    "id": "PFD-SDDP-2024-001",
+    "version": "1.0",
+    "date": "2024-11",
+    "title": "软件开发计划 - PFD 主飞行显示器",
+    "dal": "A",
+    "standard": "DO-178C / ED-12C",
+    "related_psac": "PFD-PSAC-2024-001",
+    "related_srs": "PFD-SRS-2024-001"
+  },
+  "project_organization": {
+    "project_manager": "待定",
+    "software_lead": "待定",
+    "verification_lead": "待定",
+    "sqa_lead": "待定",
+    "config_manager": "待定",
+    "team_structure": {
+      "requirements_team": 3,
+      "design_team": 4,
+      "coding_team": 5,
+      "verification_team": 8,
+      "tools_team": 2
+    }
+  },
+  "development_processes": {
+    "requirements_process": {
+      "description": "高层需求 -> 低层需求 -> 派生需求",
+      "activities": [
+        "从 FHA/SSA 捕获系统需求",
+        "编写 SRS 并建立到 FHA 的追溯",
+        "评审 SRS 完整性、正确性、一致性",
+        "PDR 基线 SRS",
+        "PDR 后通过 CR/CCB 管理变更"
+      ],
+      "entry_criteria": ["FHA 初步完成", "系统需求可用"],
+      "exit_criteria": ["SRS 基线", "所有需求可追溯至 FHA", "无 TBD", "评审记录完整"]
+    },
+    "design_process": {
+      "description": "架构设计 -> 详细设计 -> 接口设计",
+      "activities": [
+        "定义软件架构 (分区、调度、内存映射)",
+        "分解为软件组件并定义接口",
+        "定义数据流与控制流",
+        "为每个组件指定详细算法",
+        "定义 ARINC 661 服务器接口与符号映射",
+        "编写 SDD 并建立到 SRS 的追溯",
+        "CDR 评审 SDD"
+      ],
+      "entry_criteria": ["SRS 基线", "硬件接口规范可用"],
+      "exit_criteria": ["SDD 基线", "架构评审完成", "ICD 签署", "所有 SRS 需求分配到设计元素"]
+    },
+    "coding_process": {
+      "description": "基于模型的代码生成，平台适配层手工编码",
+      "activities": [
+        "按 SCS 在 Simulink/Stateflow 实现组件",
+        "通过 Embedded Coder 生成 C 代码",
+        "编写平台适配层 (RTOS 抽象、驱动)",
+        "生成代码与手工代码静态分析",
+        "按 SCS 清单代码评审",
+        "同步开发单元测试"
+      ],
+      "entry_criteria": ["SDD 基线", "SCS 批准", "工具已确认"],
+      "exit_criteria": ["源码完成", "静态分析无高/中发现", "代码评审记录", "单测大纲草稿", "代码<->设计<->需求追溯"]
+    },
+    "integration_process": {
+      "description": "增量集成：组件 -> 子系统 -> 系统 -> 机载",
+      "stages": [
+        {"stage": "组件集成", "description": "单个组件编译链接，接口测试", "environment": "宿主机仿真"},
+        {"stage": "子系统集成", "description": "相关组件集成 (如姿态子系统：ADIRU 接口+处理+显示)", "environment": "目标硬件板"},
+        {"stage": "系统集成", "description": "所有子系统在目标处理器上与 RTOS 集成", "environment": "带 I/O 激励器的目标硬件"},
+        {"stage": "机载集成", "description": "PFD 与飞机航电总线集成", "environment": "铁鸟/试飞飞机"}
+      ],
+      "entry_criteria": ["单元测试通过", "组件集成测试通过"],
+      "exit_criteria": ["所有集成测试通过", "接口时序验证", "无未决接口缺陷"]
+    }
+  },
+  "standards_compliance": {
+    "requirements_standard": "DO-178C 6.3 节、ARP4754A",
+    "design_standard": "DO-178C 6.4 节、ARINC 661",
+    "coding_standard": "MISRA C:2012 + DO-178C 补充 (命名、注释、复杂度)",
+    "verification_standard": "DO-178C 6.5 节、DO-330 工具确认",
+    "configuration_standard": "DO-178C 7 节、CMMI-DEV 3 级"
+  },
+  "schedule_and_milestones": {
+    "milestones": [
+      {"name": "项目启动", "date": "2024-11", "deliverables": ["项目章程", "团队分工"]},
+      {"name": "SRR", "date": "2024-12", "deliverables": ["PSAC", "SDDP", "SQAP", "SCMP", "FHA 草稿"]},
+      {"name": "SRS 草稿", "date": "2025-01", "deliverables": ["SRS v0.9"]},
+      {"name": "PDR", "date": "2025-03", "deliverables": ["SRS v1.0 基线", "SDD 初步", "标准基线"]},
+      {"name": "SDD 草稿", "date": "2025-04", "deliverables": ["SDD v0.9"]},
+      {"name": "CDR", "date": "2025-06", "deliverables": ["SDD v1.0 基线", "源码完整", "VTP 草稿"]},
+      {"name": "代码完成", "date": "2025-07", "deliverables": ["所有源码", "静态分析报告", "单测结果"]},
+      {"name": "集成完成", "date": "2025-08", "deliverables": ["集成测试报告"]},
+      {"name": "TRR", "date": "2025-09", "deliverables": ["测试大纲批准", "测试环境就绪"]},
+      {"name": "系统测试完成", "date": "2025-11", "deliverables": ["所有测试用例执行", "覆盖率分析完成"]},
+      {"name": "FCA", "date": "2025-12", "deliverables": ["所有验证完成", "异常关闭"]},
+      {"name": "PCA", "date": "2026-01", "deliverables": ["SCI 定稿", "认证包"]}
+    ]
+  },
+  "risk_management": {
+    "risks": [
+      {"id": "RSK-001", "description": "工具确认延期", "probability": "中", "impact": "高", "mitigation": "尽早启动确认；准备手工回退流程"},
+      {"id": "RSK-002", "description": "RTOS 认证延期", "probability": "低", "impact": "高", "mitigation": "使用预认证 RTOS；尽早与厂商接洽"},
+      {"id": "RSK-003", "description": "PDR 后需求易变", "probability": "中", "impact": "中", "mitigation": "严格 CCB 流程；所有变更做影响分析"},
+      {"id": "RSK-004", "description": "生成代码 MC/DC 覆盖缺口", "probability": "中", "impact": "高", "mitigation": "早期模型覆盖分析；增加模型测试用例"},
+      {"id": "RSK-005", "description": "目标机集成时序问题", "probability": "高", "impact": "中", "mitigation": "尽早目标机集成；设计阶段做时序分析"}
+    ]
+  },
+  "deliverables": [
+    {"id": "DEL-SDDP-001", "name": "PSAC", "phase": "规划", "review": "SRR"},
+    {"id": "DEL-SDDP-002", "name": "SDDP", "phase": "规划", "review": "SRR"},
+    {"id": "DEL-SDDP-003", "name": "SQAP", "phase": "规划", "review": "SRR"},
+    {"id": "DEL-SDDP-004", "name": "SCMP", "phase": "规划", "review": "SRR"},
+    {"id": "DEL-SDDP-005", "name": "SRS", "phase": "需求", "review": "PDR"},
+    {"id": "DEL-SDDP-006", "name": "SDS", "phase": "设计", "review": "PDR"},
+    {"id": "DEL-SDDP-007", "name": "SCS", "phase": "设计", "review": "PDR"},
+    {"id": "DEL-SDDP-008", "name": "SDD", "phase": "设计", "review": "CDR"},
+    {"id": "DEL-SDDP-009", "name": "SVS", "phase": "验证", "review": "CDR"},
+    {"id": "DEL-SDDP-010", "name": "VTP", "phase": "验证", "review": "TRR"},
+    {"id": "DEL-SDDP-011", "name": "测试用例/结果", "phase": "验证", "review": "FCA"},
+    {"id": "DEL-SDDP-012", "name": "覆盖率分析报告", "phase": "验证", "review": "FCA"},
+    {"id": "DEL-SDDP-013", "name": "SCI", "phase": "配置", "review": "PCA"},
+    {"id": "DEL-SDDP-014", "name": "SQA 记录", "phase": "质量", "review": "FCA/PCA"}
+  ]
+}

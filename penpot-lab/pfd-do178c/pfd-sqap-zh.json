@@ -1,0 +1,115 @@
+{
+  "document": {
+    "id": "PFD-SQAP-2024-001",
+    "version": "1.0",
+    "date": "2024-11",
+    "title": "软件质量保证计划 - PFD 主飞行显示器",
+    "dal": "A",
+    "standard": "DO-178C / ED-12C",
+    "related_psac": "PFD-PSAC-2024-001",
+    "related_sddp": "PFD-SDDP-2024-001"
+  },
+  "sqa_organization": {
+    "independence": "SQA 向项目经理汇报，独立于开发团队",
+    "personnel": {"sqa_lead": 1, "sqa_engineers": 2, "auditors": 2},
+    "authority": "针对关键质量问题有停工权；上报至项目经理"
+  },
+  "assurance_activities": {
+    "process_assurance": {
+      "description": "验证开发过程符合 PSAC、SDDP 与 DO-178C",
+      "activities": [
+        {"activity": "SRR/PDR/CDR/TRR 过程审计", "frequency": "每里程碑", "criteria": "PSAC/SDDP 合规"},
+        {"activity": "过程内评审：需求、设计、代码", "frequency": "每阶段", "criteria": "标准合规、追溯性"},
+        {"activity": "工具确认证据评审", "frequency": "每工具一次", "criteria": "DO-330 合规"},
+        {"activity": "配置管理审计", "frequency": "季度 + 里程碑", "criteria": "SCMP 合规"}
+      ]
+    },
+    "product_assurance": {
+      "description": "验证软件产品满足需求与标准",
+      "activities": [
+        {"activity": "需求评审 (完整性、正确性、可测性)", "phase": "需求", "criteria": "SRS 标准、FHA 追溯"},
+        {"activity": "设计评审 (架构、详细、接口)", "phase": "设计", "criteria": "SDD 标准、SRS 分配"},
+        {"activity": "代码评审 (MISRA C、DO-178C 补充、复杂度)", "phase": "编码", "criteria": "SCS 合规、静态分析无高/中发现"},
+        {"activity": "测试大纲评审", "phase": "验证", "criteria": "SVS 合规、需求覆盖"},
+        {"activity": "测试执行见证", "phase": "验证", "criteria": "VTP 合规、异常处理"},
+        {"activity": "覆盖率分析评审 (MC/DC 100%)", "phase": "验证", "criteria": "DO-178C 6.4.4 节"}
+      ]
+    },
+    "configuration_assurance": {
+      "description": "验证 CM 过程与基线完整性",
+      "activities": [
+        {"activity": "PDR/CDR/TRR/FCA/PCA 基线审计", "frequency": "每里程碑", "criteria": "SCMP、所有 CI 已识别"},
+        {"activity": "变更请求评审与批准跟踪", "frequency": "持续", "criteria": "CCB 流程、影响分析"},
+        {"activity": "PCA 时 SCI 验证", "frequency": "一次", "criteria": "所有 CI 与交付配置一致"}
+      ]
+    }
+  },
+  "reviews_and_audits": {
+    "formal_reviews": [
+      {"review": "SRR - 系统需求评审", "participants": ["SQA", "系统", "软件", "认证"], "artifacts": ["PSAC", "SDDP", "SQAP", "SCMP", "FHA 草稿"]},
+      {"review": "PDR - 初步设计评审", "participants": ["SQA", "系统", "软件", "认证"], "artifacts": ["SRS", "初步 SDD", "SDS", "SCS", "FHA 定稿"]},
+      {"review": "CDR - 关键设计评审", "participants": ["SQA", "系统", "软件", "认证"], "artifacts": ["SDD 完整", "源码", "VTP 草稿", "SSA 定稿"]},
+      {"review": "TRR - 测试就绪评审", "participants": ["SQA", "验证", "认证"], "artifacts": ["VTP 批准", "测试环境确认", "回归通过"]},
+      {"review": "FCA - 功能配置审计", "participants": ["SQA", "配置管理", "认证"], "artifacts": ["所有测试结果", "覆盖率报告", "异常报告"]},
+      {"review": "PCA - 物理配置审计", "participants": ["SQA", "配置管理", "认证"], "artifacts": ["SCI 定稿", "交付包"]}
+    ],
+    "in_process_reviews": [
+      {"review": "需求走查", "frequency": "每 SRS 章节", "participants": ["SQA", "需求工程", "系统工程"]},
+      {"review": "设计走查", "frequency": "每 SDD 组件", "participants": ["SQA", "设计工程", "架构师"]},
+      {"review": "代码检查", "frequency": "每模块", "participants": ["SQA", "编码人员", "同行评审"]},
+      {"review": "测试用例评审", "frequency": "每测试大纲", "participants": ["SQA", "测试工程", "需求工程"]}
+    ],
+    "audits": [
+      {"audit": "过程审计", "scope": "PSAC/SDDP 合规", "frequency": "季度", "team": ["SQA 主管", "审计员"]},
+      {"audit": "工具确认审计", "scope": "DO-330 证据", "frequency": "每工具", "team": ["SQA 主管", "工具工程"]},
+      {"audit": "CM 审计", "scope": "SCMP 合规", "frequency": "半年", "team": ["SQA 主管", "CM"]}
+    ]
+  },
+  "metrics_and_reporting": {
+    "process_metrics": [
+      {"metric": "需求易变性", "definition": "(新增+删除+变更)/总需求数", "threshold": "PDR 后 < 5%", "reporting": "月度"},
+      {"metric": "缺陷密度", "definition": "每 KLOC 开放缺陷数", "threshold": "高/中严重 < 0.5/KLOC", "reporting": "测试期周度"},
+      {"metric": "测试覆盖", "definition": "已覆盖需求/总需求", "threshold": "TRR 时 100%", "reporting": "周度"},
+      {"metric": "结构覆盖", "definition": "语句/判定/MC/DC 覆盖", "threshold": "FCA 时 MC/DC 100%", "reporting": "测试期周度"},
+      {"metric": "进度偏差", "definition": "计划 vs 实际里程碑日期", "threshold": "< 10%", "reporting": "月度"},
+      {"metric": "异常老化", "definition": "高/中严重异常开放天数", "threshold": "高 <30天、中 <60天", "reporting": "周度"}
+    ],
+    "reports": [
+      {"report": "月度 SQA 状态报告", "audience": "项目经理、认证", "content": ["指标", "审计发现", "未决问题", "风险"]},
+      {"report": "里程碑 SQA 总结", "audience": "评审委员会", "content": ["合规状态", "未决异常", "建议"]},
+      {"report": "异常趋势报告", "audience": "软件主管、验证主管", "content": ["按严重度分布", "关闭率", "根因分析"]},
+      {"report": "最终 SQA 认证报告", "audience": "认证机构", "content": ["所有活动完成", "所有发现解决", "合规声明"]}
+    ]
+  },
+  "anomaly_management": {
+    "process": "所有异常记录在跟踪系统 (Jira/GitLab)。分级：关键/高/中/低。关键/高需根因分析与修复验证。",
+    "severity_definitions": {
+      "Critical": "安全影响、DAL A 需求失败、数据损坏、系统崩溃",
+      "High": "无安全影响的 DAL A 需求失败、DAL B 需求失败",
+      "Medium": "DAL C 需求失败、性能退化、易用性问题",
+      "Low": "外观、文档、增强"
+    },
+    "escalation": "关键：24h 修复或停工。高：5天。中：30天。低：下一版本。",
+    "closure": "独立测试验证修复；SQA 批准关键/高严重异常关闭"
+  },
+  "tool_qualification_assurance": {
+    "process": "所有用于认证证据的工具按 DO-330 确认",
+    "activities": [
+      {"tool_category": "需求管理", "tql": "TQL-1", "evidence": ["工具确认计划", "工具运行需求", "工具验证用例", "工具验证结果"]},
+      {"tool_category": "基于模型设计/代码生成", "tql": "TQL-1", "evidence": ["工具确认计划", "工具运行需求", "工具验证用例", "工具验证结果"]},
+      {"tool_category": "编译器/链接器", "tql": "TQL-1", "evidence": ["厂商确认套件", "项目专用验证"]},
+      {"tool_category": "静态分析", "tql": "TQL-1", "evidence": ["工具确认计划", "规则集验证", "假阳性/阴性分析"]},
+      {"tool_category": "覆盖率分析", "tql": "TQL-1", "evidence": ["工具确认计划", "MC/DC 算法验证"]}
+    ]
+  },
+  "subcontractor_supplier_management": {
+    "rtos_vendor": "预认证 RTOS (VxWorks 653 / LynxOS-178)。验收：厂商确认套件评审、项目专用验证。",
+    "tool_vendors": "确认套件评审。必要时项目专用补充。",
+    "hardware_suppliers": "显示单元、处理器板 - 按 DO-254 硬件保证协调。"
+  },
+  "records_management": {
+    "retention": "机型寿命 + 10 年，按法规要求",
+    "storage": "受控文档管理系统，含备份",
+    "access": "SQA 控制访问；审计员只读"
+  }
+}

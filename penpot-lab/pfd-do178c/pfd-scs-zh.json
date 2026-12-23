@@ -1,0 +1,123 @@
+{
+  "document": {
+    "id": "PFD-SCS-2024-001",
+    "version": "1.0",
+    "date": "2024-11",
+    "title": "软件编码标准 - PFD 主飞行显示器",
+    "dal": "A",
+    "standard": "DO-178C / ED-12C, MISRA C:2012",
+    "related_psac": "PFD-PSAC-2024-001",
+    "related_sds": "PFD-SDS-2024-001"
+  },
+  "language": {
+    "primary": "C (C99 子集)",
+    "generated_from": "Simulink/Stateflow 经 Embedded Coder 生成",
+    "manual_code": "平台适配层、RTOS 抽象、驱动",
+    "standard": "MISRA C:2012 Amendment 1 + DO-178C 补充"
+  },
+  "naming_conventions": {
+    "files": "ModuleName.c / ModuleName.h (PascalCase，最长 31 字符)",
+    "functions": "ModuleName_ActionObject (如 Attitude_ComputePitch)",
+    "variables": "snake_case 带模块前缀 (如 attitude_pitch_deg)",
+    "constants": "UPPER_SNAKE 带模块前缀 (如 ATTITUDE_MAX_PITCH_DEG)",
+    "types": "PascalCase 带 _t 后缀 (如 AttitudeData_t)",
+    "enums": "PascalCase 带 _e 后缀 (如 AttitudeValidity_e)",
+    "macros": "UPPER_SNAKE 带 MODULE_ 前缀 (如 ATTITUDE_DEG_TO_RAD)",
+    "struct_members": "snake_case",
+    "defensive": "除标准 SI 单位 (deg, rad, kt, ft, fpm, hz) 外不缩写"
+  },
+  "misra_rules": {
+    "mandatory": "所有强制规则零违规",
+    "required": "所有要求规则零违规，偏离需正式流程",
+    "advisory": "建议规则尽量遵循；偏离需文档化",
+    "tool_enforcement": "Polyspace / LDRA 配置 MISRA C:2012 配置文件",
+    "deviation_process": "偏离申请 -> 技术评审 -> SQA 批准 -> 代码中记录"
+  },
+  "specific_rules": {
+    "control_flow": [
+      "禁用 goto (Rule 15.1)",
+      "禁用递归 (Rule 17.2)",
+      "所有循环有编译期可确定的最大迭代次数 (Rule 21.1)",
+      "switch 语句：覆盖所有 case，含 default (Rule 16.4)",
+      "if-else-if 链：必须有最终 else (Rule 15.7)"
+    ],
+    "data_types": [
+      "使用 stdint.h 固定宽度类型 (uint8_t, int16_t, float32_t) (Rule 10.1)",
+      "无改变符号或精度的隐式转换 (Rule 10.3)",
+      "所有转换显式强制类型转换 (Rule 10.5)",
+      "除硬件寄存器映射外禁用位域 (Rule 19.2)"
+    ],
+    "pointers_arrays": [
+      "除数组索引外禁用指针运算 (Rule 18.1)",
+      "禁用变长数组 (Rule 18.8)",
+      "数组访问前检查边界 (Rule 18.1)",
+      "解引用前检查空指针 (Rule 18.1)"
+    ],
+    "functions": [
+      "单函数 ≤60 行 (不含注释)",
+      "参数 ≤5 个",
+      "圈复杂度 ≤10",
+      "倾向单一出口点",
+      "函数原型在头文件，内部用 static",
+      "const 正确性：指针参数能 const 则 const"
+    ],
+    "memory": [
+      "初始化后禁用动态分配 (禁止 malloc/free)",
+      "所有对象静态或栈上且有界",
+      "栈使用分析：最大 80% 分区栈",
+      "静态分析验证无内存泄漏"
+    ],
+    "initialization": [
+      "声明时初始化所有变量 (Rule 9.1)",
+      "结构体用指定初始化器",
+      "数组显式初始化",
+      "无未初始化读取"
+    ],
+    "preprocessor": [
+      "不用 #define 定义常量 - 用 const/enum (Rule 19.4)",
+      ".c 文件中无条件编译 - 仅头文件做平台适配",
+      "所有头文件有防重复包含 (#pragma once 推荐)",
+      "无递归包含"
+    ],
+    "comments": [
+      "文件头：用途、作者、版本、DAL、追溯",
+      "函数头：用途、输入、输出、前/后置条件、DAL",
+      "复杂算法：行内解释",
+      "MISRA 偏离：/* MISRA DEVIATION: rule - justification */",
+      "无死代码 (注释掉的) - 用版本控制"
+    ]
+  },
+  "generated_code_standards": {
+    "model_settings": [
+      "子系统生成可复用函数",
+      "无全局数据存储 - 用信号路由",
+      "单任务、周期执行",
+      "定点运算用整数优化",
+      "除 NVRAM 外无自定义存储类"
+    ],
+    "review": "生成代码评审：命名合规、MISRA 合规、到模型的追溯"
+  },
+  "platform_adaptation": {
+    "rtos_abstraction": "所有 RTOS 调用封装在 Platform_* 函数",
+    "time_services": "Platform_GetTimeUs(), Platform_GetCycleCount()",
+    "memory_services": "Platform_MemCpy, Platform_MemSet (已验证)",
+    "communication": "Platform_SendARINC429, Platform_ReceiveARINC664",
+    "health": "Platform_ReportError, Platform_WatchdogKick"
+  },
+  "code_review": {
+    "checklist": [
+      "MISRA 合规 (工具+人工)",
+      "到设计元素的追溯",
+      "函数复杂度 ≤10",
+      "栈使用在预算内",
+      "错误处理完整",
+      "初始化完整",
+      "Const 正确性",
+      "无禁止构造",
+      "注释准确充分",
+      "命名规范合规"
+    ],
+    "roles": "作者 + 同行评审 + SQA 见证",
+    "record": "跟踪系统记录评审记录、发现与关闭"
+  }
+}

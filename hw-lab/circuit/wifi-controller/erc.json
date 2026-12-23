@@ -1,0 +1,203 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-22T23:16:49",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.9",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/17016504-2da7-493a-a7d6-b08ad48d5f1a",
+            "violations": [
+                {
+                    "description": "The current configuration does not include the symbol library 'power'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR01 [VCC]",
+                            "pos": {
+                                "x": 49.53,
+                                "y": 30.48
+                            },
+                            "uuid": "b979e0a2-ed30-4472-bf37-c6ae4f20aae3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Local and global labels have same name",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR01 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 49.53,
+                                "y": 30.48
+                            },
+                            "uuid": "bd98159d-7f44-416f-a610-a77b0bae9814"
+                        },
+                        {
+                            "description": "Label 'VCC'",
+                            "pos": {
+                                "x": 54.61,
+                                "y": 30.48
+                            },
+                            "uuid": "74acb8d3-77a5-40f4-a926-826a5e1b937a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "same_local_global_label"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+                    "items": [
+                        {
+                            "description": "Symbol R1 [R]",
+                            "pos": {
+                                "x": 49.53,
+                                "y": 49.53
+                            },
+                            "uuid": "df10412d-78c2-4db6-9fea-10db1d7f27c7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Device'",
+                    "items": [
+                        {
+                            "description": "Symbol R1 [R]",
+                            "pos": {
+                                "x": 49.53,
+                                "y": 49.53
+                            },
+                            "uuid": "df10412d-78c2-4db6-9fea-10db1d7f27c7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'power'",
+                    "items": [
+                        {
+                            "description": "Symbol #FLG02 [PWR_FLAG]",
+                            "pos": {
+                                "x": 54.61,
+                                "y": 30.48
+                            },
+                            "uuid": "3f5bc77f-957e-496d-9a7c-49c1b13d7558"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'LED_SMD'",
+                    "items": [
+                        {
+                            "description": "Symbol D1 [LED]",
+                            "pos": {
+                                "x": 69.85,
+                                "y": 49.53
+                            },
+                            "uuid": "de531ec3-b11c-4198-ad3a-18677c5d4163"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Device'",
+                    "items": [
+                        {
+                            "description": "Symbol D1 [LED]",
+                            "pos": {
+                                "x": 69.85,
+                                "y": 49.53
+                            },
+                            "uuid": "de531ec3-b11c-4198-ad3a-18677c5d4163"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'power'",
+                    "items": [
+                        {
+                            "description": "Symbol #FLG01 [PWR_FLAG]",
+                            "pos": {
+                                "x": 69.85,
+                                "y": 69.85
+                            },
+                            "uuid": "315b9b78-3c60-4204-ba77-2666677246b1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'power'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR02 [GND]",
+                            "pos": {
+                                "x": 69.85,
+                                "y": 69.85
+                            },
+                            "uuid": "6ae977f4-4b93-4a30-a7ff-74d7283af07d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Local and global labels have same name",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR02 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 69.85,
+                                "y": 69.85
+                            },
+                            "uuid": "41a4655e-0e0f-420b-940d-54256cf2365c"
+                        },
+                        {
+                            "description": "Label 'GND'",
+                            "pos": {
+                                "x": 69.85,
+                                "y": 69.85
+                            },
+                            "uuid": "20f0bd3e-257d-4378-bab5-912a00e600c3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "same_local_global_label"
+                }
+            ]
+        }
+    ],
+    "source": "wifi_controller.kicad_sch"
+}

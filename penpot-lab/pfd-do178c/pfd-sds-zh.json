@@ -1,0 +1,109 @@
+{
+  "document": {
+    "id": "PFD-SDS-2024-001",
+    "version": "1.0",
+    "date": "2024-11",
+    "title": "软件设计标准 - PFD 主飞行显示器",
+    "dal": "A",
+    "standard": "DO-178C / ED-12C, ARINC 661",
+    "related_psac": "PFD-PSAC-2024-001",
+    "related_sddp": "PFD-SDDP-2024-001"
+  },
+  "design_principles": {
+    "modularity": "高内聚、低耦合。组件按 SRS 功能分配对齐。",
+    "partitioning": "按 ARINC 653 实施空间与时间分区。飞行关键功能在 DAL A 分区。",
+    "determinism": "定时执行，初始化后无动态内存分配，循环有界。",
+    "robustness": "防御性编程，输入验证，错误检测/包容，故障安全默认值。",
+    "traceability": "每个设计元素追溯至 SRS 需求。维护双向追溯。"
+  },
+  "architectural_design": {
+    "top_level_structure": {
+      "partitions": [
+        {"name": "显示管理", "dal": "A", "components": ["ARINC 661 服务器", "符号渲染", "帧合成", "VSYNC 同步"]},
+        {"name": "飞行数据处理", "dal": "A", "components": ["ADIRU 接口", "姿态计算", "空速计算", "高度计算", "航向计算"]},
+        {"name": "领航显示", "dal": "A", "components": ["ND 模式管理", "图层管理", "符号管理", "地图投影", "TCAS/TAWS 叠加"]},
+        {"name": "发动机指示", "dal": "B", "components": ["EICAS 接口", "发动机参数处理", "趋势计算", "极限监视"]},
+        {"name": "告警系统", "dal": "A", "components": ["告警管理器", "优先级仲裁", "语音接口", "视觉通告", "BIT 管理"]},
+        {"name": "模式管理", "dal": "A", "components": ["FCU 接口", "FMA 处理器", "AFDS 模式逻辑", "状态机"]},
+        {"name": "显示控制", "dal": "B", "components": ["DCP 接口", "亮度控制", "色彩模式管理", "对比度控制"]},
+        {"name": "平台服务", "dal": "A", "components": ["RTOS 抽象", "时间服务", "内存管理", "通信服务", "健康监视"]}
+      ]
+    },
+    "scheduling": {
+      "major_frame": "16.67ms (60Hz)",
+      "minor_frames": "4 x 4.167ms",
+      "partition_slots": [
+        {"partition": "显示管理", "budget": "6ms", "frequency": "60Hz"},
+        {"partition": "飞行数据处理", "budget": "4ms", "frequency": "50Hz"},
+        {"partition": "领航显示", "budget": "3ms", "frequency": "30Hz"},
+        {"partition": "发动机指示", "budget": "1ms", "frequency": "10Hz"},
+        {"partition": "告警系统", "budget": "1ms", "frequency": "60Hz"},
+        {"partition": "模式管理", "budget": "1ms", "frequency": "20Hz"},
+        {"partition": "显示控制", "budget": "0.5ms", "frequency": "10Hz"},
+        {"partition": "平台服务", "budget": "0.5ms", "frequency": "60Hz"}
+      ]
+    },
+    "memory_map": {
+      "code": "0x00000000 - 0x00FFFFFF (16MB)",
+      "ro_data": "0x01000000 - 0x01FFFFFF (16MB)",
+      "rw_data": "0x02000000 - 0x02FFFFFF (16MB)",
+      "stack": "0x03000000 - 0x030FFFFF (每分区 1MB)",
+      "heap": "无 (仅静态分配)",
+      "nvram": "0x04000000 - 0x0400FFFF (64KB)",
+      "framebuffer": "0x05000000 - 0x05FFFFFF (16MB, 双缓冲)",
+      "shared_memory": "0x06000000 - 0x06FFFFFF (16MB, 分区间共享)"
+    }
+  },
+  "detailed_design_standards": {
+    "component_structure": {
+      "interface": "公共头文件：函数原型、数据类型、错误码",
+      "private": "静态函数与数据不暴露",
+      "initialization": "单一初始化函数，分区启动时调用",
+      "cyclic": "每个次帧时隙单一周期函数",
+      "shutdown": "单一清理函数"
+    },
+    "data_flow": {
+      "principle": "尽可能单向数据流。生产者-消费者通过序列计数器的共享内存。",
+      "validation": "所有输入在分区边界验证。检查范围、变化率、有效标志。",
+      "timestamping": "所有传感器数据在源头打时间戳。使用前检查时效 (最多 2 帧)。"
+    },
+    "error_handling": {
+      "categories": ["瞬态 (重试)", "永久 (故障安全)", "配置 (告警维护)"],
+      "strategy": "检测 -> 包容 -> 上报 -> 恢复/降级",
+      "reporting": "所有错误记录到健康监视器，含时间戳、分区、错误码、上下文"
+    },
+    "interfaces": {
+      "external": "ARINC 429/664 经平台通信服务。ICD 文档定义。",
+      "internal": "双缓冲序列锁共享内存。ARINC 661 服务器 API 用于显示。",
+      "discrete": "DCP 经 GPIO/中断。去抖动并验证。"
+    }
+  },
+  "arinc_661_design": {
+    "server_structure": {
+      "layers": ["基础层 (内核、组件)", "组件层 (标准组件)", "应用层 (PFD 专用组件)"],
+      "widgets": [
+        {"name": "PFD_Attitude", "type": "Custom", "description": "天地、地平线、俯仰刻度、滚转刻度、飞机标符、飞行指引"},
+        {"name": "PFD_SpeedTape", "type": "Custom", "description": "垂直带、色带、V 型速度、趋势矢量"},
+        {"name": "PFD_AltitudeTape", "type": "Custom", "description": "垂直带、指针、SEL ALT、DH/MDA、垂直速度"},
+        {"name": "PFD_Heading", "type": "Custom", "description": "弧段/全圆罗盘、指针、风标、航迹"},
+        {"name": "PFD_FMA", "type": "Custom", "description": "3x5 模式矩阵、颜色语义"},
+        {"name": "ND_Map", "type": "Custom", "description": "PLAN/Rose 模式、图层、符号、光标"},
+        {"name": "EICAS_Engine", "type": "Custom", "description": "圆形仪表、数字读数、趋势"},
+        {"name": "Alert_Annunciator", "type": "Custom", "description": "优先级消息列表、主警灯"}
+      ]
+    },
+    "symbol_definition": "所有符号在 SVD (服务器定义文件) 中按 ARINC 661 定义。矢量图 (SVG 源)、栅格回退。状态变体：正常、高亮、故障、调暗。",
+    "animation": "SVD 中声明式动画：过渡、闪烁、脉动。最大 60fps。有 GPU 加速则使用。"
+  },
+  "design_representation": {
+    "architecture": "SysML 块定义图 + 内部块图",
+    "behavior": "状态机 (Stateflow) 用于模式逻辑、告警、BIT",
+    "data_flow": "数据流图用于传感器处理流水线",
+    "interfaces": "ICD 文档 (ARINC 429/664 标签、ARINC 661 SVD)",
+    "traceability": "DOORS/Jama 追溯链：SRS 需求 -> 设计元素 -> 代码模块"
+  },
+  "design_reviews": {
+    "preliminary_design_review": "PDR 时：架构、分区、调度、内存映射、接口分配",
+    "critical_design_review": "CDR 时：详细设计、算法、状态机、ARINC 661 组件、错误处理"
+  }
+}

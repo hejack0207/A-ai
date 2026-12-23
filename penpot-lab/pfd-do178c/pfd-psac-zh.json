@@ -1,0 +1,123 @@
+{
+  "document": {
+    "id": "PFD-PSAC-2024-001",
+    "version": "1.0",
+    "date": "2024-11",
+    "title": "软件认证计划 - PFD 主飞行显示器",
+    "dal": "A",
+    "standard": "DO-178C / ED-12C",
+    "related_srs": "PFD-SRS-2024-001",
+    "related_fha": "PFD-FHA-2024-001",
+    "related_ssa": "PFD-SSA-2024-001"
+  },
+  "project_overview": {
+    "system_name": "主飞行显示器 (PFD)",
+    "aircraft_type": "运输类 (CS-25/CCAR-25)",
+    "software_level": "DAL A",
+    "development_approach": "基于模型设计，采用 ARINC 661 服务器",
+    "target_hardware": "显示单元：8.4\"/10.1\" LCD，1600x1200，ARGB8888；处理器：多核 ARM，DAL A RTOS",
+    "interfaces": ["ADIRU (ARINC 429/664)", "FCU (ARINC 429/664)", "FMC (ARINC 429/664)", "EICAS (ARINC 429/664)", "TCAS/TAWS (ARINC 429/664)", "显示 (ARINC 661)", "DCP (离散/ARINC 429)", "维护 (ARINC 429/664)"]
+  },
+  "psac_sections": {
+    "3.1_system_overview": {
+      "description": "PFD 提供主飞行参考，包括姿态、空速、高度、航向、领航、发动机指示与告警，符合 CS-25.1322、CS-25.1335、CS-25.1581。",
+      "functions": ["姿态参考", "空速/高度显示", "领航显示", "发动机指示", "告警/警告", "模式通告", "显示管理"]
+    },
+    "3.2_software_levels": {
+      "description": "按 FHA-PFD-2024-001，PFD 所有软件功能指定为 DAL A。PFD 应用内无 DAL 分级。",
+      "levels": {"DAL_A": ["所有 PFD 功能"], "DAL_B": ["无"], "DAL_C": ["无"], "DAL_D": ["无"]}
+    },
+    "3.3_development_processes": {
+      "planning": ["PSAC (本文档)", "SDDP - 软件开发计划", "SQAP - 软件质量保证计划", "SCMP - 软件配置管理计划"],
+      "development": ["SRS - 软件需求标准", "SDS - 软件设计标准", "SCS - 软件编码标准", "SDD - 软件设计描述"],
+      "verification": ["SVS - 软件验证标准", "VTP - 验证测试大纲", "测试用例", "测试结果", "覆盖率分析"],
+      "configuration": ["SCI - 软件配置索引", "SCM - 配置管理记录"],
+      "quality": ["SQA 记录", "过程保证记录", "工具确认记录"]
+    },
+    "3.4_development_environment": {
+      "requirements_tool": "DOORS Next / Jama Connect (按 DO-330 确认)",
+      "design_tool": "Simulink/Stateflow 配 DO-178C 确认套件 (按 DO-330 确认)",
+      "code_generator": "Embedded Coder (按 DO-330 确认)",
+      "compiler": "Wind River Diab / Green Hills (目标平台已确认)",
+      "rtos": "Wind River VxWorks 653 / LynxOS-178 (DAL A 认证)",
+      "static_analysis": "Polyspace / LDRA (按 DO-330 确认)",
+      "coverage": "LDRA / VectorCAST (MC/DC 已确认)",
+      "version_control": "Git，签名提交，分支保护，追溯钩子",
+      "ci_cd": "Jenkins/GitLab CI，自动构建、静态分析、单测、覆盖率"
+    },
+    "3.5_verification_approach": {
+      "requirements_based_testing": "100% 需求覆盖，测试用例追溯至 SRS。每个需求有明确通过/失败判据。",
+      "structural_coverage": {
+        "statement": "100%",
+        "decision": "100%",
+        "mc_dc": "100% (DAL A)",
+        "function_call": "100%"
+      },
+      "robustness_testing": "边界值分析、等价类划分、错误注入、时序/压力测试",
+      "integration_testing": "增量集成：单元 -> 子系统 -> 系统 -> 机载集成",
+      "regression_testing": "每次提交自动回归；里程碑全量回归",
+      "hardware_in_loop": "HIL 仿真，真实 ADIRU/FCU/FMC 激励器",
+      "flight_test": "按 CS-25 附录开展开发试飞"
+    },
+    "3.6_tool_qualification": {
+      "tql_1_criteria": "工具输出作为认证证据；工具错误可能影响安全",
+      "qualified_tools": [
+        {"tool": "需求管理 (DOORS/Jama)", "tql": "TQL-1", "qualification": "DO-330 工具确认套件"},
+        {"tool": "基于模型设计 (Simulink/Stateflow)", "tql": "TQL-1", "qualification": "DO-330 MathWorks 确认套件"},
+        {"tool": "代码生成器 (Embedded Coder)", "tql": "TQL-1", "qualification": "DO-330 MathWorks 确认套件"},
+        {"tool": "编译器 (Diab/GHS)", "tql": "TQL-1", "qualification": "厂商 DO-178C 确认套件"},
+        {"tool": "静态分析 (Polyspace/LDRA)", "tql": "TQL-1", "qualification": "DO-330 厂商确认套件"},
+        {"tool": "覆盖率分析 (LDRA/VectorCAST)", "tql": "TQL-1", "qualification": "DO-330 厂商确认套件"}
+      ]
+    },
+    "3.7_reuse_previously_developed": {
+      "description": "无复用既有软件。本项目所有软件新开发。",
+      "reused_components": []
+    },
+    "3.8_parameter_data_items": {
+      "description": "配置参数存 NVRAM：亮度曲线、色觉模式、对比度设置、单位偏好。按 DO-178C 11.20 节验证。",
+      "items": [
+        {"id": "PDI-001", "name": "Brightness_Curve", "type": "float[10]", "criticality": "DAL B", "verification": "范围检查、单调性"},
+        {"id": "PDI-002", "name": "Color_Vision_Mode", "type": "enum", "criticality": "DAL C", "verification": "合法枚举值"},
+        {"id": "PDI-003", "name": "Contrast_Settings", "type": "uint8[3]", "criticality": "DAL C", "verification": "范围检查"},
+        {"id": "PDI-004", "name": "Unit_Preferences", "type": "bitfield", "criticality": "DAL C", "verification": "合法组合"}
+      ]
+    },
+    "3.9_configuration_management": {
+      "tool": "Git + Git LFS (二进制)",
+      "branching_strategy": "main (发布)、develop (集成)、feature/* (特性)、hotfix/* (紧急修复)",
+      "baselines": ["SRR - 系统需求评审", "PDR - 初步设计评审", "CDR - 关键设计评审", "TRR - 测试就绪评审", "FCA - 功能配置审计", "PCA - 物理配置审计"],
+      "change_control": "PDR 后所有变更通过 CR/CCB。紧急修复走 hotfix 分支加速评审。"
+    },
+    "3.10_quality_assurance": {
+      "sqap": "SQAP-PFD-2024-001",
+      "audits": ["SRR/PDR/CDR/TRR 过程审计", "FCA/PCA 产品审计", "工具确认审计"],
+      "metrics": ["需求易变性", "缺陷密度", "覆盖率趋势", "进度偏差"]
+    },
+    "3.11_liaison": {
+      "certification_authority": "CAAC / EASA",
+      "meetings": ["SRR", "PDR", "CDR", "TRR", "FCA", "PCA"],
+      "deliverables_per_milestone": {
+        "SRR": ["PSAC", "SDDP", "SQAP", "SCMP", "FHA (草稿)"],
+        "PDR": ["SRS", "SDD (初步)", "SDS", "SCS", "SVS", "FHA (定稿)", "SSA (初步)"],
+        "CDR": ["SDD (完整)", "源码 (完整)", "VTP", "SSA (定稿)"],
+        "TRR": ["测试大纲 (批准)", "测试环境就绪", "覆盖率分析计划"],
+        "FCA": ["所有验证完成", "MC/DC 100%", "所有异常关闭"],
+        "PCA": ["SCI 定稿", "所有配置项识别", "交付包就绪"]
+      }
+    }
+  },
+  "schedule_milestones": [
+    {"milestone": "SRR", "target_date": "2024-12", "exit_criteria": ["PSAC 批准", "FHA 草稿评审", "计划基线"]},
+    {"milestone": "PDR", "target_date": "2025-03", "exit_criteria": ["SRS 基线", "初步 SDD 评审", "标准基线", "FHA 定稿"]},
+    {"milestone": "CDR", "target_date": "2025-06", "exit_criteria": ["SDD 完整", "代码完整", "VTP 草稿", "SSA 定稿"]},
+    {"milestone": "TRR", "target_date": "2025-09", "exit_criteria": ["测试大纲批准", "测试环境确认", "回归套件通过"]},
+    {"milestone": "FCA", "target_date": "2025-12", "exit_criteria": ["所有测试通过", "MC/DC 100%", "无高严重度未决异常"]},
+    {"milestone": "PCA", "target_date": "2026-01", "exit_criteria": ["SCI 定稿", "所有 CI 交付", "认证包就绪"]}
+  ],
+  "resources": {
+    "personnel": {"software_engineers": 12, "verification_engineers": 8, "sqa": 2, "config_manager": 1, "tool_qualification": 2},
+    "facilities": ["开发实验室", "集成测试台", "HIL 仿真器", "试飞飞机"],
+    "budget_ref": "项目预算 Rev 3"
+  }
+}

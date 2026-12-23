@@ -1,0 +1,191 @@
+{
+  "document": {
+    "id": "PFD-SRD-2024-001",
+    "version": "1.0",
+    "date": "2024-11",
+    "title": "PFD 主飞行显示器系统需求文档",
+    "dal": "A",
+    "standard": "ARP4754A / DO-178C / CS-25",
+    "related_fha": "PFD-FHA-2024-001",
+    "related_ssa": "PFD-SSA-2024-001"
+  },
+  "system_overview": {
+    "system_name": "主飞行显示器系统 (PFDS)",
+    "aircraft_application": "运输类 (CS-25/CCAR-25)",
+    "function": "提供俯仰、滚转、空速、高度、航向、领航、发动机指示与告警的主飞行参考",
+    "interfaces": {
+      "ADIRU": "ARINC 429/664, 4 通道, 50Hz, 俯仰/滚转/航向/空速/高度/机体角速度",
+      "FCU": "ARINC 429/664, 模式选择, SPD/HDG/ALT/VS 目标, 气压设置",
+      "FMC": "ARINC 429/664, 飞行计划, V型速度, 性能数据, 进近程序",
+      "EICAS": "ARINC 429/664, 发动机参数 (N1/N2/EGT/FF/振动/油压/油温/油量), 系统状态",
+      "TCAS": "ARINC 429, TA/RA 告警, 交通数据",
+      "TAWS": "ARINC 429, 地形威胁, 高度监控, 风切变",
+      "Display": "ARINC 661 服务器, 1600x1200 ARGB8888, 60Hz, 8.4\"/10.1\" LCD",
+      "DCP": "离散/ARINC 429, 范围旋钮, 模式按钮, 光标轨迹球, 亮度/对比度/色温",
+      "Aural": "ARINC 429 标签 350, 抖动杆离散量",
+      "Maintenance": "ARINC 429 标签 350, 以太网日志下载"
+    },
+    "operating_conditions": {
+      "temperature": "-40°C 至 +70°C (工作), -55°C 至 +85°C (存储)",
+      "altitude": "0 至 50,000 ft",
+      "vibration": "RTCA DO-160G 第 8 节, Curve M",
+      "humidity": "38°C 下 95% RH",
+      "EMI": "RTCA DO-160G 第 20/21 节, Category Z",
+      "power": "28 VDC ± 20%, 115 VAC 400Hz (显示背光)"
+    }
+  },
+  "system_functions": [
+    {
+      "id": "SF-001",
+      "title": "姿态参考",
+      "description": "基于 ADIRU 显示飞机姿态 (俯仰、滚转、偏航) 并带完好性监视",
+      "safety_class": "DAL A",
+      "performance": "精度 ≤ 0.1°, 延迟 ≤ 50ms, 更新率 ≥ 50Hz",
+      "failure_modes": ["无效数据", "画面冻结", "误导性姿态"],
+      "mitigation": "交叉侧比较, 有效标志, ATT FAIL 告警"
+    },
+    {
+      "id": "SF-002",
+      "title": "空速显示",
+      "description": "显示 IAS、TAS、马赫数、速度趋势，带色带和 V 型速度标记",
+      "safety_class": "DAL A",
+      "performance": "IAS 精度 ≤ 1kt, 马赫 ≤ 0.01, 趋势更新 10Hz",
+      "failure_modes": ["错误空速", "缺失 V 型速度", "错误色带"],
+      "mitigation": "FMC 交叉核对, PLI 指示, 失速警告集成"
+    },
+    {
+      "id": "SF-003",
+      "title": "高度显示",
+      "description": "显示气压高度、无线电高度、选定高度、垂直速度并带告警",
+      "safety_class": "DAL A",
+      "performance": "气压高度 ≤ 20ft, 无线电高度 ≤ 2ft (<500ft), VS ≤ 100fpm",
+      "failure_modes": ["错误高度", "缺失高度告警", "错误 DH/MDA"],
+      "mitigation": "按 CS-25.1322 高度告警, 与 ADIRU 交叉核对"
+    },
+    {
+      "id": "SF-004",
+      "title": "航向/领航显示",
+      "description": "显示磁/真航向、选定航向、HCDI, 领航图带 TCAS/TAWS 叠加",
+      "safety_class": "DAL A",
+      "performance": "航向精度 ≤ 1°, HCDI 按 CS-25.1327",
+      "failure_modes": ["错误航向", "缺失偏差", "TCAS RA 未显示"],
+      "mitigation": "交叉侧比较, TCAS RA 抢占 (≤200ms)"
+    },
+    {
+      "id": "SF-005",
+      "title": "飞行模式通告",
+      "description": "显示 AFDS 滚转/俯仰/推力/进近/着陆模式及颜色语义",
+      "safety_class": "DAL A",
+      "performance": "模式转换 ≤ 1.5s, 颜色语义按 ARINC 661",
+      "failure_modes": ["模式混淆", "缺失模式", "错误颜色"],
+      "mitigation": "双通道 AFDS, 模式转换动画, 颜色编码"
+    },
+    {
+      "id": "SF-006",
+      "title": "发动机指示",
+      "description": "显示 N1/N2/EGT/FF/振动/油压/油温/油量, 趋势矢量与极限监视",
+      "safety_class": "DAL B",
+      "performance": "更新率 ≥ 10Hz, 趋势 30s 预测",
+      "failure_modes": ["错误发动机参数", "缺失超限"],
+      "mitigation": "EICAS 交叉核对, 极限监视告警"
+    },
+    {
+      "id": "SF-007",
+      "title": "告警与警告",
+      "description": "按优先级显示警告/警戒/通告, 语音告警, 主警灯",
+      "safety_class": "DAL A",
+      "performance": "警告显示 ≤ 200ms, 语音同步, 最多 11 条",
+      "failure_modes": ["缺失警告", "错误优先级", "语音失败"],
+      "mitigation": "优先级仲裁器, TCAS/TAWS 专用路径, 离散主警灯"
+    },
+    {
+      "id": "SF-008",
+      "title": "显示管理",
+      "description": "管理日间/夜间/黄昏模式, 亮度, 色觉模式, 互备",
+      "safety_class": "DAL B (亮度/告警为 A)",
+      "performance": "亮度 0.3-1000 cd/m², 转换 500ms/2s",
+      "failure_modes": ["显示不可读", "错误模式", "互备失败"],
+      "mitigation": "环境光传感器带迟滞, 手动覆盖, PFD/ND 互备"
+    },
+    {
+      "id": "SF-009",
+      "title": "内置测试",
+      "description": "PBIT ≤ 30s, CBIT 持续运行, 故障上报机组与维护",
+      "safety_class": "DAL A",
+      "performance": "PBIT ≤ 30s, CBIT 每次帧, 维护日志 1000 条",
+      "failure_modes": ["未检出故障", "误报警"],
+      "mitigation": "全面测试覆盖, 按 ATA 章节维护代码"
+    }
+  ],
+  "safety_requirements": [
+    {
+      "id": "SR-SAF-001",
+      "description": "无单一故障导致主飞行显示功能丧失",
+      "dal": "A",
+      "verification": "FHA/SSA 分析, 故障注入测试"
+    },
+    {
+      "id": "SR-SAF-002",
+      "description": "安全关键参数从传感器到显示的端到端延迟 ≤ 100ms",
+      "dal": "A",
+      "verification": "时序分析, 高速相机测量"
+    },
+    {
+      "id": "SR-SAF-003",
+      "description": "显示刷新 60Hz 与 VSYNC 同步, 抖动 ≤ 1 帧",
+      "dal": "A",
+      "verification": "示波器测量, 帧统计"
+    },
+    {
+      "id": "SR-SAF-004",
+      "description": "色彩编码在所有光照条件和色觉缺陷下可区分",
+      "dal": "A",
+      "verification": "光度计测量, 色盲模拟测试"
+    },
+    {
+      "id": "SR-SAF-005",
+      "description": "TCAS RA 在 200ms 内抢占 ND 模式并显示 RA 引导",
+      "dal": "A",
+      "verification": "TCAS 模拟器集成测试"
+    },
+    {
+      "id": "SR-SAF-006",
+      "description": "失速警告在触发后 200ms 内激活, 包含听觉、视觉、触觉提示",
+      "dal": "A",
+      "verification": "ADIRU/AOA 模拟器故障注入测试"
+    },
+    {
+      "id": "SR-SAF-007",
+      "description": "系统支持优雅降级: 单 ADIRU 丢失、单总线丢失、显示通道丢失",
+      "dal": "A",
+      "verification": "各降级模式故障注入测试"
+    },
+    {
+      "id": "SR-SAF-008",
+      "description": "所有安全关键软件按 DO-178C 达成 MC/DC 覆盖",
+      "dal": "A",
+      "verification": "结构覆盖率分析报告"
+    }
+  ],
+  "environmental_qualification": {
+    "temperature_altitude": "RTCA DO-160G 第 4 节, Category D1",
+    "humidity": "RTCA DO-160G 第 6 节, Category A",
+    "vibration": "RTCA DO-160G 第 8 节, Curve M",
+    "shock": "RTCA DO-160G 第 7 节, Category B",
+    "EMI": "RTCA DO-160G 第 20/21 节, Category Z",
+    "power_input": "RTCA DO-160G 第 16 节, Category Z",
+    "lightning": "RTCA DO-160G 第 22/23 节, Level 3",
+    "icing": "RTCA DO-160G 第 24 节, Category A (仅显示器)"
+  },
+  "reliability_requirements": {
+    "mtbf": "≥ 20,000 小时 (显示单元), ≥ 50,000 小时 (处理器)",
+    "mttr": "≤ 30 分钟 (LRU 更换)",
+    "availability": "≥ 0.9999 (派遣可靠性)"
+  },
+  "traceability": {
+    "fha_hazards": ["FHA-PFD-01", "FHA-PFD-12"],
+    "ssa_faults": ["SSA-PFD-001", "SSA-PFD-050"],
+    "srs_requirements": "PFD-SRS-2024-001",
+    "llr_requirements": "PFD-LLR-2024-001"
+  }
+}

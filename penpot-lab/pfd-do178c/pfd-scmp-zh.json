@@ -1,0 +1,106 @@
+{
+  "document": {
+    "id": "PFD-SCMP-2024-001",
+    "version": "1.0",
+    "date": "2024-11",
+    "title": "软件配置管理计划 - PFD 主飞行显示器",
+    "dal": "A",
+    "standard": "DO-178C / ED-12C",
+    "related_psac": "PFD-PSAC-2024-001",
+    "related_sddp": "PFD-SDDP-2024-001"
+  },
+  "cm_organization": {
+    "cm_manager": "待定",
+    "cm_team": 1,
+    "responsibilities": ["配置识别", "变更控制", "状态核算", "配置审计", "发布管理"]
+  },
+  "configuration_identification": {
+    "cis": [
+      {"ci_id": "CI-PFD-SRS", "name": "软件需求规格说明书", "type": "文档", "format": "JSON/PDF", "baseline": "PDR", "repository": "Git", "branch": "main"},
+      {"ci_id": "CI-PFD-SDS", "name": "软件设计标准", "type": "文档", "format": "PDF", "baseline": "PDR", "repository": "Git", "branch": "main"},
+      {"ci_id": "CI-PFD-SCS", "name": "软件编码标准", "type": "文档", "format": "PDF", "baseline": "PDR", "repository": "Git", "branch": "main"},
+      {"ci_id": "CI-PFD-SDD", "name": "软件设计描述", "type": "文档", "format": "JSON/PDF", "baseline": "CDR", "repository": "Git", "branch": "main"},
+      {"ci_id": "CI-PFD-SRC", "name": "源代码", "type": "代码", "format": "C/Simulink", "baseline": "CDR", "repository": "Git", "branch": "main"},
+      {"ci_id": "CI-PFD-SVS", "name": "软件验证标准", "type": "文档", "format": "PDF", "baseline": "CDR", "repository": "Git", "branch": "main"},
+      {"ci_id": "CI-PFD-VTP", "name": "验证测试大纲", "type": "文档", "format": "JSON/PDF", "baseline": "TRR", "repository": "Git", "branch": "main"},
+      {"ci_id": "CI-PFD-TEST", "name": "测试用例与结果", "type": "测试", "format": "JSON/CSV", "baseline": "FCA", "repository": "Git", "branch": "main"},
+      {"ci_id": "CI-PFD-COV", "name": "覆盖率分析报告", "type": "报告", "format": "HTML/PDF", "baseline": "FCA", "repository": "Git", "branch": "main"},
+      {"ci_id": "CI-PFD-BIN", "name": "可执行二进制", "type": "二进制", "format": "ELF", "baseline": "FCA", "repository": "Git LFS", "branch": "releases"},
+      {"ci_id": "CI-PFD-PDI", "name": "参数数据项", "type": "数据", "format": "JSON", "baseline": "FCA", "repository": "Git", "branch": "main"},
+      {"ci_id": "CI-PFD-SCI", "name": "软件配置索引", "type": "文档", "format": "JSON/PDF", "baseline": "PCA", "repository": "Git", "branch": "main"},
+      {"ci_id": "CI-PFD-ARINC661", "name": "ARINC 661 服务器定义文件", "type": "数据", "format": "XML/SVD", "baseline": "CDR", "repository": "Git LFS", "branch": "main"}
+    ],
+    "identification_scheme": "CI-PFD-<TYPE>-<NNN>-<VERSION>",
+    "versioning": "代码用语义化版本 (MAJOR.MINOR.PATCH)；文档用修订号 (1.0, 1.1, 2.0)"
+  },
+  "change_control": {
+    "process": "所有变更通过 Jira/GitLab 的 Change Request (CR)",
+    "phases": {
+      "pre_pdr": "非正式 - 开发者直接提交 feature 分支，PR 评审",
+      "post_pdr": "正式 - 需 CR，CCB 批准，影响分析，SQA 签署",
+      "post_cdr": "严格 - CR + CCB + 认证影响分析，可能需重新验证",
+      "post_fca": "仅紧急 - CR + CCB + 项目经理 + 认证机构通知"
+    },
+    "ccb": {
+      "members": ["项目经理 (主席)", "软件主管", "系统主管", "SQA 主管", "认证代表", "CM 经理"],
+      "meeting_frequency": "活跃开发期周会；紧急情况临时召开",
+      "decision_criteria": ["安全影响", "进度影响", "成本影响", "认证影响", "技术可行性"]
+    },
+    "cr_fields": ["CR_ID", "标题", "描述", "原因", "受影响_CI", "影响分析", "安全评估", "建议方案", "测试计划", "进度", "批准状态", "实施状态", "验证状态"]
+  },
+  "status_accounting": {
+    "reports": [
+      {"report": "每日构建状态", "audience": "开发团队", "content": ["构建成败", "新缺陷", "开放 CR"]},
+      {"report": "周度 CM 状态", "audience": "项目经理、软件主管", "content": ["CI 版本", "按状态分 CR", "基线状态"]},
+      {"report": "里程碑 CM 总结", "audience": "评审委员会", "content": ["基线内容", "上一基线后变更", "开放 CR", "SCI 草稿"]}
+    ],
+    "tracking_tool": "Jira/GitLab 集成 Git"
+  },
+  "configuration_audits": {
+    "fca": {
+      "timing": "所有验证完成后",
+      "scope": ["所有需求已验证", "所有测试大纲已执行", "MC/DC 100%", "所有异常解决", "所有 CI 与批准基线一致"],
+      "team": ["SQA", "CM", "验证主管", "认证代表"],
+      "output": "FCA 报告含发现与建议"
+    },
+    "pca": {
+      "timing": "FCA 关闭后",
+      "scope": ["SCI 中识别所有 CI", "CI 版本与交付配置一致", "交付介质验证", "所有文档完整"],
+      "team": ["SQA", "CM", "认证代表"],
+      "output": "PCA 报告、最终 SCI"
+    }
+  },
+  "release_management": {
+    "release_types": [
+      {"type": "内部开发版", "frequency": "每日", "criteria": "构建通过静态分析、单测", "distribution": "仅开发团队"},
+      {"type": "集成版", "frequency": "每集成阶段", "criteria": "组件测试通过", "distribution": "集成测试团队"},
+      {"type": "里程碑版", "frequency": "SRR, PDR, CDR, TRR", "criteria": "满足里程碑出口标准", "distribution": "评审委员会、认证"},
+      {"type": "认证版", "frequency": "FCA, PCA", "criteria": "所有验证完成、异常解决", "distribution": "认证机构"}
+    ],
+    "release_process": "Git 打标签 (vX.Y.Z-milestone)，从标签构建，签名二进制，打包发布说明，附 SCI 摘录"
+  },
+  "tool_management": {
+    "tools_under_cm": [
+      {"tool": "Git", "version": "2.x", "purpose": "版本控制", "cm_control": "Yes"},
+      {"tool": "Jira/GitLab", "version": "当前", "purpose": "问题/CR 跟踪", "cm_control": "Yes"},
+      {"tool": "Simulink/Stateflow", "version": "R2024a", "purpose": "基于模型设计", "cm_control": "Yes"},
+      {"tool": "Embedded Coder", "version": "R2024a", "purpose": "代码生成", "cm_control": "Yes"},
+      {"tool": "编译器 (Diab/GHS)", "version": "合格版本", "purpose": "编译", "cm_control": "Yes"},
+      {"tool": "RTOS (VxWorks 653)", "version": "认证版本", "purpose": "运行时", "cm_control": "Yes"},
+      {"tool": "静态分析 (Polyspace)", "version": "合格版本", "purpose": "静态分析", "cm_control": "Yes"},
+      {"tool": "覆盖率 (LDRA)", "version": "合格版本", "purpose": "覆盖率分析", "cm_control": "Yes"}
+    ],
+    "tool_baselines": "工具版本 PDR 冻结；变更需 CCB + 工具重新确认"
+  },
+  "archive_and_backup": {
+    "repository": "Git (主) + GitLab/GitHub (镜像)",
+    "backup_frequency": "每日增量、每周全量",
+    "retention": "项目寿命 + 10 年",
+    "offsite": "异地备份"
+  },
+  "vendor_cm": {
+    "rtos": "厂商交付认证基线；项目维护补丁分支如需要",
+    "tools": "厂商确认套件归档；项目专用补充纳入 CM",
+    "hardware": "显示单元、处理器 - 按 DO-254 协调管理硬件 CI"
+  }
+}

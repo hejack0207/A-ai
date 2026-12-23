@@ -1,0 +1,1379 @@
+{
+  "document": {
+    "id": "PFD-UI-SPEC-2024-001",
+    "version": "1.0",
+    "date": "2024-11",
+    "related_srs": "PFD-SRS-2024-001",
+    "title": "PFD 主飞行显示器 UI/UX 设计规范"
+  },
+  "requirements": [
+    {
+      "id": "REQ-1.1",
+      "section": "1.1",
+      "title": "设计目标",
+      "description": "构建符合 CCAR-25/CS-25、SAE ARP4102/ARP4103、ARINC 661/744A、SAE AS8034 的 PFD 用户界面，确保飞行员在全飞行包线内的态势感知、决策准确性与操作效率。",
+      "type": "functional",
+      "priority": "critical",
+      "verification": ["formal_verification", "eye_tracking_experiment"],
+      "traceability": ["CCAR-25", "CS-25", "ARP4102", "ARP4103", "ARINC_661", "ARINC_744A", "AS8034"]
+    },
+    {
+      "id": "REQ-1.2.1",
+      "section": "1.2",
+      "title": "安全第一原则",
+      "description": "关键信息永不遮挡，误读概率 < 1e-7。",
+      "type": "safety",
+      "priority": "critical",
+      "verification": ["formal_verification", "eye_tracking_experiment"],
+      "metric": "misread_probability < 1e-7"
+    },
+    {
+      "id": "REQ-1.2.2",
+      "section": "1.2",
+      "title": "一致性原则",
+      "description": "全机队统一符号、色彩、交互、术语。",
+      "type": "usability",
+      "priority": "high",
+      "verification": ["symbol_library_audit", "cross_type_consistency_test"]
+    },
+    {
+      "id": "REQ-1.2.3",
+      "section": "1.2",
+      "title": "可见性原则",
+      "description": "关键参数在 3° 视野内，对比度 ≥ 10:1。",
+      "type": "usability",
+      "priority": "critical",
+      "verification": ["photometer_measurement", "FOV_analysis"],
+      "metric": "contrast_ratio >= 10:1, FOV <= 3deg"
+    },
+    {
+      "id": "REQ-1.2.4",
+      "section": "1.2",
+      "title": "极简主义原则",
+      "description": "非关键信息分级隐藏，减少认知负荷。",
+      "type": "usability",
+      "priority": "high",
+      "verification": ["NASA_TLX", "task_completion_time"],
+      "metric": "NASA_TLX <= 40"
+    },
+    {
+      "id": "REQ-1.2.5",
+      "section": "1.2",
+      "title": "容错性原则",
+      "description": "危险操作双重确认、撤销机制、状态可逆。",
+      "type": "safety",
+      "priority": "high",
+      "verification": ["operation_error_injection_test"]
+    },
+    {
+      "id": "REQ-1.2.6",
+      "section": "1.2",
+      "title": "可预测性原则",
+      "description": "模式转换可视化、系统状态透明，模式感知准确率 ≥ 99%。",
+      "type": "usability",
+      "priority": "high",
+      "verification": ["mode_awareness_test"],
+      "metric": "mode_awareness_accuracy >= 99%"
+    },
+    {
+      "id": "REQ-1.3.1",
+      "section": "1.3",
+      "title": "适用显示器",
+      "description": "支持机长侧 PFD (PFD1) 和副驾驶侧 PFD (PFD2)。",
+      "type": "functional",
+      "priority": "critical"
+    },
+    {
+      "id": "REQ-1.3.2",
+      "section": "1.3",
+      "title": "显示器硬件",
+      "description": "8.4\" / 10.1\" 高亮 LCD，1600x1200 像素，ARGB8888。",
+      "type": "hardware",
+      "priority": "critical"
+    },
+    {
+      "id": "REQ-1.3.3",
+      "section": "1.3",
+      "title": "显示模式",
+      "description": "日间/夜间/黄昏三模式，亮度自适应 0.3~1000 cd/m²。",
+      "type": "functional",
+      "priority": "high"
+    },
+    {
+      "id": "REQ-2.1.1",
+      "section": "2.1",
+      "title": "网格布局",
+      "description": "状态栏 40px，FMA 120px，左侧边栏 180px（速度带），中央 ADI 600x600px 核心区，右侧边栏 180px（高度/航向），底部信息栏 120px。原点 (0,0) 左上角，X 向右，Y 向下。ADI 中心在 (900, 500)。",
+      "type": "layout",
+      "priority": "critical",
+      "verification": ["pixel_measurement"]
+    },
+    {
+      "id": "REQ-2.2.1",
+      "section": "2.2",
+      "title": "10.1\" 响应式断点",
+      "description": "缩放 1.0x，核心区 600x600px，基准字体 14pt。",
+      "type": "layout",
+      "priority": "high"
+    },
+    {
+      "id": "REQ-2.2.2",
+      "section": "2.2",
+      "title": "8.4\" 响应式断点",
+      "description": "缩放 0.83x，核心区 500x500px，基准字体 12pt。",
+      "type": "layout",
+      "priority": "high"
+    },
+    {
+      "id": "REQ-2.2.3",
+      "section": "2.2",
+      "title": "降级模式断点",
+      "description": "缩放 0.5x (800x600)，核心区 300x300px，基准字体 10pt。",
+      "type": "layout",
+      "priority": "medium"
+    },
+    {
+      "id": "REQ-3.1.1",
+      "section": "3.1.1",
+      "title": "ADI 天空区域",
+      "description": "上半圆，半径 280px。日间 #0066CC，夜间 #003366，填充。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["color_measurement", "geometry_measurement"]
+    },
+    {
+      "id": "REQ-3.1.2",
+      "section": "3.1.1",
+      "title": "ADI 地面区域",
+      "description": "下半圆，半径 280px。日间 #8B4513，夜间 #4A2511，填充。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["color_measurement", "geometry_measurement"]
+    },
+    {
+      "id": "REQ-3.1.3",
+      "section": "3.1.1",
+      "title": "ADI 地平线",
+      "description": "中央水平线，长 560px，#FFFFFF，3px 线宽。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-3.1.4",
+      "section": "3.1.1",
+      "title": "ADI 俯仰刻度",
+      "description": "±90°，主刻度每 2.5°，次刻度每 1°，#FFFFFF，主 2px/次 1px。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["geometry_measurement"]
+    },
+    {
+      "id": "REQ-3.1.5",
+      "section": "3.1.1",
+      "title": "ADI 滚转刻度",
+      "description": "顶部圆弧，±180°，10°/20°/30°/45°/60° 标记，#FFFFFF，2px。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["geometry_measurement"]
+    },
+    {
+      "id": "REQ-3.1.6",
+      "section": "3.1.1",
+      "title": "ADI 滚转指针",
+      "description": "顶部三角指针指向当前滚转角，#FFFFFF，3px。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["geometry_measurement"]
+    },
+    {
+      "id": "REQ-3.1.7",
+      "section": "3.1.1",
+      "title": "ADI 飞机标符",
+      "description": "固定中心，翼展 120px，机头 20px，#FFFF00（黄），3px 实线。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-3.1.8",
+      "section": "3.1.1",
+      "title": "ADI 飞行指引十字",
+      "description": "可移动，±20° 俯仰/滚转指令，#00FF00（绿），4px。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-3.1.9",
+      "section": "3.1.1",
+      "title": "ADI 侧滑指示器",
+      "description": "底部梯形滑块，±β20°，#FFFF00，2px。",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["geometry_measurement"]
+    },
+    {
+      "id": "REQ-3.1.10",
+      "section": "3.1.2",
+      "title": "ADI 俯仰动画",
+      "description": "天地背景随俯仰角平移，滚转时整体旋转（飞机标符固定）。",
+      "type": "behavior",
+      "priority": "critical",
+      "verification": ["animation_test"]
+    },
+    {
+      "id": "REQ-3.1.11",
+      "section": "3.1.2",
+      "title": "ADI 超姿态保护",
+      "description": "俯仰 > ±30° 或滚转 > ±60° 时：天地颜色饱和度降低 50%，飞机标符放大 1.2x。",
+      "type": "behavior",
+      "priority": "critical",
+      "verification": ["unusual_attitude_test"]
+    },
+    {
+      "id": "REQ-3.1.12",
+      "section": "3.1.2",
+      "title": "ADI 飞行指引平滑",
+      "description": "十字指针采用二阶临界阻尼插值（τ=150ms）防止跳变。",
+      "type": "behavior",
+      "priority": "high",
+      "verification": ["animation_test", "latency_test"]
+    },
+    {
+      "id": "REQ-3.1.13",
+      "section": "3.1.2",
+      "title": "ADI 失效显示",
+      "description": "ADIRU 失效：红色斜线叠加 + 红字 \"ATT FAIL\"，飞机标符变灰。",
+      "type": "behavior",
+      "priority": "critical",
+      "verification": ["failure_injection_test"]
+    },
+    {
+      "id": "REQ-3.1.14",
+      "section": "3.1.3",
+      "title": "ADI 双击校准",
+      "description": "双击姿态区进入姿态校准模式（维护），边框闪烁黄绿。",
+      "type": "interaction",
+      "priority": "low",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-3.1.15",
+      "section": "3.1.3",
+      "title": "ADI 飞行指引长按",
+      "description": "长按飞行指引十字 300ms 后弹出 AFDS 模式详情弹窗。",
+      "type": "interaction",
+      "priority": "medium",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-3.2.1",
+      "section": "3.2",
+      "title": "速度带宽度",
+      "description": "左侧边栏宽 180px。",
+      "type": "layout",
+      "priority": "critical"
+    },
+    {
+      "id": "REQ-3.2.2",
+      "section": "3.2.2",
+      "title": "速度带红色顶端色带",
+      "description": "Vne 到 Vmo/Mmo，结构极限，#FF0000，闪烁 2Hz。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["color_measurement", "animation_test"]
+    },
+    {
+      "id": "REQ-3.2.3",
+      "section": "3.2.2",
+      "title": "速度带黄色上部色带",
+      "description": "Vmo/Mmo 到 Vfe，颤振/襟翼极限，#FFB400。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-3.2.4",
+      "section": "3.2.2",
+      "title": "速度带白色色带",
+      "description": "Vfe 到 Vno，襟翼展开范围，#FFFFFF。",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-3.2.5",
+      "section": "3.2.2",
+      "title": "速度带绿色色带",
+      "description": "Vs1 到 Vno，正常工作范围，#00E600。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-3.2.6",
+      "section": "3.2.2",
+      "title": "速度带黄色下部色带",
+      "description": "Vs0 到 Vs1，预失速/起飞构型，#FFB400。",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-3.2.7",
+      "section": "3.2.2",
+      "title": "速度带红色底端色带 (PLI)",
+      "description": "< Vs0，失速保护边界，#FF0000，脉动动画。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["color_measurement", "animation_test"]
+    },
+    {
+      "id": "REQ-3.2.8",
+      "section": "3.2.3",
+      "title": "关键速度标记 (V-Speeds)",
+      "description": "V1/VR/V2（白，起飞），Vref/Vls（绿/琥珀，进近），Vfe（白，襟翼），Vle（白，起落架）。位置：速度带右侧。",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-3.2.9",
+      "section": "3.2.4",
+      "title": "速度趋势矢量",
+      "description": "当前 IAS 指针旁垂直线段，长度 = 未来 10 秒预测变化。绿(加速)/琥珀(减速>2kt/s)/红(减速>5kt/s或接近 PLI)。更新率 10Hz。",
+      "type": "behavior",
+      "priority": "high",
+      "verification": ["animation_test", "update_rate_test"]
+    },
+    {
+      "id": "REQ-3.3.1",
+      "section": "3.3",
+      "title": "高度带宽度",
+      "description": "右侧边栏宽 180px。",
+      "type": "layout",
+      "priority": "critical"
+    },
+    {
+      "id": "REQ-3.3.2",
+      "section": "3.3.2",
+      "title": "高度带滚动范围",
+      "description": "±5000ft 视野，20ft/100ft 刻度，滚动平滑插值 50ms。",
+      "type": "behavior",
+      "priority": "critical",
+      "verification": ["animation_test", "geometry_measurement"]
+    },
+    {
+      "id": "REQ-3.3.3",
+      "section": "3.3.2",
+      "title": "当前高度指针",
+      "description": "黄色三角指向数值，固定在带中央视觉位置。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-3.3.4",
+      "section": "3.3.2",
+      "title": "选定高度 (SEL ALT)",
+      "description": "青色虚线横跨带宽带数字标签，来自 FCU。捕获时闪烁转常亮。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["color_measurement", "animation_test"]
+    },
+    {
+      "id": "REQ-3.3.5",
+      "section": "3.3.2",
+      "title": "决断高 (DH/DA)",
+      "description": "琥珀横线 + \"DH\" 标签，进近模式显示。",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["color_measurement", "geometry_measurement"]
+    },
+    {
+      "id": "REQ-3.3.6",
+      "section": "3.3.2",
+      "title": "最低下降高 (MDA)",
+      "description": "白色横线 + \"MDA\" 标签，非精密进近。",
+      "type": "visual",
+      "priority": "medium",
+      "verification": ["color_measurement", "geometry_measurement"]
+    },
+    {
+      "id": "REQ-3.3.7",
+      "section": "3.3.2",
+      "title": "无线电高度",
+      "description": "底部数字，<2500ft 显示。绿/琥珀/红分级。",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-3.3.8",
+      "section": "3.3.2",
+      "title": "垂直速度指针",
+      "description": "右侧圆弧指针，±6000 fpm。红线标记 ±2000/±4000/±6000。",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-3.3.9",
+      "section": "3.3.3",
+      "title": "高度偏离 > 900ft",
+      "description": "SEL ALT 标签琥珀闪烁。",
+      "type": "behavior",
+      "priority": "high",
+      "verification": ["alert_test"]
+    },
+    {
+      "id": "REQ-3.3.10",
+      "section": "3.3.3",
+      "title": "高度偏离 > 300ft 且垂直速度指向偏离",
+      "description": "SEL ALT 红闪烁 + 垂直速度红弧，\"ALTITUDE\" 语音。",
+      "type": "behavior",
+      "priority": "critical",
+      "verification": ["alert_test", "aural_test"]
+    },
+    {
+      "id": "REQ-3.3.11",
+      "section": "3.3.3",
+      "title": "接近 DH (RA < DH+100ft)",
+      "description": "DH 标签绿闪烁，\"MINIMUMS\" 语音。",
+      "type": "behavior",
+      "priority": "critical",
+      "verification": ["alert_test", "aural_test"]
+    },
+    {
+      "id": "REQ-3.3.12",
+      "section": "3.3.3",
+      "title": "穿越 DH 且未看见跑道",
+      "description": "DH 标签红闪烁，\"DECIDE\" 语音。",
+      "type": "behavior",
+      "priority": "critical",
+      "verification": ["alert_test", "aural_test"]
+    },
+    {
+      "id": "REQ-3.4.1",
+      "section": "3.4.1",
+      "title": "航向弧段视图",
+      "description": "默认弧段视图：当前航向指针（黄三角）固定中央，显示当前航向 ±30°。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["geometry_measurement"]
+    },
+    {
+      "id": "REQ-3.4.2",
+      "section": "3.4.2",
+      "title": "航向全圆视图 (PLAN)",
+      "description": "PLAN 模式或按压 HDG 按钮时显示 360° 完整罗盘玫瑰，真北向上。飞机标符中央，航迹矢量、风标、航路点投影。",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["mode_test", "geometry_measurement"]
+    },
+    {
+      "id": "REQ-3.4.3",
+      "section": "3.4.3",
+      "title": "选定航向 (SEL HDG)",
+      "description": "青色虚线指针 + 数字标签，#00FFFF。",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["color_measurement", "geometry_measurement"]
+    },
+    {
+      "id": "REQ-3.4.4",
+      "section": "3.4.3",
+      "title": "飞行计划航向 (FPL HDG)",
+      "description": "白色细线指针，#FFFFFF。",
+      "type": "visual",
+      "priority": "medium",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-3.4.5",
+      "section": "3.4.3",
+      "title": "VOR/ILS 指针",
+      "description": "绿/青单/双指针，#00E600/#00FFFF。",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-3.4.6",
+      "section": "3.4.3",
+      "title": "航向偏差指示 (HCDI)",
+      "description": "本地化器偏离标尺，绿/琥珀/红。",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["color_measurement", "geometry_measurement"]
+    },
+    {
+      "id": "REQ-3.4.7",
+      "section": "3.4.3",
+      "title": "风标",
+      "description": "矢量箭头，长度正比风速，#00FFAA。",
+      "type": "visual",
+      "priority": "medium",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-3.4.8",
+      "section": "3.4.3",
+      "title": "航迹矢量",
+      "description": "虚线矢量，长度 = 30 秒预测，#00FFAA。",
+      "type": "visual",
+      "priority": "medium",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-3.5.1",
+      "section": "3.5.1",
+      "title": "FMA 布局矩阵",
+      "description": "3 行 × 5 列：滚转模式、俯仰模式、推力模式、进近模式、着陆模式。",
+      "type": "layout",
+      "priority": "critical",
+      "verification": ["layout_test"]
+    },
+    {
+      "id": "REQ-3.5.2",
+      "section": "3.5.2",
+      "title": "FMA 绿色 (激活态)",
+      "description": "激活模式，常亮。示例：NAV, CLB, LOC*。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-3.5.3",
+      "section": "3.5.2",
+      "title": "FMA 白色 (武装态)",
+      "description": "武装模式，常亮。示例：HDG, ALT, G/S。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-3.5.4",
+      "section": "3.5.2",
+      "title": "FMA 青色 (捕获态)",
+      "description": "捕获态，闪烁 1Hz 持续 5s 后转绿。模式文本后加 * 且背景青色闪烁。示例：LOC*, G/S*。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["color_measurement", "animation_test"]
+    },
+    {
+      "id": "REQ-3.5.5",
+      "section": "3.5.2",
+      "title": "FMA 琥珀色 (降级/故障)",
+      "description": "降级/故障，闪烁 2Hz 持续。示例：THR IDLE, FLARE FAIL。",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["color_measurement", "animation_test"]
+    },
+    {
+      "id": "REQ-3.5.6",
+      "section": "3.5.2",
+      "title": "FMA 红色 (失效/禁用)",
+      "description": "失效/禁用，闪烁 2Hz + 红框。示例：A/T OFF, A/P OFF。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["color_measurement", "animation_test"]
+    },
+    {
+      "id": "REQ-3.5.7",
+      "section": "3.5.3",
+      "title": "FMA 武装→捕获动画",
+      "description": "文本滑入 + 青色背景脉冲 (500ms) → 稳定绿色。",
+      "type": "behavior",
+      "priority": "high",
+      "verification": ["animation_test"]
+    },
+    {
+      "id": "REQ-3.5.8",
+      "section": "3.5.3",
+      "title": "FMA 激活→武装动画",
+      "description": "文本淡出 (300ms) → 新模式滑入。",
+      "type": "behavior",
+      "priority": "medium",
+      "verification": ["animation_test"]
+    },
+    {
+      "id": "REQ-3.5.9",
+      "section": "3.5.3",
+      "title": "FMA 故障降级动画",
+      "description": "原模式红框闪烁 (1s) → 新模式琥珀滑入。",
+      "type": "behavior",
+      "priority": "high",
+      "verification": ["animation_test"]
+    },
+    {
+      "id": "REQ-3.5.10",
+      "section": "3.5.3",
+      "title": "FMA 总转换时长",
+      "description": "所有转换 ≤ 1.5s，防止模式盲区。",
+      "type": "performance",
+      "priority": "critical",
+      "metric": "transition_duration <= 1.5s",
+      "verification": ["animation_test", "timing_test"]
+    },
+    {
+      "id": "REQ-4.1.1",
+      "section": "4.1",
+      "title": "ND 模式按钮",
+      "description": "DCP 面板：[ROSE NAV] [ROSE VOR] [ROSE ILS] [PLAN] [MAP] 模式按钮阵列。",
+      "type": "interaction",
+      "priority": "high",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-4.1.2",
+      "section": "4.1",
+      "title": "ND 范围旋钮",
+      "description": "RANGE 旋钮：10/20/40/80/160/320/640 NM。",
+      "type": "interaction",
+      "priority": "high",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-4.1.3",
+      "section": "4.1",
+      "title": "ND 图层开关",
+      "description": "[WXR] [STA] [WPT] [ARPT] [DATA] [POS] [TFC] 图层开关。",
+      "type": "interaction",
+      "priority": "high",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-4.2.1",
+      "section": "4.2",
+      "title": "ND 图层可见性规则",
+      "description": "航路/航路点全模式可见。VOR/NDB/DME 在 ROSE VOR 高亮。机场/跑道在 ROSE ILS 高亮。天气/地形仅 MAP 模式。TCAS 除 PLAN 外全模式。飞机航迹除 PLAN 外全模式。",
+      "type": "behavior",
+      "priority": "high",
+      "verification": ["mode_test", "layer_test"]
+    },
+    {
+      "id": "REQ-4.3.1",
+      "section": "4.3",
+      "title": "自机符号",
+      "description": "三角形 24x24px，黄色 (#FFFF00)，姿态向上/航迹向上可选。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-4.3.2",
+      "section": "4.3",
+      "title": "航路点符号",
+      "description": "菱形 16x16px，白色。激活航路点放大 1.5x 绿色。",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-4.3.3",
+      "section": "4.3",
+      "title": "VOR 符号",
+      "description": "圆+十字 20x20px，青色。频率标签旁显。",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-4.3.4",
+      "section": "4.3",
+      "title": "NDB 符号",
+      "description": "空心菱形 18x18px，白色。",
+      "type": "visual",
+      "priority": "medium",
+      "verification": ["geometry_measurement"]
+    },
+    {
+      "id": "REQ-4.3.5",
+      "section": "4.3",
+      "title": "机场符号",
+      "description": "五边形 22x22px，白色。有进近程序加绿框。",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-4.3.6",
+      "section": "4.3",
+      "title": "跑道符号",
+      "description": "矩形按比例，白色。ILS 跑道加绿标识。",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-4.3.7",
+      "section": "4.3",
+      "title": "TCAS TA 符号",
+      "description": "琥珀菱形 20x20px，带相对高度标签。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-4.3.8",
+      "section": "4.3",
+      "title": "TCAS RA 符号",
+      "description": "红方块 24x24px，带垂直速度趋势箭头。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-4.3.9",
+      "section": "4.3",
+      "title": "地形红色",
+      "description": "实心网格填充，红色。地形高度 > 机高 + 2000ft。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["color_measurement", "geometry_measurement"]
+    },
+    {
+      "id": "REQ-4.3.10",
+      "section": "4.3",
+      "title": "地形黄色",
+      "description": "实心网格填充，琥珀色。地形高度 > 机高 + 1000ft。",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["color_measurement", "geometry_measurement"]
+    },
+    {
+      "id": "REQ-4.3.11",
+      "section": "4.3",
+      "title": "天气颜色",
+      "description": "四级回波：绿/黄/红/洋红填充圆点按回波强度。",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-4.4.1",
+      "section": "4.4",
+      "title": "ND 光标样式",
+      "description": "白色十字准心 + 坐标标签 (经度/纬度/距离/方位/预计时间)。",
+      "type": "visual",
+      "priority": "medium",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-4.4.2",
+      "section": "4.4",
+      "title": "ND 光标操作",
+      "description": "轨迹球/触控移动，按压=确认/选择。光标平滑跟随 ≤20ms。",
+      "type": "interaction",
+      "priority": "high",
+      "metric": "cursor_latency <= 20ms",
+      "verification": ["latency_test"]
+    },
+    {
+      "id": "REQ-4.4.3",
+      "section": "4.4",
+      "title": "ND 航路点点击",
+      "description": "点击航路点：弹出详情卡片 (名称/类型/频率/高度限制/速度限制/进出航向/ETOPS信息)。",
+      "type": "interaction",
+      "priority": "medium",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-4.4.4",
+      "section": "4.4",
+      "title": "ND 机场点击",
+      "description": "点击机场：弹出机场信息 (跑道/进近图/气象/NOTAM/公司航班)。",
+      "type": "interaction",
+      "priority": "medium",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-4.4.5",
+      "section": "4.4",
+      "title": "ND 长按空白处",
+      "description": "长按 500ms 空白处：创建用户航路点/测距标记。",
+      "type": "interaction",
+      "priority": "low",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-5.1.1",
+      "section": "5.1",
+      "title": "EICAS 布局 (双发)",
+      "description": "双发并排布局：N1 圆形仪表，N2/EGT/FF/VIB 数字+趋势条，下方油压/油温/油量，推力模式标签 [TO]。",
+      "type": "layout",
+      "priority": "critical",
+      "verification": ["layout_test"]
+    },
+    {
+      "id": "REQ-5.2.1",
+      "section": "5.2",
+      "title": "N1 仪表",
+      "description": "圆形 0-110%，5%主/1%次刻度。红线 105%，黄弧 100-105%，绿弧 30-100%，黄三角指针。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-5.2.2",
+      "section": "5.2",
+      "title": "N2/N3 显示",
+      "description": "数字+趋势条。红线 110%，黄弧 105-110%，绿弧 50-105%。",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-5.2.3",
+      "section": "5.2",
+      "title": "EGT 仪表",
+      "description": "圆形 0-1000°C，50°C主刻度。红线 起飞/连续。黄弧 连续-起飞。绿弧 启动-连续。黄三角指针。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-5.2.4",
+      "section": "5.2",
+      "title": "燃油流量/油压/油温/油量显示",
+      "description": "数字+趋势条。油压/油温/油量组合竖条，各自红/黄/绿弧。",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-5.2.5",
+      "section": "5.2",
+      "title": "振动显示",
+      "description": "横条 0-5，0.5 刻度。红线 5.0，黄弧 4.0-5.0，绿弧 0-4.0。",
+      "type": "visual",
+      "priority": "medium",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-5.3.1",
+      "section": "5.3",
+      "title": "趋势矢量通用规则",
+      "description": "长度 = 预测 30 秒后位置。向上=增加，向下=减少。绿(正常)/琥珀(接近黄弧)/红(接近红线)。变化率超阈值显示 (N1>0.5%/30s, EGT>10°C/30s, FF>100kg/h/30s)。",
+      "type": "behavior",
+      "priority": "high",
+      "verification": ["animation_test", "threshold_test"]
+    },
+    {
+      "id": "REQ-5.4.1",
+      "section": "5.4",
+      "title": "EICAS 消息优先级",
+      "description": "警告(红) > 警戒(琥珀) > 通告(白/绿)。同级按系统优先级。",
+      "type": "behavior",
+      "priority": "critical",
+      "verification": ["priority_test"]
+    },
+    {
+      "id": "REQ-5.4.2",
+      "section": "5.4",
+      "title": "EICAS 最大显示条数",
+      "description": "最多 11 条，超出滚动。",
+      "type": "behavior",
+      "priority": "medium",
+      "verification": ["capacity_test"]
+    },
+    {
+      "id": "REQ-5.4.3",
+      "section": "5.4",
+      "title": "EICAS 确认机制",
+      "description": "MASTER CAUTION/WARNING 按钮，单条/全消。",
+      "type": "interaction",
+      "priority": "high",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-6.1.1",
+      "section": "6.1",
+      "title": "红色警告视觉",
+      "description": "红色全屏闪烁 2Hz + 红色主警灯 + 语音。示例：ENG FIRE, STALL, WINDSHEAR, GPWS PULL UP。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["alert_test", "aural_test", "flash_rate_test"]
+    },
+    {
+      "id": "REQ-6.1.2",
+      "section": "6.1",
+      "title": "琥珀警戒视觉",
+      "description": "琥珀局部高亮/闪烁 + 主警灯琥珀。单响/双响。示例：CONFIG, FUEL LO, HYD LO, TCAS TA。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["alert_test", "aural_test"]
+    },
+    {
+      "id": "REQ-6.1.3",
+      "section": "6.1",
+      "title": "白色通告视觉",
+      "description": "白色文本常亮，无听觉。示例：APU RUN, DOOR OPEN, MODE CHANGE。",
+      "type": "visual",
+      "priority": "medium",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-6.1.4",
+      "section": "6.1",
+      "title": "绿色状态视觉",
+      "description": "绿色文本常亮，无听觉。示例：A/P ENGAGED, A/T ARM, VNAV PTH。",
+      "type": "visual",
+      "priority": "medium",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-6.2.1",
+      "section": "6.2.1",
+      "title": "失速警告 UI",
+      "description": "红色全屏上下边框闪烁 2Hz。红色居中 \"STALL\" 模态框含 \"PUSH FORWARD\" 和 \"THRUST MAX\"。抖动棒启动 + \"STALL, STALL\" 语音 + 红色推力指令箭头。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["alert_test", "aural_test", "animation_test"]
+    },
+    {
+      "id": "REQ-6.2.2",
+      "section": "6.2.1",
+      "title": "失速警告触发条件",
+      "description": "AOA > 触发阈值 或 PLI 接触。",
+      "type": "behavior",
+      "priority": "critical",
+      "verification": ["trigger_test"]
+    },
+    {
+      "id": "REQ-6.2.3",
+      "section": "6.2.2",
+      "title": "TCAS RA ND 自动切换",
+      "description": "自动切 ND 到 ROSE NAV 10NM。红方块入侵机 + 垂直箭头。垂直速度带：红色禁飞弧 (CLIMB/DESCEND)。",
+      "type": "behavior",
+      "priority": "critical",
+      "verification": ["mode_test", "alert_test"]
+    },
+    {
+      "id": "REQ-6.2.4",
+      "section": "6.2.2",
+      "title": "TCAS RA 语音",
+      "description": "\"CLIMB, CLIMB NOW\" / \"DESCEND, DESCEND NOW\" / \"ADJUST VERTICAL SPEED\"。",
+      "type": "behavior",
+      "priority": "critical",
+      "verification": ["aural_test"]
+    },
+    {
+      "id": "REQ-6.2.5",
+      "section": "6.2.3",
+      "title": "TAWS 预警",
+      "description": "地形黄色填充 + \"TERRAIN\" 琥珀字。语音：\"TERRAIN, TERRAIN\"。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["alert_test", "aural_test"]
+    },
+    {
+      "id": "REQ-6.2.6",
+      "section": "6.2.3",
+      "title": "TAWS 警告",
+      "description": "地形红色填充 + \"TERRAIN\" 红字 + 拉起指令。语音：\"PULL UP, PULL UP\" / \"TERRAIN, PULL UP\"。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["alert_test", "aural_test"]
+    },
+    {
+      "id": "REQ-6.2.7",
+      "section": "6.2.3",
+      "title": "TAWS 高度监控",
+      "description": "\"TOO LOW TERRAIN/GEAR/FLAPS\" 配对应语音。",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["alert_test", "aural_test"]
+    },
+    {
+      "id": "REQ-6.2.8",
+      "section": "6.2.3",
+      "title": "风切变预警",
+      "description": "\"WINDSHEAR AHEAD\" 琥珀字。语音：\"WINDSHEAR AHEAD\"。",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["alert_test", "aural_test"]
+    },
+    {
+      "id": "REQ-6.2.9",
+      "section": "6.2.3",
+      "title": "风切变警告",
+      "description": "\"WINDSHEAR\" 红字 + TO/GA 提示。语音：\"WINDSHEAR, WINDSHEAR, WINDSHEAR\"。",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["alert_test", "aural_test"]
+    },
+    {
+      "id": "REQ-7.1.1",
+      "section": "7.1",
+      "title": "DCP 范围旋钮",
+      "description": "顺时针=增大范围，逆时针=减小。24 档刻度感，范围值实时显示。",
+      "type": "interaction",
+      "priority": "high",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-7.1.2",
+      "section": "7.1",
+      "title": "DCP 模式按钮",
+      "description": "按下=循环切换，长按 3 秒=默认模式。按钮背光对应模式亮起。",
+      "type": "interaction",
+      "priority": "high",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-7.1.3",
+      "section": "7.1",
+      "title": "DCP 光标轨迹球",
+      "description": "移动光标，按压=确认/选择。光标平滑跟随 ≤20ms。",
+      "type": "interaction",
+      "priority": "high",
+      "metric": "cursor_latency <= 20ms",
+      "verification": ["latency_test"]
+    },
+    {
+      "id": "REQ-7.1.4",
+      "section": "7.1",
+      "title": "DCP 亮度旋钮",
+      "description": "顺时针=增亮，逆时针=降暗。实时预览，自动/手动切换。",
+      "type": "interaction",
+      "priority": "high",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-7.1.5",
+      "section": "7.1",
+      "title": "DCP 对比度旋钮",
+      "description": "顺时针=增加，逆时针=减少。实时预览。",
+      "type": "interaction",
+      "priority": "medium",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-7.1.6",
+      "section": "7.1",
+      "title": "DCP 色温按钮",
+      "description": "循环 日/夜/自动，长按=重置默认。图标指示当前模式。",
+      "type": "interaction",
+      "priority": "medium",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-7.2.1",
+      "section": "7.2",
+      "title": "触控单指点击",
+      "description": "选择/确认/弹出详情。等效光标按压。",
+      "type": "interaction",
+      "priority": "medium",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-7.2.2",
+      "section": "7.2",
+      "title": "触控单指拖拽",
+      "description": "移动光标/平移地图(PLAN/MAP)。惯性滚动 300ms。",
+      "type": "interaction",
+      "priority": "medium",
+      "verification": ["interaction_test", "animation_test"]
+    },
+    {
+      "id": "REQ-7.2.3",
+      "section": "7.2",
+      "title": "触控双指捏合",
+      "description": "缩放地图范围。等效范围旋钮。",
+      "type": "interaction",
+      "priority": "medium",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-7.2.4",
+      "section": "7.2",
+      "title": "触控双指旋转",
+      "description": "旋转地图航向(PLAN模式)。真北向上/航迹向上切换。",
+      "type": "interaction",
+      "priority": "low",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-7.2.5",
+      "section": "7.2",
+      "title": "触控长按 500ms",
+      "description": "右键菜单/上下文操作：创建航路点/测距/删除。",
+      "type": "interaction",
+      "priority": "low",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-7.3.1",
+      "section": "7.3",
+      "title": "键盘快捷键 (维护/训练)",
+      "description": "F1-F5=直接切 ND 模式。上/下=范围增减。左/右=光标移动。回车=确认。空格=亮度自动/手动。Ctrl+D=日/夜切换。Ctrl+Shift+R=PFD/ND 互备。",
+      "type": "interaction",
+      "priority": "low",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-8.1.1",
+      "section": "8.1",
+      "title": "视觉状态机",
+      "description": "上电自检 (PBIT) -> 正常运行 (日间/夜间/黄昏自动) -> {高负荷 (进近/着陆, 自动隐藏), 降级运行 (单总线/单 ADIRU), 维护模式 (地面工程)} -> 关机/复位。",
+      "type": "behavior",
+      "priority": "high",
+      "verification": ["state_machine_test"]
+    },
+    {
+      "id": "REQ-8.2.1",
+      "section": "8.2",
+      "title": "亮度/色温自动曲线",
+      "description": "0-1 lux: 5-15% 亮度, 2000K 夜间。1-10: 15-40%, 2500K 夜间。10-100: 40-70%, 3500K 黄昏。100-1000: 70-90%, 4500K 日间。1000-10000: 90-100%, 6500K 高亮日间。>10000: 100% 锁定, 6500K 阳光直射。",
+      "type": "behavior",
+      "priority": "high",
+      "verification": ["photometer_test", "color_temp_test"]
+    },
+    {
+      "id": "REQ-8.2.2",
+      "section": "8.2",
+      "title": "亮度/色温过渡动画",
+      "description": "亮度变化 500ms 缓动，色温 2s 线性插值。手动覆盖锁定 30 秒后恢复自动。",
+      "type": "behavior",
+      "priority": "medium",
+      "verification": ["animation_test", "timing_test"]
+    },
+    {
+      "id": "REQ-9.1.1",
+      "section": "9.1",
+      "title": "色盲模式 红色替代",
+      "description": "深红 + 斜线纹理，适用红绿色盲。",
+      "type": "visual",
+      "priority": "medium",
+      "verification": ["colorblind_simulation_test"]
+    },
+    {
+      "id": "REQ-9.1.2",
+      "section": "9.1",
+      "title": "色盲模式 绿色替代",
+      "description": "青绿 + 网点纹理，适用红绿色盲。",
+      "type": "visual",
+      "priority": "medium",
+      "verification": ["colorblind_simulation_test"]
+    },
+    {
+      "id": "REQ-9.1.3",
+      "section": "9.1",
+      "title": "色盲模式 琥珀替代",
+      "description": "橙黄 + 粗体边框，适用全色盲。",
+      "type": "visual",
+      "priority": "medium",
+      "verification": ["colorblind_simulation_test"]
+    },
+    {
+      "id": "REQ-9.1.4",
+      "section": "9.1",
+      "title": "色盲模式 青色替代",
+      "description": "蓝紫 + 虚线边框，适用蓝黄色盲。",
+      "type": "visual",
+      "priority": "medium",
+      "verification": ["colorblind_simulation_test"]
+    },
+    {
+      "id": "REQ-9.1.5",
+      "section": "9.1",
+      "title": "色盲模式开启方式",
+      "description": "DCP 长按色温按钮 5 秒 -> 菜单选择。配置写入 NVRAM，跨飞行保持。",
+      "type": "interaction",
+      "priority": "medium",
+      "verification": ["interaction_test", "persistence_test"]
+    },
+    {
+      "id": "REQ-9.2.1",
+      "section": "9.2",
+      "title": "高对比度模式触发条件",
+      "description": "环境光 < 0.5 lux 且夜间模式。",
+      "type": "behavior",
+      "priority": "medium",
+      "verification": ["trigger_test"]
+    },
+    {
+      "id": "REQ-9.2.2",
+      "section": "9.2",
+      "title": "高对比度模式效果",
+      "description": "白色→高亮白(#FFFFFF)，黑色→纯黑(#000000)，所有彩色饱和度 +20%，边框加粗 1px。",
+      "type": "visual",
+      "priority": "medium",
+      "verification": ["color_measurement", "geometry_measurement"]
+    },
+    {
+      "id": "REQ-9.3.1",
+      "section": "9.3",
+      "title": "大字体模式缩放",
+      "description": "基准字体 1.25x/1.5x/2.0x 可选。边栏宽度同比扩展，核心姿态区保持不变。",
+      "type": "visual",
+      "priority": "low",
+      "verification": ["geometry_measurement", "layout_test"]
+    },
+    {
+      "id": "REQ-10.1",
+      "section": "10",
+      "title": "测试用例 UI-ADI-001 姿态指示几何精度",
+      "description": "ADIRU 注入 PIT=10.0°, ROLL=25.0°。测量地平线倾角和滚转指针角度。俯仰误差 ≤0.1°，滚转误差 ≤0.1°。",
+      "type": "test_case",
+      "priority": "critical",
+      "verification": ["geometry_measurement"]
+    },
+    {
+      "id": "REQ-10.2",
+      "section": "10",
+      "title": "测试用例 UI-ASP-001 速度带色带边界",
+      "description": "重量 500t/襟翼 15°/起飞构型。读取 PLI/Vls/V2/Vfe 位置。改变重量/构型。验证色带跟随 FMC 数据 ≤200ms。",
+      "type": "test_case",
+      "priority": "critical",
+      "verification": ["boundary_test", "timing_test"]
+    },
+    {
+      "id": "REQ-10.3",
+      "section": "10",
+      "title": "测试用例 UI-FMA-001 模式转换动画",
+      "description": "AFDS 激活 HDG/ALT/THR CLB。FCU 选择 NAV/CLB/SPD。记录转换视频逐帧分析。武装→捕获 ≤500ms，捕获→激活 ≤1s，无丢帧。",
+      "type": "test_case",
+      "priority": "critical",
+      "verification": ["animation_test", "timing_test"]
+    },
+    {
+      "id": "REQ-10.4",
+      "section": "10",
+      "title": "测试用例 UI-ND-001 图层显隐逻辑",
+      "description": "ND MAP 模式，全图层开启。逐个关闭图层开关，验证对应符号消失。切换模式验证默认可见性。图层开关即时生效 ≤50ms，模式切换恢复默认。",
+      "type": "test_case",
+      "priority": "high",
+      "verification": ["layer_test", "timing_test"]
+    },
+    {
+      "id": "REQ-10.5",
+      "section": "10",
+      "title": "测试用例 UI-ALERT-001 TCAS RA 优先级抢占",
+      "description": "ND 显示 PLAN 模式。注入 TCAS RA 入侵机。验证自动切 ROSE NAV 10NM ≤200ms。验证红色标符 + 垂直速度红弧准确。",
+      "type": "test_case",
+      "priority": "critical",
+      "verification": ["mode_test", "alert_test", "timing_test"]
+    },
+    {
+      "id": "REQ-10.6",
+      "section": "10",
+      "title": "测试用例 UI-COLOR-001 日夜模式色彩校准",
+      "description": "标准光源箱 D65/A。分光辐射计测量关键色块。对比 sRGB 标准值。ΔE*ab ≤ 3.0，Gamma 2.2±0.1，白点 D65/2856K。",
+      "type": "test_case",
+      "priority": "high",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-10.7",
+      "section": "10",
+      "title": "测试用例 UI-RESP-001 交互响应延迟",
+      "description": "高速相机拍摄旋钮/按钮操作。测量动作→视觉反馈延迟。旋钮 ≤20ms，按钮 ≤50ms，触控 ≤30ms。",
+      "type": "test_case",
+      "priority": "critical",
+      "metric": "knob_latency <= 20ms, button_latency <= 50ms, touch_latency <= 30ms",
+      "verification": ["latency_test"]
+    },
+    {
+      "id": "REQ-10.8",
+      "section": "10",
+      "title": "测试用例 UI-ACCESS-001 色盲模式有效性",
+      "description": "色盲模式开启。色盲模拟滤镜拍摄。验证红/绿/琥珀可区分。仿色盲者识别准确率 ≥95%。",
+      "type": "test_case",
+      "priority": "medium",
+      "metric": "colorblind_accuracy >= 95%",
+      "verification": ["colorblind_simulation_test"]
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "DEL-01",
+      "item": "UI 设计规范文档 (本文档)",
+      "format": "Markdown/PDF",
+      "version_control": "Git + 文档管理系统",
+      "notes": "基线管理"
+    },
+    {
+      "id": "DEL-02",
+      "item": "符号库矢量文件",
+      "format": "SVG (ARINC 661)",
+      "version_control": "Git LFS",
+      "notes": "含所有状态变体"
+    },
+    {
+      "id": "DEL-03",
+      "item": "色彩配置文件",
+      "format": "JSON + ICC Profile",
+      "version_control": "Git",
+      "notes": "日/夜/黄昏/色盲/高对比度"
+    },
+    {
+      "id": "DEL-04",
+      "item": "字体文件",
+      "format": "TTF/OTF (ARINC 661标准)",
+      "version_control": "制品库",
+      "notes": "多语言子集"
+    },
+    {
+      "id": "DEL-05",
+      "item": "动画原型",
+      "format": "Lottie JSON / After Effects",
+      "version_control": "设计协作平台",
+      "notes": "供开发参考实现"
+    },
+    {
+      "id": "DEL-06",
+      "item": "交互原型",
+      "format": "Figma/Sketch 源文件",
+      "version_control": "设计协作平台",
+      "notes": "含所有状态流转"
+    },
+    {
+      "id": "DEL-07",
+      "item": "UI 自动化测试脚本",
+      "format": "Python + pytest + OpenCV",
+      "version_control": "Git",
+      "notes": "CI/CD 集成"
+    },
+    {
+      "id": "DEL-08",
+      "item": "光度计测试报告",
+      "format": "PDF",
+      "version_control": "文档管理系统",
+      "notes": "适航证据"
+    }
+  ],
+  "version_history": [
+    {
+      "version": "0.1",
+      "date": "2024-10-15",
+      "changes": "初稿：布局架构、核心区设计",
+      "author": "UI架构师",
+      "review_status": "内部评审通过"
+    },
+    {
+      "version": "0.5",
+      "date": "2024-10-30",
+      "changes": "增加 ND、EICAS、警告、交互章节",
+      "author": "UI工程师",
+      "review_status": "PDR基线"
+    },
+    {
+      "version": "0.9",
+      "date": "2024-11-10",
+      "changes": "完善色彩规范、无障碍、测试用例",
+      "author": "人因专家",
+      "review_status": "CDR基线"
+    },
+    {
+      "version": "1.0",
+      "date": "2024-11-13",
+      "changes": "正式发布，冻结基线",
+      "author": "项目经理",
+      "review_status": "TRR通过"
+    }
+  ]
+}

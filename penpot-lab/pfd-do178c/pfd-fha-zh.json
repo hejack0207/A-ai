@@ -1,0 +1,277 @@
+{
+  "document": {
+    "id": "PFD-FHA-2024-001",
+    "version": "1.0",
+    "date": "2024-11",
+    "title": "PFD 主飞行显示器功能危害评估",
+    "dal": "A",
+    "standard": "ARP4761 / CS-25.1309 / DO-178C",
+    "related_srd": "PFD-SRD-2024-001",
+    "related_ssa": "PFD-SSA-2024-001"
+  },
+  "methodology": {
+    "approach": "按 ARP4761 自顶向下功能危害分析",
+    "classification": "灾难性 / 危险性 / 主要 / 次要 / 无影响",
+    "criteria": {
+      "Catastrophic": "多人员死亡、机体损失",
+      "Hazardous": "少数人员严重/致命伤害、飞机重大损伤",
+      "Major": "显著伤害、显著飞机损伤",
+      "Minor": "轻微伤害、轻微飞机损伤",
+      "No Effect": "对安全无影响"
+    }
+  },
+  "hazards": [
+    {
+      "id": "FHA-PFD-01",
+      "function": "姿态显示",
+      "failure_condition": "姿态显示丢失或误导 (俯仰/滚转)",
+      "phase": "全阶段, IMC 和超姿态时最关键",
+      "effect": "空间定向障碍、失控、CFIT",
+      "classification": "Catastrophic",
+      "fha_rationale": "IMC 中丧失主姿态参考在几秒内导致空间定向障碍。飞行员无可靠姿态无法维持受控飞行。",
+      "mitigation": [
+        "双 ADIRU 交叉比较",
+        "200ms 内 ATT FAIL 告警",
+        "超姿态保护 (UAP)",
+        "备用姿态指示器 (独立)"
+      ],
+      "safety_objective": "概率 < 1x10^-9 每飞行小时",
+      "allocated_to": ["SRS-PFD-002", "SRS-PFD-003", "SRS-PFD-004", "SR-SAF-001", "SR-SAF-006"]
+    },
+    {
+      "id": "FHA-PFD-02",
+      "function": "空速显示",
+      "failure_condition": "空速显示丢失或误导 (IAS/马赫)",
+      "phase": "全阶段, 高速/低速裕度时最关键",
+      "effect": "失速或超速、结构失效、失控",
+      "classification": "Hazardous",
+      "fha_rationale": "错误空速导致失速 (低速) 或超速 (高速)。两者均可导致失控或结构失效。",
+      "mitigation": [
+        "PLI (受保护低速指示) 始终可见",
+        "失速警告系统独立于显示",
+        "速度趋势矢量用于早期检测",
+        "FMC V型速度交叉核对",
+        "抖动杆独立"
+      ],
+      "safety_objective": "概率 < 1x10^-7 每飞行小时",
+      "allocated_to": ["SRS-PFD-005", "SRS-PFD-006", "SR-SAF-006"]
+    },
+    {
+      "id": "FHA-PFD-03",
+      "function": "高度显示",
+      "failure_condition": "高度显示丢失或误导 (气压/无线电/选定)",
+      "phase": "全阶段, 进近/着陆最关键",
+      "effect": "CFIT、高度偏离、间隔丧失",
+      "classification": "Hazardous",
+      "fha_rationale": "错误高度导致 CFIT 或间隔丧失。进近时 DH/MDA 必须准确显示。",
+      "mitigation": [
+        "按 CS-25.1322 高度告警",
+        "无线电高度独立于气压",
+        "DH/MDA 语音报告",
+        "GPWS/TAWS 独立地形告警"
+      ],
+      "safety_objective": "概率 < 1x10^-7 每飞行小时",
+      "allocated_to": ["SRS-PFD-007", "SRS-PFD-008", "SR-SAF-006"]
+    },
+    {
+      "id": "FHA-PFD-04",
+      "function": "航向/领航显示",
+      "failure_condition": "航向/领航显示丢失或误导",
+      "phase": "全阶段, 进近/着陆最关键",
+      "effect": "领航错误、跑道错位、CFIT",
+      "classification": "Major",
+      "fha_rationale": "错误航向导致领航错误。可通过备用罗盘和 FMC 交叉核对缓解。",
+      "mitigation": [
+        "交叉侧 ADIRU 比较",
+        "备用磁罗盘",
+        "FMC 位置交叉核对",
+        "TCAS RA 抢占覆盖 ND"
+      ],
+      "safety_objective": "概率 < 1x10^-5 每飞行小时",
+      "allocated_to": ["SRS-PFD-009", "SRS-PFD-011", "SRS-PFD-012", "SRS-PFD-013"]
+    },
+    {
+      "id": "FHA-PFD-05",
+      "function": "飞行模式通告",
+      "failure_condition": "FMA 丢失或误导 (模式混淆)",
+      "phase": "全阶段, 进近/着陆最关键",
+      "effect": "不当操纵输入、模式混淆、进近不稳",
+      "classification": "Hazardous",
+      "fha_rationale": "模式混淆是进近着陆事故主因。飞行员必须知晓激活/武装模式。",
+      "mitigation": [
+        "颜色语义 (绿/白/青/琥珀/红)",
+        "模式转换动画 ≤1.5s",
+        "双通道 AFDS 交叉核对",
+        "FMA 长按详情弹窗"
+      ],
+      "safety_objective": "概率 < 1x10^-7 每飞行小时",
+      "allocated_to": ["SRS-PFD-010", "SR-SAF-005"]
+    },
+    {
+      "id": "FHA-PFD-06",
+      "function": "TCAS RA 显示",
+      "failure_condition": "未显示 TCAS RA 或 RA 引导错误",
+      "phase": "全阶段",
+      "effect": "空中相撞",
+      "classification": "Catastrophic",
+      "fha_rationale": "TCAS RA 是防撞最后防线。未显示或错误引导使安全网失效。",
+      "mitigation": [
+        "TCAS RA 200ms 内抢占 ND",
+        "专用高优先级路径绕过正常处理",
+        "RA 语音独立于显示",
+        "垂直速度带红色禁飞弧"
+      ],
+      "safety_objective": "概率 < 1x10^-9 每飞行小时",
+      "allocated_to": ["SRS-PFD-013", "SRS-PFD-015", "SR-SAF-005"]
+    },
+    {
+      "id": "FHA-PFD-07",
+      "function": "发动机指示",
+      "failure_condition": "发动机参数显示丢失或误导",
+      "phase": "全阶段",
+      "effect": "发动机故障识别延迟、超限",
+      "classification": "Major",
+      "fha_rationale": "发动机参数丢失延迟故障识别。EICAS 提供交叉核对。超限告警独立。",
+      "mitigation": [
+        "EICAS 交叉核对",
+        "极限监视独立告警",
+        "趋势矢量早期检测"
+      ],
+      "safety_objective": "概率 < 1x10^-5 每飞行小时",
+      "allocated_to": ["SRS-PFD-014"]
+    },
+    {
+      "id": "FHA-PFD-07b",
+      "function": "发动机指示 - 超限",
+      "failure_condition": "未告警发动机超限 (N1/EGT/油压)",
+      "phase": "全阶段",
+      "effect": "发动机损伤、起火、推力丧失",
+      "classification": "Hazardous",
+      "fha_rationale": "未告警超限可导致发动机故障或起火。",
+      "mitigation": [
+        "告警系统独立极限监视",
+        "红线/琥珀弧视觉 + 主警戒",
+        "EICAS 超限标记"
+      ],
+      "safety_objective": "概率 < 1x10^-7 每飞行小时",
+      "allocated_to": ["SRS-PFD-014", "SRS-PFD-015"]
+    },
+    {
+      "id": "FHA-PFD-08",
+      "function": "告警与警告",
+      "failure_condition": "警告/警戒显示丢失、优先级错误、语音缺失",
+      "phase": "全阶段",
+      "effect": "关键故障响应延迟/缺失",
+      "classification": "Hazardous",
+      "fha_rationale": "错误优先级或缺失告警延误飞行员关键响应。主警灯提供备份。",
+      "mitigation": [
+        "优先级仲裁器 (警告>警戒>通告>状态)",
+        "TCAS/TAWS/失速专用路径",
+        "主警告/警戒灯 (离散量)",
+        "语音告警独立于显示"
+      ],
+      "safety_objective": "概率 < 1x10^-7 每飞行小时",
+      "allocated_to": ["SRS-PFD-015", "SRS-PFD-016", "SRS-PFD-017", "SRS-PFD-018", "SR-SAF-005"]
+    },
+    {
+      "id": "FHA-PFD-09",
+      "function": "失速警告",
+      "failure_condition": "失速警告未激活 (视觉/听觉/触觉)",
+      "phase": "全阶段, 低速/高 AOA 最关键",
+      "effect": "失速、失控",
+      "classification": "Catastrophic",
+      "fha_rationale": "失速警告是防失速主保护。必须在 200ms 内以多模态激活。",
+      "mitigation": [
+        "双触发: AOA 阈值 + PLI 接触",
+        "多模态: 视觉(红边框/模态) + 听觉(STALL STALL) + 触觉(抖动杆)",
+        "独立于显示处理器",
+        "带迟滞的恢复检测"
+      ],
+      "safety_objective": "概率 < 1x10^-9 每飞行小时",
+      "allocated_to": ["SRS-PFD-016", "SR-SAF-006"]
+    },
+    {
+      "id": "FHA-PFD-10",
+      "function": "TAWS/GPWS",
+      "failure_condition": "地形警告未显示或引导错误",
+      "phase": "全阶段, 近地形最关键",
+      "effect": "CFIT",
+      "classification": "Catastrophic",
+      "fha_rationale": "TAWS 是防 CFIT 主保护。PULL UP 命令必须显示并语音播报。",
+      "mitigation": [
+        "TAWS 专用路径到告警系统",
+        "地形显示: 琥珀预警 / 红色警告",
+        "PULL UP 语音 + 视觉命令",
+        "GPWS 模式: 地形、起落架、襟翼、风切变"
+      ],
+      "safety_objective": "概率 < 1x10^-9 每飞行小时",
+      "allocated_to": ["SRS-PFD-017"]
+    },
+    {
+      "id": "FHA-PFD-11",
+      "function": "风切变检测",
+      "failure_condition": "风切变未检测或未显示警告",
+      "phase": "起飞、进近、着陆",
+      "effect": "风切变遭遇时失控",
+      "classification": "Hazardous",
+      "fha_rationale": "风切变需立即 TO/GA 响应。警告必须及时清晰。",
+      "mitigation": [
+        "预测性 (预警) 和反应性 (警告) 检测",
+        "警告时 TO/GA 提示",
+        "语音: WINDSHEAR WINDSHEAR WINDSHEAR"
+      ],
+      "safety_objective": "概率 < 1x10^-7 每飞行小时",
+      "allocated_to": ["SRS-PFD-018"]
+    },
+    {
+      "id": "FHA-PFD-12",
+      "function": "显示管理 (亮度/模式/互备)",
+      "failure_condition": "显示不可读 (过暗/过亮)、错误日夜模式、互备失败",
+      "phase": "全阶段",
+      "effect": "无法读取主飞行数据",
+      "classification": "Major (告警可见性为 Hazardous)",
+      "fha_rationale": "不可读显示导致所有 PFD 功能不可用。告警可见性必须在所有条件下保持。",
+      "mitigation": [
+        "环境光传感器带迟滞",
+        "手动亮度覆盖 (30s 锁定)",
+        "高对比度模式 <0.5 lux 自动触发",
+        "PFD/ND 互备 (Ctrl+Shift+R)",
+        "所有模式下保持告警颜色"
+      ],
+      "safety_objective": "概率 < 1x10^-5 每飞行小时 (显示可读), < 1x10^-7 (告警可见)",
+      "allocated_to": ["SRS-PFD-024", "SRS-PFD-026", "SRS-PFD-027", "SRS-PFD-028", "SR-SAF-004", "SR-SAF-007"]
+    }
+  ],
+  "traceability_matrix": {
+    "hazard_to_srs": {
+      "FHA-PFD-01": ["SRS-PFD-002", "SRS-PFD-003", "SRS-PFD-004"],
+      "FHA-PFD-02": ["SRS-PFD-005", "SRS-PFD-006"],
+      "FHA-PFD-03": ["SRS-PFD-007", "SRS-PFD-008"],
+      "FHA-PFD-04": ["SRS-PFD-009", "SRS-PFD-011", "SRS-PFD-012", "SRS-PFD-013"],
+      "FHA-PFD-05": ["SRS-PFD-010"],
+      "FHA-PFD-06": ["SRS-PFD-013", "SRS-PFD-015"],
+      "FHA-PFD-07": ["SRS-PFD-014"],
+      "FHA-PFD-07b": ["SRS-PFD-014", "SRS-PFD-015"],
+      "FHA-PFD-08": ["SRS-PFD-015", "SRS-PFD-016", "SRS-PFD-017", "SRS-PFD-018"],
+      "FHA-PFD-09": ["SRS-PFD-016"],
+      "FHA-PFD-10": ["SRS-PFD-017"],
+      "FHA-PFD-11": ["SRS-PFD-018"],
+      "FHA-PFD-12": ["SRS-PFD-024", "SRS-PFD-026", "SRS-PFD-027", "SRS-PFD-028"]
+    },
+    "hazard_to_safety_objectives": {
+      "FHA-PFD-01": "SR-SAF-001, SR-SAF-006",
+      "FHA-PFD-02": "SR-SAF-006",
+      "FHA-PFD-03": "SR-SAF-006",
+      "FHA-PFD-04": "SRS-PFD-009, SRS-PFD-011",
+      "FHA-PFD-05": "SR-SAF-005",
+      "FHA-PFD-06": "SR-SAF-005",
+      "FHA-PFD-07": "SRS-PFD-014",
+      "FHA-PFD-07b": "SRS-PFD-014, SRS-PFD-015",
+      "FHA-PFD-08": "SR-SAF-005",
+      "FHA-PFD-09": "SR-SAF-006",
+      "FHA-PFD-10": "SR-SAF-005, SR-SAF-006",
+      "FHA-PFD-11": "SR-SAF-005",
+      "FHA-PFD-12": "SR-SAF-004, SR-SAF-007"
+    }
+  }
+}

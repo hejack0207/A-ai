@@ -1,0 +1,209 @@
+{
+  "document": {
+    "id": "PFD-SAD-2024-001",
+    "version": "1.0",
+    "date": "2024-11",
+    "title": "PFD 主飞行显示器系统架构设计",
+    "dal": "A",
+    "standard": "ARP4754A / DO-178C / DO-254 / ARINC 653 / ARINC 661",
+    "related_srd": "PFD-SRD-2024-001",
+    "related_srs": "PFD-SRS-2024-001",
+    "related_llr": "PFD-LLR-2024-001"
+  },
+  "architecture_overview": {
+    "style": "分区、时间触发、ARINC 653 空间/时间分区",
+    "platform": "多核 ARM (如 i.MX8 / LS1046A) 配 DAL A RTOS (VxWorks 653 / LynxOS-178)",
+    "partitions": 8,
+    "major_frame": "16.67ms (60Hz)",
+    "minor_frames": 4,
+    "memory_architecture": "按 ARINC 653 物理内存分区: 代码 16MB, 只读数据 16MB, 读写数据 16MB, 栈 1MB/分区, 帧缓冲 16MB 双缓冲, 共享 16MB, NVRAM 64KB",
+    "communication": "分区间用 ARINC 653 端口 (采样/队列), 外部接口用 ARINC 429/664, 显示用 ARINC 661"
+  },
+  "partition_allocation": [
+    {
+      "name": "显示管理",
+      "dal": "A",
+      "identifier": 1,
+      "budget_ms": 6,
+      "frequency": "60Hz",
+      "components": ["ARINC 661 服务器", "符号渲染", "帧合成", "VSYNC 同步", "亮度/色彩控制", "色觉模式"],
+      "memory_mb": {"code": 4, "ro_data": 8, "rw_data": 4, "stack": 1},
+      "interfaces": ["ARINC 661 服务器 API (显示)", "采样端口 (所有分区 -> 符号)", "队列端口 (DCP -> 亮度/色彩)", "离散量 (主警告/警戒)"]
+    },
+    {
+      "name": "飞行数据处理",
+      "dal": "A",
+      "identifier": 2,
+      "budget_ms": 4,
+      "frequency": "50Hz",
+      "components": ["ADIRU 接口", "姿态计算", "空速计算", "高度计算", "航向计算", "有效性监视", "超姿态保护"],
+      "memory_mb": {"code": 6, "ro_data": 4, "rw_data": 4, "stack": 1},
+      "interfaces": ["采样端口 (ADIRU 分发 -> 姿态/空速/高度/航向)", "队列端口 (FMC -> V型速度/飞行阶段)", "采样端口 (-> 显示: 姿态/空速/高度/航向 PDU)"]
+    },
+    {
+      "name": "领航显示",
+      "dal": "A",
+      "identifier": 3,
+      "budget_ms": 3,
+      "frequency": "30Hz",
+      "components": ["ND 模式管理", "图层管理", "符号管理", "地图投影", "TCAS/TAWS 叠加", "光标交互"],
+      "memory_mb": {"code": 8, "ro_data": 6, "rw_data": 4, "stack": 1},
+      "interfaces": ["采样端口 (姿态 -> 航向)", "采样端口 (FMC -> 飞行计划)", "采样端口 (TCAS/TAWS -> 威胁)", "队列端口 (DCP -> 模式/范围/光标)", "采样端口 (-> 显示: ND PDU)"]
+    },
+    {
+      "name": "发动机指示",
+      "dal": "B",
+      "identifier": 4,
+      "budget_ms": 1,
+      "frequency": "10Hz",
+      "components": ["EICAS 接口", "发动机参数处理", "趋势计算", "极限监视", "推力模式"],
+      "memory_mb": {"code": 4, "ro_data": 2, "rw_data": 2, "stack": 1},
+      "interfaces": ["采样端口 (EICAS 分发 -> 发动机参数)", "采样端口 (-> 显示: EICAS PDU)"]
+    },
+    {
+      "name": "告警系统",
+      "dal": "A",
+      "identifier": 5,
+      "budget_ms": 1,
+      "frequency": "60Hz",
+      "components": ["告警管理器", "优先级仲裁", "语音接口", "视觉通告", "BIT 管理", "主警灯"],
+      "memory_mb": {"code": 4, "ro_data": 2, "rw_data": 2, "stack": 1},
+      "interfaces": ["队列端口 (所有分区 -> 告警)", "采样端口 (TCAS/TAWS -> 威胁)", "离散输出 (主警告/警戒, 抖动杆)", "ARINC 429 Tx (语音标签 350)", "队列端口 (-> 显示: 告警 PDU)"]
+    },
+    {
+      "name": "模式管理",
+      "dal": "A",
+      "identifier": 6,
+      "budget_ms": 1,
+      "frequency": "20Hz",
+      "components": ["FCU 接口", "FMA 处理器", "AFDS 模式逻辑", "互备逻辑", "显示模式状态机"],
+      "memory_mb": {"code": 4, "ro_data": 2, "rw_data": 2, "stack": 1},
+      "interfaces": ["采样端口 (FCU 分发 -> 目标/模式)", "采样端口 (AFDS -> 模式状态)", "队列端口 (DCP -> 模式按钮)", "采样端口 (-> 显示: FMA PDU)", "离散量 (互备 Ctrl+Shift+R)"]
+    },
+    {
+      "name": "显示控制",
+      "dal": "B",
+      "identifier": 7,
+      "budget_ms": 0.5,
+      "frequency": "10Hz",
+      "components": ["DCP 接口", "亮度控制", "色彩模式管理", "对比度控制", "色觉激活", "大字体缩放", "高对比度自动"],
+      "memory_mb": {"code": 2, "ro_data": 1, "rw_data": 1, "stack": 1},
+      "interfaces": ["队列端口 (DCP -> 亮度/对比度/色温)", "采样端口 (环境光 -> 照度)", "队列端口 (-> 显示: 亮度/色彩 PDU)"]
+    },
+    {
+      "name": "平台服务",
+      "dal": "A",
+      "identifier": 8,
+      "budget_ms": 0.5,
+      "frequency": "60Hz",
+      "components": ["RTOS 抽象", "时间服务", "内存管理", "通信服务", "健康监视", "CBIT", "调度器"],
+      "memory_mb": {"code": 2, "ro_data": 1, "rw_data": 1, "stack": 1},
+      "interfaces": ["所有分区 (系统服务)", "离散量 (看门狗, 维护引脚)", "ARINC 429/664 驱动", "维护总线 (ARINC 429 标签 350, 以太网)"]
+    }
+  ],
+  "inter_partition_communication": {
+    "mechanism": "ARINC 653 采样端口 (周期性, 非阻塞) 和队列端口 (事件驱动)",
+    "sampling_ports": [
+      {"name": "Attitude_PDU", "source": "飞行数据", "destinations": ["显示管理", "领航显示", "模式管理"], "refresh": "50Hz", "size_bytes": 128},
+      {"name": "Airspeed_PDU", "source": "飞行数据", "destinations": ["显示管理", "告警系统"], "refresh": "50Hz", "size_bytes": 256},
+      {"name": "Altitude_PDU", "source": "飞行数据", "destinations": ["显示管理", "告警系统"], "refresh": "50Hz", "size_bytes": 256},
+      {"name": "Heading_PDU", "source": "飞行数据", "destinations": ["显示管理", "领航显示", "模式管理"], "refresh": "50Hz", "size_bytes": 128},
+      {"name": "Engine_PDU", "source": "发动机指示", "destinations": ["显示管理", "告警系统"], "refresh": "10Hz", "size_bytes": 512},
+      {"name": "ND_PDU", "source": "领航显示", "destinations": ["显示管理"], "refresh": "30Hz", "size_bytes": 2048},
+      {"name": "FMA_PDU", "source": "模式管理", "destinations": ["显示管理"], "refresh": "20Hz", "size_bytes": 256},
+      {"name": "Alert_PDU", "source": "告警系统", "destinations": ["显示管理"], "refresh": "60Hz", "size_bytes": 512},
+      {"name": "Brightness_PDU", "source": "显示控制", "destinations": ["显示管理"], "refresh": "10Hz", "size_bytes": 64}
+    ],
+    "queuing_ports": [
+      {"name": "FCU_Targets", "source": "平台服务 (FCU 驱动)", "destination": "模式管理", "max_messages": 16, "message_size": 64},
+      {"name": "FMC_Data", "source": "平台服务 (FMC 驱动)", "destination": "飞行数据", "max_messages": 32, "message_size": 512},
+      {"name": "DCP_Input", "source": "平台服务 (DCP 驱动)", "destination": ["模式管理", "显示控制", "领航显示"], "max_messages": 32, "message_size": 32},
+      {"name": "Alert_Input", "source": ["飞行数据", "发动机指示", "领航显示", "平台服务"], "destination": "告警系统", "max_messages": 64, "message_size": 128},
+      {"name": "TCAS_RA", "source": "平台服务 (TCAS 驱动)", "destination": ["告警系统", "领航显示"], "max_messages": 4, "message_size": 256},
+      {"name": "TAWS_Threat", "source": "平台服务 (TAWS 驱动)", "destination": "告警系统", "max_messages": 4, "message_size": 256},
+      {"name": "BIT_Report", "source": "平台服务 (CBIT)", "destination": "告警系统", "max_messages": 16, "message_size": 64}
+    ]
+  },
+  "external_interfaces": {
+    "ADIRU": {"protocol": "ARINC 429/664", "channels": 4, "rate": "50Hz", "labels": ["320", "321", "324", "325", "203", "204", "205", "206", "210", "211", "212", "213", "214", "215", "314", "315"], "partition": "平台服务 -> 分发 -> 飞行数据"},
+    "FCU": {"protocol": "ARINC 429/664", "channels": 2, "rate": "100ms", "labels_rx": ["320", "321", "322", "323", "324", "325"], "labels_tx": ["320", "321", "322", "323", "324"], "partition": "平台服务 -> 模式管理"},
+    "FMC": {"protocol": "ARINC 429/664", "channels": 2, "rate": "variable", "labels": ["220-230", "300-310"], "partition": "平台服务 -> 飞行数据 / 领航显示"},
+    "EICAS": {"protocol": "ARINC 429/664", "channels": 2, "rate": "10Hz", "labels": ["210", "211", "212", "213", "213", "214", "215", "216", "217"], "partition": "平台服务 -> 发动机指示 / 告警"},
+    "TCAS": {"protocol": "ARINC 429", "channels": 2, "rate": "1Hz/Event", "labels": ["330"], "partition": "平台服务 -> 告警 / 领航显示"},
+    "TAWS": {"protocol": "ARINC 429", "channels": 2, "rate": "1Hz/Event", "labels": ["340", "341", "342"], "partition": "平台服务 -> 告警"},
+    "Display": {"protocol": "ARINC 661", "rate": "60Hz", "format": "ARGB8888 1600x1200", "partition": "显示管理"},
+    "DCP": {"protocol": "离散 + ARINC 429", "rate": "100Hz/Event", "partition": "平台服务 -> 模式管理 / 显示控制 / 领航显示"},
+    "Aural": {"protocol": "ARINC 429 标签 350 + 离散", "partition": "告警系统"},
+    "Maintenance": {"protocol": "ARINC 429 标签 350 + 以太网", "partition": "平台服务"}
+  },
+  "scheduling": {
+    "major_frame_ms": 16.67,
+    "minor_frames": 4,
+    "minor_frame_ms": 4.167,
+    "partition_schedule": [
+      {"minor_frame": 0, "partitions": ["显示管理 (6ms)", "飞行数据 (4ms)", "平台服务 (0.5ms)"]},
+      {"minor_frame": 1, "partitions": ["显示管理 (6ms)", "飞行数据 (4ms)", "领航显示 (3ms)", "告警系统 (1ms)"]},
+      {"minor_frame": 2, "partitions": ["显示管理 (6ms)", "飞行数据 (4ms)", "发动机指示 (1ms)", "模式管理 (1ms)", "显示控制 (0.5ms)"]},
+      {"minor_frame": 3, "partitions": ["显示管理 (6ms)", "飞行数据 (4ms)", "领航显示 (3ms)", "告警系统 (1ms)", "平台服务 (0.5ms)"]}
+    ],
+    "health_monitoring": "分区超时 -> 告警系统 (CAUTION), 连续 3 次超时 -> 降级模式, 每分区 95% 预算处看门狗"
+  },
+  "memory_map": {
+    "physical": {
+      "0x00000000-0x00FFFFFF": "代码 (16MB, 只读, 可执行)",
+      "0x01000000-0x01FFFFFF": "只读数据 (16MB, 只读)",
+      "0x02000000-0x02FFFFFF": "读写数据 (16MB, 分区隔离)",
+      "0x03000000-0x030FFFFF": "栈 (每分区 1MB, 保护页)",
+      "0x04000000-0x0400FFFF": "NVRAM (64KB, CRC 保护, 维护配置)",
+      "0x05000000-0x05FFFFFF": "帧缓冲 (16MB, 双缓冲, 显示分区)",
+      "0x06000000-0x06FFFFFF": "共享内存 (16MB, 分区间采样端口)",
+      "0x07000000-0x07FFFFFF": "外设寄存器 (内存映射 I/O)",
+      "0x08000000-0xFFFFFFFF": "保留 / 外部内存"
+    },
+    "partition_allocation": {
+      "显示管理": {"code": "0x00000000-0x003FFFFF", "ro_data": "0x01000000-0x017FFFFF", "rw_data": "0x02000000-0x023FFFFF", "stack": "0x03000000-0x030FFFFF"},
+      "飞行数据": {"code": "0x00400000-0x009FFFFF", "ro_data": "0x01800000-0x01BFFFFF", "rw_data": "0x02400000-0x027FFFFF", "stack": "0x03100000-0x031FFFFF"},
+      "领航显示": {"code": "0x00A00000-0x00FFFFFF", "ro_data": "0x01C00000-0x01FFFFFF", "rw_data": "0x02800000-0x02BFFFFF", "stack": "0x03200000-0x032FFFFF"},
+      "发动机指示": {"code": "0x00E00000-0x00EFFFFF", "ro_data": "0x01E00000-0x01E1FFFF", "rw_data": "0x02C00000-0x02C1FFFF", "stack": "0x03300000-0x033FFFFF"},
+      "告警系统": {"code": "0x00F00000-0x00F3FFFF", "ro_data": "0x01E20000-0x01E3FFFF", "rw_data": "0x02C20000-0x02C3FFFF", "stack": "0x03400000-0x034FFFFF"},
+      "模式管理": {"code": "0x00F40000-0x00F7FFFF", "ro_data": "0x01E40000-0x01E5FFFF", "rw_data": "0x02C40000-0x02C5FFFF", "stack": "0x03500000-0x035FFFFF"},
+      "显示控制": {"code": "0x00F80000-0x00F8FFFF", "ro_data": "0x01E60000-0x01E63FFF", "rw_data": "0x02C60000-0x02C63FFF", "stack": "0x03600000-0x036FFFFF"},
+      "平台服务": {"code": "0x00F90000-0x00F9FFFF", "ro_data": "0x01E70000-0x01E73FFF", "rw_data": "0x02C70000-0x02C73FFF", "stack": "0x03700000-0x037FFFFF"}
+    }
+  },
+  "arinc_661_architecture": {
+    "server": "定制 ARINC 661 服务器 (DAL A) 集成在显示管理分区",
+    "widgets": [
+      {"name": "PFD_Attitude", "type": "Custom", "layer": "Application", "description": "天地、地平线、俯仰刻度、滚转刻度、飞机标符、飞行指引"},
+      {"name": "PFD_SpeedTape", "type": "Custom", "layer": "Application", "description": "垂直带、色带、V型速度、趋势矢量"},
+      {"name": "PFD_AltitudeTape", "type": "Custom", "layer": "Application", "description": "垂直带、指针、SEL ALT、DH/MDA、垂直速度"},
+      {"name": "PFD_Heading", "type": "Custom", "layer": "Application", "description": "弧段/全圆罗盘、指针、风标、航迹"},
+      {"name": "PFD_FMA", "type": "Custom", "layer": "Application", "description": "3x5 模式矩阵、颜色语义"},
+      {"name": "ND_Map", "type": "Custom", "layer": "Application", "description": "PLAN/Rose 模式、图层、符号、光标"},
+      {"name": "EICAS_Engine", "type": "Custom", "layer": "Application", "description": "圆形仪表、数字读数、趋势"},
+      {"name": "Alert_Annunciator", "type": "Custom", "layer": "Application", "description": "优先级消息列表、主警灯"}
+    ],
+    "symbol_definition": "所有符号在 SVD (服务器定义文件) 中定义。矢量图 (SVG 源) 带栅格回退。状态变体: 正常、高亮、故障、调暗。共 ~200 个符号。",
+    "animation": "SVD 中声明式动画: 过渡、闪烁、脉动。最大 60fps. 通过 OpenVG/OpenGL ES GPU 加速。"
+  },
+  "fault_tolerance": {
+    "partition_isolation": "ARINC 653 空间 (内存保护) + 时间 (调度) 隔离",
+    "graceful_degradation": [
+      {"mode": "单 ADIRU 丢失", "action": "切换到剩余 ADIRU, 琥珀 DEGRADED 通告, 交叉比较禁用"},
+      {"mode": "单总线丢失", "action": "切换到备用总线, 滑行最后有效值 10s 后 INVALID, DEGRADED 通告"},
+      {"mode": "显示通道丢失", "action": "PFD/ND 互备 (Ctrl+Shift+R), 合并布局, DEGRADED 通告"},
+      {"mode": "分区超时", "action": "连续 3 次超时 -> 分区重启, DEGRADED 通告"},
+      {"mode": "ARINC 661 服务器故障", "action": "显示管理分区重启, 帧缓冲清黑, 姿态丢失时 ATT FAIL"}
+    ],
+    "monitoring": {
+      "CBIT": "平台服务分区: 心跳监视, 时序超限, 内存校验和, 传感器健康, 温度/电压",
+      "PBIT": "上电: CPU 寄存器, RAM 行进测试, Flash CRC, 显存, ARINC 661 自检, 总线环回, 定时器精度",
+      "Health_Reporting": "故障 -> 告警系统 (按严重度优先级) + 维护总线 (ARINC 429 标签 350) + NVRAM 日志 (1000 条)"
+    }
+  },
+  "development_assurance": {
+    "dal_allocation": {"显示管理": "A", "飞行数据": "A", "领航显示": "A", "发动机指示": "B", "告警系统": "A", "模式管理": "A", "显示控制": "B", "平台服务": "A"},
+    "tool_qualification": {"基于模型设计 (Simulink)": "TQL-1", "代码生成器 (Embedded Coder)": "TQL-1", "编译器 (Diab/GHS)": "TQL-1", "静态分析 (Polyspace)": "TQL-1", "覆盖率 (LDRA)": "TQL-1", "需求管理 (DOORS)": "TQL-1"},
+    "coverage_objectives": {"语句": "100%", "判定": "100%", "MC_DC": "100% (DAL A 分区)", "函数调用": "100%"}
+  }
+}
