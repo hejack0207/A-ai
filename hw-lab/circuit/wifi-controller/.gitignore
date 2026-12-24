@@ -1,0 +1,8 @@
+# kicad-mcp auto backups
+.mcp-backups/
+
+# KiCad local/user files
+*-backups/
+*.lck
+*.bak
+fp-info-cache

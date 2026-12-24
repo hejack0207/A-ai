@@ -1,0 +1,10 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Connector_USB")(type "KiCad")(uri "/nix/store/f3big7p8zn994jbi8vn4ph1yl2iln11k-kicad-footprints-e0779daea5/share/kicad/footprints/Connector_USB.pretty")(options "")(descr "USB connectors"))
+  (lib (name "RF_Module")(type "KiCad")(uri "/nix/store/f3big7p8zn994jbi8vn4ph1yl2iln11k-kicad-footprints-e0779daea5/share/kicad/footprints/RF_Module.pretty")(options "")(descr "RF modules"))
+  (lib (name "Package_TO_SOT_SMD")(type "KiCad")(uri "/nix/store/f3big7p8zn994jbi8vn4ph1yl2iln11k-kicad-footprints-e0779daea5/share/kicad/footprints/Package_TO_SOT_SMD.pretty")(options "")(descr "SOT packages"))
+  (lib (name "Capacitor_SMD")(type "KiCad")(uri "/nix/store/f3big7p8zn994jbi8vn4ph1yl2iln11k-kicad-footprints-e0779daea5/share/kicad/footprints/Capacitor_SMD.pretty")(options "")(descr "SMD capacitors"))
+  (lib (name "Resistor_SMD")(type "KiCad")(uri "/nix/store/f3big7p8zn994jbi8vn4ph1yl2iln11k-kicad-footprints-e0779daea5/share/kicad/footprints/Resistor_SMD.pretty")(options "")(descr "SMD resistors"))
+  (lib (name "LED_SMD")(type "KiCad")(uri "/nix/store/f3big7p8zn994jbi8vn4ph1yl2iln11k-kicad-footprints-e0779daea5/share/kicad/footprints/LED_SMD.pretty")(options "")(descr "SMD LEDs"))
+  (lib (name "Connector_PinHeader_2.54mm")(type "KiCad")(uri "/nix/store/f3big7p8zn994jbi8vn4ph1yl2iln11k-kicad-footprints-e0779daea5/share/kicad/footprints/Connector_PinHeader_2.54mm.pretty")(options "")(descr "Pin headers"))
+)
