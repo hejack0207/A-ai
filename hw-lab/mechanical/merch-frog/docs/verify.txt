@@ -1,0 +1,56 @@
+DOC WindUpFrog  objects 25
+name              s#     volume       area  bbox X                     valid
+Body_Lower         1    33437.0    26152.9  X[ -55.00,  55.00] Y[ -36.00,  36.00] Z[   6.00,  48.00] True
+Body_Upper         1    25554.4    17999.6  X[ -55.00,  55.00] Y[ -36.00,  36.00] Z[  28.00,  52.86] True
+Barrel             1     1652.8     3094.0  X[ -35.00,  -5.00] Y[ -12.00,  -2.00] Z[  12.00,  42.00] True
+Mainspring         1      896.8     2355.5  X[ -33.35,  -7.84] Y[  -8.60,  -3.40] Z[  15.43,  39.76] True
+GreatWheel         1     2612.4     2225.8  X[ -36.64,  -3.36] Y[   0.00,   3.40] Z[  10.36,  43.64] True
+Pinion_A           1       61.7      261.9  X[  -4.87,   4.39] Y[   0.00,   3.40] Z[  18.90,  28.13] True
+Gear_G2            1      324.6      513.2  X[  -7.26,   6.77] Y[   3.80,   7.20] Z[  16.50,  30.53] True
+Pinion_B           1       61.7      261.9  X[   5.22,  14.50] Y[   3.80,   7.20] Z[  16.25,  25.37] True
+Gear_G3            1      532.3      738.1  X[   1.26,  18.46] Y[   7.60,  11.00] Z[  12.21,  29.41] True
+Crank_Pin          1       91.6      122.1  X[  11.59,  15.19] Y[   9.00,  18.00] Z[  22.54,  26.14] True
+Arbor_A1           1     1357.2      961.3  X[ -23.00, -17.00] Y[ -16.00,  32.00] Z[  24.00,  30.00] True
+Arbor_A2           1      395.8      320.4  X[  -3.24,   2.76] Y[  -4.00,  10.00] Z[  20.52,  26.52] True
+Arbor_A3           1      412.8      331.8  X[   6.86,  12.86] Y[  -2.00,  12.60] Z[  17.81,  23.81] True
+Movement_Plate     1     4376.7     4892.2  X[ -42.00,  30.00] Y[ -15.00, -13.00] Z[   9.05,  41.00] True
+Connecting_Rod     1      721.7      993.9  X[ -32.00,  17.39] Y[  14.80,  16.80] Z[  20.34,  37.00] True
+Kick_Lever         1      354.0      513.4  X[ -44.00, -24.50] Y[  10.40,  18.00] Z[  19.00,  36.50] True
+Hip_Shaft          1     3540.6     2100.2  X[ -41.50, -34.50] Y[ -46.00,  46.00] Z[  21.50,  28.50] True
+Wind_Key           1     1874.2     1574.6  X[ -36.50,  -3.50] Y[  28.00,  45.60] Z[  20.00,  34.00] True
+HindLeg_L          1     8711.5     4202.2  X[ -66.80,  11.50] Y[ -45.50, -37.50] Z[   1.20,  31.00] True
+HindLeg_R          1     8711.5     4202.2  X[ -66.80,  11.50] Y[  37.50,  45.50] Z[   1.20,  31.00] True
+FrontFoot_L        1     1331.6      825.6  X[  24.00,  46.40] Y[ -15.70,  -5.30] Z[   0.00,   6.00] True
+FrontFoot_R        1     1331.6      825.6  X[  24.00,  46.40] Y[   5.30,  15.70] Z[   0.00,   6.00] True
+
+INTERFERENCE (expected 0.0000 for every pair):
+Body_Lower       x Body_Upper           0.0000 mm3
+Body_Lower       x GreatWheel           0.0000 mm3
+Body_Upper       x GreatWheel           0.0000 mm3
+Body_Lower       x Gear_G3              0.0000 mm3
+Body_Upper       x Connecting_Rod       0.0000 mm3
+Body_Lower       x Kick_Lever           0.0000 mm3
+Body_Lower       x Barrel               0.0000 mm3
+Body_Upper       x Kick_Lever           0.0000 mm3
+Body_Lower       x HindLeg_R            0.0000 mm3
+Body_Lower       x FrontFoot_R          0.0000 mm3
+Body_Lower       x Movement_Plate       0.0000 mm3
+Body_Lower       x Wind_Key             0.0000 mm3
+GreatWheel       x Pinion_A             0.0000 mm3
+Gear_G2          x Pinion_B             0.0000 mm3
+GreatWheel       x Gear_G2              0.0000 mm3
+Pinion_A         x Gear_G2              0.0000 mm3
+Gear_G3          x Connecting_Rod       0.0000 mm3
+Gear_G2          x Connecting_Rod       0.0000 mm3
+Connecting_Rod   x Kick_Lever           0.0000 mm3
+Hip_Shaft        x Kick_Lever           0.0000 mm3
+Hip_Shaft        x HindLeg_R            0.0000 mm3
+Barrel           x GreatWheel           0.0000 mm3
+Barrel           x Mainspring           0.0000 mm3
+Mainspring       x Arbor_A1             0.0000 mm3
+Arbor_A1         x GreatWheel           0.0000 mm3
+Arbor_A2         x Pinion_A             0.0000 mm3
+Arbor_A3         x Gear_G3              0.0000 mm3
+Crank_Pin        x Connecting_Rod       0.0000 mm3
+Wind_Key         x Arbor_A1             0.0000 mm3
+Body_Lower       x Hip_Shaft            0.0000 mm3
