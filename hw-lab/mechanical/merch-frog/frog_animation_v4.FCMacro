@@ -1,0 +1,284 @@
+# -*- coding: utf-8 -*-
+"""
+Wind-up Frog Toy Animation Macro v4 — correct axes & centers
+
+Run in FreeCAD: Macro → Execute → select this file.
+"""
+
+import math, os, time
+import FreeCAD as App
+import FreeCADGui as Gui
+
+# ────────────────────────── USER SETTINGS ──────────────────────────
+FRAMES     = 240
+FPS        = 30
+KEY_DEG    = 720          # wind key total rotation (deg) around Y
+EXPORT_GIF = True
+GIF_DIR    = "/tmp/frog_anim_v4"
+# ────────────────────────────────────────────────────────────────────
+
+DOC_NAME = "merch_frog"
+FCSTD    = "/home/he/ai/hw-lab/mechanical/merch-frog/merch_frog.FCStd"
+
+# ── Gear ratios ──
+R_GW_PA = 40/10   # 4.0
+R_G2_PB = 16/10   # 1.6
+
+# ── Rotation centers (from BBox centers, global coords) ──
+# All gear-like objects rotate around Y axis (horizontal left-right)
+CENTERS = {
+    "GreatWheel":   App.Vector(27.0,   1.7,  20.0),
+    "Pinion_A":     App.Vector(0.2,    1.8,  23.5),
+    "Gear_G2":      App.Vector(0.2,    1.8,  23.5),   # same arbor
+    "Pinion_B":     App.Vector(11.5,   7.5,  20.8),
+    "Gear_G3":      App.Vector(11.5,   7.5,  20.8),   # same arbor
+    "Arbor_A1":     App.Vector(27.0,   1.7,  20.0),   # same as GreatWheel
+    "Wind_Key":     App.Vector(27.0,   1.7,  20.0),   # same axis
+    "Barrel":       App.Vector(-20.0,  -7.0, 27.0),   # approx from BBox
+    "Mainspring":   App.Vector(-20.0,  -7.0, 27.0),   # inside barrel
+}
+
+# Crank pin: fixed on Gear_G3 at radius ~5 in XZ plane relative to Gear_G3 center
+# Gear_G3 center = (11.5, 7.5, 20.8). Crank radius from PARAMS crank_r=5.
+# Initial crank angle from PARAMS crank_ang=45°.
+CRANK_R = 5.0
+CRANK_ANG0 = math.radians(45.0)
+
+# Kick lever: pivots at its Base (-38, 11.4, 25), rotates around Z (vertical)
+KL_PIVOT = App.Vector(-38.0, 11.4, 25.0)
+# Lever pin L = (-28, 33) in XZ from PARAMS
+LEVER_PIN_XZ = App.Vector(-28.0, 33.0)
+# Hip center in XZ
+HIP_XZ = App.Vector(-38.0, 25.0)
+# Kick lever radius (hip to lever pin)
+KL_RAD = (LEVER_PIN_XZ - HIP_XZ).Length  # sqrt(10^2 + 8^2) = 12.806
+
+# Rod length: distance between crank pin (at crank_ang=45°) and lever pin
+# Crank pin at 45°: G3_C + (CRANK_R*cos45, 0, CRANK_R*sin45) = (11.5+3.54, 7.5, 20.8+3.54) = (15.04, 7.5, 24.34)
+# Lever pin at (-28, ?, 33). Y of lever pin ≈ y_rod = 14.8 (PARAMS), y_lever = 11.4
+# Rod length in 3D:
+P0 = App.Vector(15.04, 7.5, 24.34)
+L0 = App.Vector(-28.0, 14.8, 33.0)
+ROD_LEN = (L0 - P0).Length  # ~43.5
+
+# Hip shaft: rotates around Y at hip center (-38, 0, 25)
+HIP_CENTER = App.Vector(-38.0, 0.0, 25.0)
+LEG_ANGLE_MAX = 55.0
+
+# Legs: already at correct Base, rotate around Y at their Base (which is at hip X,Z)
+# HindLeg_L Base = (-38, -37.5, 25), HindLeg_R Base = (-38, 37.5, 25)
+
+# ────────────────────────── HELPERS ────────────────────────────────
+
+def get_doc():
+    if DOC_NAME in App.listDocuments():
+        return App.getDocument(DOC_NAME)
+    return App.openDocument(FCSTD)
+
+def obj(name):
+    return get_doc().getObject(name)
+
+def rot_y(deg):
+    return App.Rotation(App.Vector(0,1,0), deg)
+
+def rot_z(deg):
+    return App.Rotation(App.Vector(0,0,1), deg)
+
+def vec(x,y,z):
+    return App.Vector(x,y,z)
+
+def set_rot_around_center(obj_name, center, rot):
+    """Rotate object around global center.
+    Object shape is at absolute position with current Base/Rotation.
+    To set rotation around center: Base = center - rot*center, Rotation = rot.
+    """
+    o = obj(obj_name)
+    if not o:
+        return
+    c = center
+    rc = rot.multVec(c)
+    new_base = c - rc
+    o.Placement.Base = new_base
+    o.Placement.Rotation = rot
+
+def set_rot_around_base(obj_name, rot):
+    """Rotate object around its current Base (pivot)."""
+    o = obj(obj_name)
+    if not o:
+        return
+    o.Placement.Rotation = rot
+
+# ────────────────────────── ANIMATION LOGIC ────────────────────────
+
+def compute_frame(frame_idx):
+    t = frame_idx / FRAMES
+    key_ang = KEY_DEG * t  # wind key rotation around Y
+
+    # ── Gear train (all rotate around Y) ──
+    arbor_ang = key_ang
+    gw_ang    = arbor_ang
+    pa_ang    = -gw_ang * R_GW_PA
+    g2_ang    = pa_ang
+    pb_ang    = -g2_ang * R_G2_PB
+    g3_ang    = pb_ang
+
+    # ── Crank pin position (rotates with Gear_G3 around G3_C in XZ plane) ──
+    # Gear_G3 center = (11.5, 7.5, 20.8). Rotation around Y axis.
+    # Crank pin local offset in gear coords: (CRANK_R*cos(ang0), 0, CRANK_R*sin(ang0))
+    # As gear rotates by g3_ang around Y, the crank pin moves in XZ.
+    # Rotation around Y: (x, y, z) -> (x*cos + z*sin, y, -x*sin + z*cos)
+    # Initial local offset: (CRANK_R*cos(ang0), 0, CRANK_R*sin(ang0)) = (3.54, 0, 3.54)
+    # After rotation by g3_ang:
+    cx = 11.5 + CRANK_R * math.cos(CRANK_ANG0) * math.cos(math.radians(g3_ang)) + CRANK_R * math.sin(CRANK_ANG0) * math.sin(math.radians(g3_ang))
+    # Actually: local offset rotated around Y:
+    # x' = x*cos(g3) + z*sin(g3)
+    # z' = -x*sin(g3) + z*cos(g3)
+    # x = CRANK_R*cos(ang0), z = CRANK_R*sin(ang0)
+    # x' = CRANK_R*(cos(ang0)*cos(g3) + sin(ang0)*sin(g3)) = CRANK_R*cos(ang0 - g3)
+    # z' = CRANK_R*(-cos(ang0)*sin(g3) + sin(ang0)*cos(g3)) = CRANK_R*sin(ang0 - g3)
+    # But gear rotation direction: positive g3_ang = ?
+    # Let's use standard: crank angle = g3_ang + CRANK_ANG0 in XZ plane.
+    # Center (11.5, 7.5, 20.8). Crank pin at angle (g3_ang + CRANK_ANG0) from X axis in XZ.
+    ang = math.radians(g3_ang) + CRANK_ANG0
+    cx = 11.5 + CRANK_R * math.cos(ang)
+    cy = 7.5   # same Y as gear center
+    cz = 20.8 + CRANK_R * math.sin(ang)
+
+    # ── Kick lever angle: solve 4-bar in XZ plane ──
+    # Crank pin P = (cx, cz) in XZ (Y=7.5)
+    # Lever pin L moves on circle around HIP_XZ = (-38, 25) with radius KL_RAD
+    # Distance |P - L| in XZ = ROD_LEN_XZ (projected)
+    # But rod is 3D: P at Y=7.5, L at Y=14.8. Y diff = 7.3
+    # So XZ distance = sqrt(ROD_LEN^2 - 7.3^2) = sqrt(43.5^2 - 7.3^2) = 42.9
+    ROD_XZ = math.sqrt(ROD_LEN**2 - 7.3**2)
+
+    def L_pos(theta):
+        return HIP_XZ + App.Vector(KL_RAD * math.cos(theta), KL_RAD * math.sin(theta))
+
+    def dist_sq_xz(theta):
+        l = L_pos(theta)
+        return (l.x - cx)**2 + (l.y - cz)**2
+
+    theta = math.radians(-45.0)  # initial guess (pointing down-right)
+    target = ROD_XZ**2
+    for _ in range(15):
+        d = dist_sq_xz(theta)
+        d2 = dist_sq_xz(theta + 0.001)
+        deriv = (d2 - d) / 0.001
+        if deriv != 0:
+            theta -= (d - target) / deriv
+    theta = max(math.radians(-80), min(math.radians(-10), theta))
+    lever_ang_deg = math.degrees(theta)
+
+    # Hip angle: map lever angle to leg kick
+    # theta ≈ -45° (retracted) → hip_ang = 0 (legs down)
+    # theta ≈ -10° (kicked forward) → hip_ang = LEG_ANGLE_MAX (legs back)
+    hip_ang = (theta - math.radians(-45)) / math.radians(35) * LEG_ANGLE_MAX
+    hip_ang = max(0, min(LEG_ANGLE_MAX, hip_ang))
+
+    # Lever pin 3D position
+    l_xz = L_pos(theta)
+    lx, lz = l_xz.x, l_xz.y
+    ly = 14.8  # y_rod
+
+    return {
+        "key_ang": key_ang,
+        "arbor_ang": arbor_ang,
+        "gw_ang": gw_ang,
+        "pa_ang": pa_ang,
+        "g2_ang": g2_ang,
+        "pb_ang": pb_ang,
+        "g3_ang": g3_ang,
+        "crank_pos": (cx, cy, cz),
+        "lever_ang": lever_ang_deg,
+        "lever_pos": (lx, ly, lz),
+        "hip_ang": hip_ang,
+    }
+
+def apply_frame(data):
+    # Gear train + key + barrel + mainspring: rotate around Y at their centers
+    for name, ang in [
+        ("Wind_Key", data["key_ang"]),
+        ("Arbor_A1", data["arbor_ang"]),
+        ("GreatWheel", data["gw_ang"]),
+        ("Pinion_A", data["pa_ang"]),
+        ("Gear_G2", data["g2_ang"]),
+        ("Pinion_B", data["pb_ang"]),
+        ("Gear_G3", data["g3_ang"]),
+        ("Barrel", data["arbor_ang"]),      # fixed to Arbor_A1
+        ("Mainspring", data["arbor_ang"]),  # fixed to barrel
+    ]:
+        center = CENTERS.get(name)
+        if center:
+            set_rot_around_center(name, center, rot_y(ang))
+
+    # Crank_Pin: rotate around Y at its center (which moves with Gear_G3)
+    cx, cy, cz = data["crank_pos"]
+    crank_center = App.Vector(cx, cy, cz)
+    set_rot_around_center("Crank_Pin", crank_center, rot_y(data["g3_ang"]))
+
+    # Connecting_Rod: position between crank pin and lever pin
+    lx, ly, lz = data["lever_pos"]
+    o = obj("Connecting_Rod")
+    if o:
+        mx = (cx + lx) / 2
+        my = (cy + ly) / 2
+        mz = (cz + lz) / 2
+        dx = lx - cx
+        dy = ly - cy
+        dz = lz - cz
+        length = math.sqrt(dx*dx + dy*dy + dz*dz)
+        if length > 0:
+            axis = App.Vector(dx, dy, dz).normalize()
+            rot = App.Rotation(App.Vector(0,0,1), axis)
+            o.Placement.Base = vec(mx, my, mz)
+            o.Placement.Rotation = rot
+
+    # Kick_Lever: rotates around Z at its Base (pivot)
+    set_rot_around_base("Kick_Lever", rot_z(data["lever_ang"]))
+
+    # Hip_Shaft: rotates around Y at hip center
+    set_rot_around_center("Hip_Shaft", HIP_CENTER, rot_y(-data["hip_ang"]))
+
+    # HindLeg_L/R: rotate around Y at their Base (already at correct position)
+    for name in ("HindLeg_L", "HindLeg_R"):
+        set_rot_around_base(name, rot_y(-data["hip_ang"]))
+
+    # Body_Lower, Body_Upper, Movement_Plate, etc. stay fixed (Base=(0,0,0), Rot=Identity)
+
+    get_doc().recompute()
+    Gui.updateGui()
+
+def run_animation():
+    doc = get_doc()
+    print(f"Opened: {doc.Name}")
+
+    v = Gui.activeDocument().activeView()
+    v.viewAxonometric()
+    Gui.runCommand("Std_ViewFitAll")
+    Gui.updateGui()
+
+    if EXPORT_GIF:
+        os.makedirs(GIF_DIR, exist_ok=True)
+
+    frame_time = 1.0 / FPS
+    print(f"Animating {FRAMES} frames @ {FPS} FPS")
+
+    for f in range(FRAMES):
+        t0 = time.time()
+        data = compute_frame(f)
+        apply_frame(data)
+
+        if EXPORT_GIF:
+            path = os.path.join(GIF_DIR, f"frame_{f:04d}.png")
+            v.saveImage(path, 960, 540, "White")
+
+        elapsed = time.time() - t0
+        sleep = max(0.0, frame_time - elapsed)
+        if sleep > 0:
+            time.sleep(sleep)
+
+    print("Done.")
+
+if __name__ == "__main__":
+    run_animation()

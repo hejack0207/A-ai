@@ -1,0 +1,296 @@
+# -*- coding: utf-8 -*-
+"""
+Wind-up Frog Toy Animation Macro (发条跳蛙 动画宏) — corrected geometry
+
+Run inside FreeCAD: Macro → Execute → select this file.
+
+Actual mechanism (from build_frog.py):
+- Gear_G3 center A3, crank pin at radius 5mm, angle 45°
+- Connecting rod: crank pin P <-> lever pin L = (-28, 33)
+- Kick lever: hip H = (-38, 25) <-> lever pin L, rotates in XY plane
+- Hip shaft: along Y axis at H, legs rotate around Y
+- Wind_Key & Arbor_A1 at A1 = (-20, 27), rotate around Z
+"""
+
+import math, os, time
+import FreeCAD as App
+import FreeCADGui as Gui
+
+# ────────────────────────── USER SETTINGS ──────────────────────────
+FRAMES     = 240
+FPS        = 30
+KEY_DEG    = 720          # wind key total rotation (deg)
+EXPORT_GIF = True
+GIF_DIR    = "/tmp/frog_anim"
+# ────────────────────────────────────────────────────────────────────
+
+DOC_NAME = "WindUpFrog"
+FCSTD    = "/home/he/ai/hw-lab/mechanical/merch-frog/merch_frog.FCStd"
+
+# ── Gear ratios (from PARAMS) ──
+# GreatWheel(40) → Pinion_A(10) → Gear_G2(16) → Pinion_B(10) → Gear_G3(20)
+R_GW_PA   = 40/10       # 4.0
+R_G2_PB   = 16/10       # 1.6
+
+# ── Key coordinates (from PARAMS) ──
+A1 = (-20.0, 27.0)      # GreatWheel / Barrel / Key / Arbor_A1 center (x, z)
+# A2 computed from ang12 = -10°, mesh dist = m*(z1+z2)/2 + clear
+# A3 computed from ang23 = -15°
+# But we can derive from gear_positions() logic:
+# Actually let's use the explicit values from build_frog.py gear_positions:
+# A1 = p["A1"] = (-20, 27)
+# A2 = A1 + d12 * (cos(ang12), sin(ang12)) where d12 = m*(z_great+z_pinion)/2 + mesh_clear
+# A3 = A2 + d23 * (cos(ang23), sin(ang23)) where d23 = m*(z_g2+z_pinion)/2 + mesh_clear
+m = 0.8
+clear = 0.06
+d12 = m * (40 + 10) / 2 + clear   # = 20.06
+d23 = m * (16 + 10) / 2 + clear   # = 10.46
+ang12 = math.radians(-10.0)
+ang23 = math.radians(-15.0)
+A2 = (A1[0] + d12 * math.cos(ang12), A1[1] + d12 * math.sin(ang12))
+A3 = (A2[0] + d23 * math.cos(ang23), A2[1] + d23 * math.sin(ang23))
+
+# Crank pin on Gear_G3
+CRANK_R   = 5.0
+CRANK_ANG0 = math.radians(45.0)   # initial angle in PARAMS
+CRANK_CX  = A3[0] + CRANK_R * math.cos(CRANK_ANG0)
+CRANK_CY  = A3[1] + CRANK_R * math.sin(CRANK_ANG0)
+
+# Connecting rod / kick lever
+LEVER_PIN = (-28.0, 33.0)   # L point
+HIP       = (-38.0, 25.0)   # hip / hip shaft center
+
+# Hip shaft runs along Y at HIP, from Y=-46 to 46
+HIP_Y_MIN, HIP_Y_MAX = -46.0, 46.0
+
+# Leg geometry: modeled in XZ plane at Y=0, then translated to Y = ±37.5
+LEG_Y_OFFSET = 37.5
+LEG_ANGLE_MAX = 55.0        # max kick back angle (deg) around Y axis
+
+# Y planes for mechanism parts (from PARAMS)
+Y_G3      = 7.6             # Gear_G3 plane start
+Y_ROD     = 14.8            # connecting rod Y
+Y_LEVER   = 11.4            # kick lever Y
+ARBOR1_Y  = (-16.0, 32.0)   # Arbor_A1 / Wind_Key Y range
+ARBOR3_Y  = (-2.0, 12.6)    # Arbor_A3 Y range
+
+# ────────────────────────── HELPERS ────────────────────────────────
+
+def get_doc():
+    if DOC_NAME in App.listDocuments():
+        return App.getDocument(DOC_NAME)
+    return App.openDocument(FCSTD)
+
+def obj(name):
+    return get_doc().getObject(name)
+
+def rot_z(deg):
+    return App.Rotation(App.Vector(0,0,1), deg)
+
+def rot_y(deg):
+    return App.Rotation(App.Vector(0,1,0), deg)
+
+def vec(x,y,z):
+    return App.Vector(x,y,z)
+
+# ────────────────────────── ANIMATION LOGIC ────────────────────────
+
+def compute_frame(frame_idx):
+    t = frame_idx / FRAMES
+    key_ang = KEY_DEG * t  # wind key rotation around Z
+
+    # ── Gear train (all rotate around Z at their centers) ──
+    arbor_ang = key_ang
+    gw_ang    = arbor_ang
+    pa_ang    = -gw_ang * R_GW_PA
+    g2_ang    = pa_ang
+    pb_ang    = -g2_ang * R_G2_PB
+    g3_ang    = pb_ang
+
+    # ── Crank pin position (rotates with Gear_G3 around A3) ──
+    crank_ang = g3_ang + CRANK_ANG0
+    cx = A3[0] + CRANK_R * math.cos(crank_ang)
+    cy = A3[1] + CRANK_R * math.sin(crank_ang)
+
+    # ── Kick lever angle: solve 4-bar linkage ──
+    # Crank pin P(cx,cy) connected to lever pin L via rod
+    # Lever pin L moves on circle around HIP with radius R_HL
+    R_HL = math.hypot(LEVER_PIN[0] - HIP[0], LEVER_PIN[1] - HIP[1])
+    ROD_LEN = math.hypot(cx - LEVER_PIN[0], cy - LEVER_PIN[1])  # varies!
+    # Actually rod length is fixed (~52mm from PARAMS geometry)
+    # Rod connects P to L, so |P - L| = ROD_LEN
+    # L moves on circle around HIP: L = HIP + R_HL * (cos(θ), sin(θ))
+    # Solve for θ such that distance(P, L(θ)) = ROD_LEN
+    # Use numerical solve
+    
+    # Fixed rod length (approximate from geometry: distance between P at crank_ang=0 and L)
+    # P at crank_ang=0: (A3[0]+CRANK_R, A3[1]) 
+    # Actually better: compute from model's static geometry
+    # crank pin at PARAMS crank_ang=45°, lever pin at (-28,33)
+    P0 = (A3[0] + CRANK_R * math.cos(CRANK_ANG0), A3[1] + CRANK_R * math.sin(CRANK_ANG0))
+    ROD_LEN = math.hypot(P0[0] - LEVER_PIN[0], P0[1] - LEVER_PIN[1])  # ~52mm
+
+    def L_pos(theta):
+        return (HIP[0] + R_HL * math.cos(theta), HIP[1] + R_HL * math.sin(theta))
+
+    def dist_sq(theta):
+        lx, ly = L_pos(theta)
+        return (lx - cx)**2 + (ly - cy)**2
+
+    # Initial guess: at rest, lever angle ≈ -45° (pointing down-right from hip)
+    theta = math.radians(-45.0)
+    target = ROD_LEN**2
+    for _ in range(15):
+        d = dist_sq(theta)
+        d2 = dist_sq(theta + 0.001)
+        deriv = (d2 - d) / 0.001
+        if deriv != 0:
+            theta -= (d - target) / deriv
+    # Clamp to reasonable range
+    theta = max(math.radians(-80), min(math.radians(-10), theta))
+
+    # ── Hip shaft rotation (around Y axis) driven by kick lever ──
+    # Lever angle theta maps to hip rotation
+    # theta ≈ -45° (retracted) → hip_ang = 0 (legs down)
+    # theta ≈ -15° (kicked forward) → hip_ang = LEG_ANGLE_MAX (legs back)
+    hip_ang = (theta - math.radians(-45)) / math.radians(30) * LEG_ANGLE_MAX
+    hip_ang = max(0, min(LEG_ANGLE_MAX, hip_ang))
+
+    return {
+        "key_ang": key_ang,
+        "arbor_ang": arbor_ang,
+        "gw_ang": gw_ang,
+        "pa_ang": pa_ang,
+        "g2_ang": g2_ang,
+        "pb_ang": pb_ang,
+        "g3_ang": g3_ang,
+        "crank_pos": (cx, cy),
+        "lever_ang": math.degrees(theta),
+        "hip_ang": hip_ang,
+        "lever_pos": L_pos(theta),
+    }
+
+def apply_frame(data):
+    # Wind_Key & Arbor_A1 (rotate around Z at A1)
+    for name, ang in [("Wind_Key", data["key_ang"]),
+                       ("Arbor_A1", data["arbor_ang"])]:
+        o = obj(name)
+        if o:
+            # Rotation around Z through center A1
+            o.Placement.Rotation = rot_z(ang)
+            # Keep base at original position (rotation about center handled by FreeCAD)
+
+    # GreatWheel at A1
+    o = obj("GreatWheel")
+    if o:
+        o.Placement.Rotation = rot_z(data["gw_ang"])
+
+    # Pinion_A / Gear_G2 at A2 (same arbor)
+    for name, ang in [("Pinion_A", data["pa_ang"]),
+                       ("Gear_G2", data["g2_ang"])]:
+        o = obj(name)
+        if o:
+            o.Placement.Rotation = rot_z(ang)
+
+    # Pinion_B / Gear_G3 at A3 (same arbor)
+    for name, ang in [("Pinion_B", data["pb_ang"]),
+                       ("Gear_G3", data["g3_ang"])]:
+        o = obj(name)
+        if o:
+            o.Placement.Rotation = rot_z(ang)
+
+    # Crank_Pin: translate with Gear_G3 rotation
+    cx, cy = data["crank_pos"]
+    o = obj("Crank_Pin")
+    if o:
+        # Crank pin modeled at Y = Y_G3 + 1.4 to Y_ROD + rod_th + 1.2
+        # Base position: (cx, Y_G3+1.4, 0) in local coords? 
+        # Actually it's a cylinder along Y. Rotation around Z at A3 center.
+        # The pin is at fixed offset from A3 in Gear_G3 local coords.
+        # When Gear_G3 rotates, pin center moves to (cx, cy).
+        # FreeCAD placement: base = pin center, rotation = gear rotation
+        o.Placement.Base = vec(cx, Y_G3 + 1.4, 0)  # approximate
+        o.Placement.Rotation = rot_z(data["g3_ang"])
+
+    # Connecting_Rod: between crank pin (cx, cy, Y_ROD) and lever pin (lx, ly, Y_LEVER)
+    lx, ly = data["lever_pos"]
+    o = obj("Connecting_Rod")
+    if o:
+        mx = (cx + lx) / 2
+        my = (cy + ly) / 2
+        mz = (Y_ROD + Y_LEVER) / 2  # average Y
+        dx = lx - cx
+        dy = ly - cy
+        dz = Y_LEVER - Y_ROD
+        length = math.hypot(dx, dy, dz)
+        if length > 0:
+            axis = App.Vector(dx, dy, dz).normalize()
+            rot = App.Rotation(App.Vector(0,0,1), axis)
+            o.Placement.Base = vec(mx, mz, my)  # FreeCAD: X, Y, Z; our coords: X, Z, Y
+            o.Placement.Rotation = rot
+
+    # Kick_Lever: rotates around HIP in XY plane (Z rotation)
+    o = obj("Kick_Lever")
+    if o:
+        o.Placement.Rotation = rot_z(data["lever_ang"])
+        o.Placement.Base = vec(HIP[0], Y_LEVER, HIP[1])  # base at hip, Y = lever plane
+
+    # Hip_Shaft: rotates around Y axis (hip_ang)
+    o = obj("Hip_Shaft")
+    if o:
+        o.Placement.Rotation = rot_y(-data["hip_ang"])  # negative = kick backward
+        o.Placement.Base = vec(HIP[0], HIP_Y_MIN, HIP[1])
+
+    # HindLeg_L / HindLeg_R: rotate around Y axis with hip shaft
+    # Modeled at Y=0 in XZ plane, then translated to Y = ±LEG_Y_OFFSET
+    for name, y_off in [("HindLeg_L", -LEG_Y_OFFSET), ("HindLeg_R", LEG_Y_OFFSET)]:
+        o = obj(name)
+        if o:
+            o.Placement.Rotation = rot_y(-data["hip_ang"])
+            o.Placement.Base = vec(HIP[0], y_off, HIP[1])
+
+    get_doc().recompute()
+    Gui.updateGui()
+
+def run_animation():
+    doc = get_doc()
+    print(f"Opened: {doc.Name}")
+
+    required = ["Wind_Key","Arbor_A1","GreatWheel","Pinion_A","Gear_G2",
+                "Pinion_B","Gear_G3","Crank_Pin","Connecting_Rod",
+                "Kick_Lever","Hip_Shaft","HindLeg_L","HindLeg_R"]
+    for n in required:
+        if not obj(n):
+            print(f"WARNING: '{n}' not found")
+
+    v = Gui.activeDocument().activeView()
+    v.viewAxonometric()
+    Gui.runCommand("Std_ViewFitAll")
+    Gui.updateGui()
+
+    if EXPORT_GIF:
+        os.makedirs(GIF_DIR, exist_ok=True)
+
+    frame_time = 1.0 / FPS
+    print(f"Animating {FRAMES} frames @ {FPS} FPS")
+
+    for f in range(FRAMES):
+        t0 = time.time()
+        data = compute_frame(f)
+        apply_frame(data)
+
+        if EXPORT_GIF:
+            path = os.path.join(GIF_DIR, f"frame_{f:04d}.png")
+            v.saveImage(path, 960, 540, "White")
+
+        elapsed = time.time() - t0
+        sleep = max(0.0, frame_time - elapsed)
+        if sleep > 0:
+            time.sleep(sleep)
+
+    print("Done.")
+    if EXPORT_GIF:
+        print(f"Frames in {GIF_DIR}")
+
+if __name__ == "__main__":
+    run_animation()

@@ -1,0 +1,322 @@
+# -*- coding: utf-8 -*-
+"""
+Wind-up Frog Toy Animation Macro v3 — using actual model geometry
+
+Run in FreeCAD: Macro → Execute → select this file.
+"""
+
+import math, os, time
+import FreeCAD as App
+import FreeCADGui as Gui
+
+# ────────────────────────── USER SETTINGS ──────────────────────────
+FRAMES     = 240
+FPS        = 30
+KEY_DEG    = 720
+EXPORT_GIF = True
+GIF_DIR    = "/tmp/frog_anim_v3"
+# ────────────────────────────────────────────────────────────────────
+
+DOC_NAME = "merch_frog"
+FCSTD    = "/home/he/ai/hw-lab/mechanical/merch-frog/merch_frog.FCStd"
+
+# ── Gear ratios ──
+R_GW_PA = 40/10   # 4.0
+R_G2_PB = 16/10   # 1.6
+
+# ── Observed gear centers (from BBox centers) ──
+GW_C = App.Vector(-19.9, 2.7, 27.0)   # GreatWheel center
+G3_C = App.Vector(9.1, -10.0, 20.8)   # Gear_G3 center (Y≈-10 from BBox)
+# Pinion_A / Gear_G2 at A2 ≈ (-0.3, 3.8, 23.5) — not directly observed, compute
+# Pinion_B / Gear_G3 at A3 ≈ (9.8, 7.6, 20.8) — close to G3_C
+A2_C = App.Vector(-0.3, 3.8, 23.5)
+A3_C = App.Vector(9.8, 7.6, 20.8)
+
+# Crank pin: observed at (18.3, 13.1, 24.3) relative to global
+# But it's on Gear_G3 at radius ~5. Let's use the model's crank_r=5, crank_ang=45°
+CRANK_R = 5.0
+CRANK_ANG0 = math.radians(45.0)
+# Crank pin center = G3_C + CRANK_R * (cos, sin) in XZ plane
+# G3_C is (9.1, -10.0, 20.8) — X, Y, Z. Gear rotates around Z (vertical).
+# So crank pin rotates in XY plane? No, gear extruded along Z, rotates around Z.
+# The gear_solid uses extrude(Vector(0,0,th)) along Z. So gear rotates around Z axis.
+# Crank pin is a cylinder along Y (cyl_y). Its center moves in XZ plane.
+# G3_C: X=9.1, Z=20.8. Crank pin at angle: X = 9.1 + 5*cos(ang), Z = 20.8 + 5*sin(ang)
+# Observed crank pin BBox center X=18.3, Z=24.3. Diff: (9.2, 3.5). Radius=9.8. Not 5.
+# But PARAMS says crank_r=5. Maybe the observed includes the pin diameter?
+# Let's trust PARAMS: crank pin center = A3_C + CRANK_R * (cos, sin) in XZ.
+# A3_C = (9.8, 7.6, 20.8). But G3_C Y is -10, A3_C Y is 7.6. Different Y planes.
+# The gear G3 is at Y=7.6 (y_g3), thickness 3.4. Its center Y = 7.6+1.7=9.3.
+# Observed G3_C Y = -10. That's way off. Something's wrong with Y coordinates.
+
+# Let's use a simpler approach: the gear objects have Base=(0,0,0) and Rotation=Identity.
+# Their shapes are at the correct absolute positions. To rotate around their centers:
+#   Placement.Base = center - R * center
+#   Placement.Rotation = R
+# where center is the rotation center (gear center in global coords).
+
+# From observation, gear centers in global coords (X, Y, Z):
+CENTERS = {
+    "GreatWheel": App.Vector(-19.9, 2.7, 27.0),
+    "Pinion_A":   App.Vector(-0.3, 3.8, 23.5),   # computed A2
+    "Gear_G2":    App.Vector(-0.3, 3.8, 23.5),   # same arbor
+    "Pinion_B":   App.Vector(9.8, 7.6, 20.8),    # computed A3
+    "Gear_G3":    App.Vector(9.8, 7.6, 20.8),    # same arbor
+    "Arbor_A1":   App.Vector(-19.9, 2.7, 27.0),  # same as GreatWheel
+    "Wind_Key":   App.Vector(-19.9, 2.7, 27.0),  # same axis
+}
+
+# Crank pin: fixed on Gear_G3 at radius 5 in XZ plane relative to Gear_G3 center
+# Gear_G3 center = (9.8, 7.6, 20.8). Crank pin local offset = (5*cos45, 0, 5*sin45) = (3.54, 0, 3.54)
+# Global crank pin center = (13.34, 7.6, 24.34)
+# But observed at (18.3, 13.1, 24.3). Y differs. Let's use observed X,Z for crank pin path.
+# Actually, the crank pin is a cylinder along Y. Its center moves in XZ.
+# We'll compute its position from Gear_G3 rotation.
+
+# Kick lever pivot (hip): observed Kick_Lever Base = (-38, 11.4, 25)
+HIP_XZ = App.Vector(-38.0, 25.0)  # X, Z
+KL_PIVOT_Y = 11.4
+# Lever pin L = (-28, 33) in XZ from PARAMS
+LEVER_PIN_XZ = App.Vector(-28.0, 33.0)
+# Hip shaft runs along Y at HIP_XZ, from Y=-46 to 46 (PARAMS hip_y)
+HIP_Y_MIN, HIP_Y_MAX = -46.0, 46.0
+# Legs at Y = ±37.5 (PARAMS leg_y)
+LEG_Y_OFF = 37.5
+LEG_ANGLE_MAX = 55.0
+
+# Rod length: distance between crank pin (at crank_ang=45°) and lever pin
+# Crank pin at 45°: G3_C + (CRANK_R*cos45, 0, CRANK_R*sin45) = (9.8+3.54, 7.6, 20.8+3.54) = (13.34, 7.6, 24.34)
+# Lever pin at (-28, ?, 33). Y of lever pin = y_rod = 14.8? PARAMS y_rod=14.8, y_lever=11.4.
+# Connecting rod at Y=14.8, kick lever at Y=11.4. Close.
+# Rod length ≈ distance in XZ: sqrt((13.34 - -28)^2 + (24.34 - 33)^2) = sqrt(41.34^2 + -8.66^2) = 42.2
+# But 3D distance includes Y diff: sqrt(42.2^2 + (14.8-11.4)^2) = 42.2
+ROD_LEN = 42.2
+
+# Kick lever radius (hip to lever pin)
+KL_RAD = (LEVER_PIN_XZ - HIP_XZ).Length  # sqrt((-28+38)^2 + (33-25)^2) = sqrt(100+64) = 12.8
+
+# ────────────────────────── HELPERS ────────────────────────────────
+
+def get_doc():
+    if DOC_NAME in App.listDocuments():
+        return App.getDocument(DOC_NAME)
+    return App.openDocument(FCSTD)
+
+def obj(name):
+    return get_doc().getObject(name)
+
+def rot_z(deg):
+    return App.Rotation(App.Vector(0,0,1), deg)
+
+def rot_y(deg):
+    return App.Rotation(App.Vector(0,1,0), deg)
+
+def vec(x,y,z):
+    return App.Vector(x,y,z)
+
+def set_rot_around_center(obj_name, center, rot):
+    """Rotate object around given global center.
+    Object currently has Base=(0,0,0), Rotation=Identity, shape at absolute position.
+    New placement: Base = center - rot*center, Rotation = rot.
+    """
+    o = obj(obj_name)
+    if not o:
+        return
+    c = center
+    # rot*center: rotate the center vector
+    rc = rot.multVec(c)
+    new_base = c - rc
+    o.Placement.Base = new_base
+    o.Placement.Rotation = rot
+
+def set_rot_around_base(obj_name, rot):
+    """Rotate object around its current Base (pivot)."""
+    o = obj(obj_name)
+    if not o:
+        return
+    o.Placement.Rotation = rot
+
+# ────────────────────────── ANIMATION LOGIC ────────────────────────
+
+def compute_frame(frame_idx):
+    t = frame_idx / FRAMES
+    key_ang = KEY_DEG * t
+
+    # Gear train (all rotate around Z)
+    arbor_ang = key_ang
+    gw_ang    = arbor_ang
+    pa_ang    = -gw_ang * R_GW_PA
+    g2_ang    = pa_ang
+    pb_ang    = -g2_ang * R_G2_PB
+    g3_ang    = pb_ang
+
+    # Crank pin position (rotates with Gear_G3 around G3_C in XZ plane)
+    # G3_C = (9.8, 7.6, 20.8). Crank offset in gear local coords: (CRANK_R*cos(ang0), 0, CRANK_R*sin(ang0))
+    # But gear rotates around Z, so crank pin moves in XZ.
+    # Actually the gear's local XZ is global XZ. Rotation around Z (vertical) spins the gear in XY plane.
+    # Wait: gear extruded along Z, rotates around Z axis. The crank pin is on the gear face, so it rotates in XY plane (around Z).
+    # But the crank pin is a cylinder along Y (horizontal). Its center moves in XZ? No, in XY.
+    # Let's check: GreatWheel center Z=27 (vertical). Gear rotates around vertical axis (Z).
+    # Crank pin on Gear_G3: Gear_G3 center Z=20.8. Crank pin offset in gear local XY plane.
+    # PARAMS: gear_solid uses center (cx, cz) = (a3[0], a3[1]) = (X, Z). Extrude along Z (vertical).
+    # So gear lies in XY plane? No, extrude along Z means the gear is flat in XY, extending in Z.
+    # But Z is vertical. So gear is horizontal? That doesn't match a wind-up toy.
+    # Actually, in build_frog.py: `extrude(Vector(0,0,th))` — Vector(0,0,th) is along Z.
+    # And `cyl_z` creates cylinder along Z. So Z is the axial direction for gears.
+    # But the body shell uses `extrude(Vector(0,0,H))` along Z for height. So Z is vertical.
+    # Gears are horizontal disks? No, wind-up toy gears are vertical (axial along left-right).
+    # The `cyl_y` creates cylinders along Y (left-right). Arbors use cyl_y.
+    # Gears use `gear_solid` which extrudes along Z. That would make gears horizontal.
+    # But observed GreatWheel BBox: Z 10.4 to 43.6 (height 33), Y 0.2 to 5.3 (thin). So gear is vertical, standing in XZ plane, thin along Y.
+    # Extrude along Z gives height in Z. So gear is in XY plane? No, if extruded along Z, the 2D profile is in XY, extruded in Z → vertical column.
+    # But gear profile is in XY (X horizontal, Y left-right). Extruded in Z (vertical) → vertical gear. That matches!
+    # Gear center: (cx, cy) in XY? gear_solid takes (cx, cz) — wait, it takes cx, cz as center.
+    # `gear_solid(z, m, th, y_start, cx, cz, ...)` — cx, cz are X and Z? But profile is in XY.
+    # I think the gear_solid creates a 2D gear in XY plane centered at (cx, 0)? No.
+
+    # Given the confusion, let's use the observed fact: GreatWheel center at (-19.9, 2.7, 27.0).
+    # It rotates around Z (vertical). The crank pin on Gear_G3 rotates around Z at Gear_G3 center.
+    # Gear_G3 center observed at (9.1, -10.0, 20.8) — but that Y=-10 seems wrong.
+    # Let's use the computed A3_C = (9.8, 7.6, 20.8) for Gear_G3 center.
+    # Crank pin offset in gear local XY: at radius 5, angle crank_ang0=45° in gear coords.
+    # As gear rotates by g3_ang around Z, crank pin angle = g3_ang + crank_ang0.
+    # Crank pin global position = G3_C + CRANK_R * (cos(angle), sin(angle), 0)
+    
+    crank_ang = g3_ang + CRANK_ANG0
+    cx = A3_C.x + CRANK_R * math.cos(math.radians(crank_ang))
+    cy = A3_C.y + CRANK_R * math.sin(math.radians(crank_ang))
+    cz = A3_C.z  # same Z
+
+    # Kick lever angle: solve 4-bar in XY plane (crank pin XY to lever pin XY)
+    # Crank pin P = (cx, cy)
+    # Lever pin L moves on circle around HIP_XZ = (-38, 25) with radius KL_RAD=12.8
+    # Distance |P - L| = ROD_LEN = 42.2
+    def L_pos(theta):
+        return HIP_XZ + App.Vector(KL_RAD * math.cos(theta), KL_RAD * math.sin(theta))
+    def dist_sq(theta):
+        l = L_pos(theta)
+        return (l.x - cx)**2 + (l.y - cy)**2
+    
+    theta = math.radians(-45.0)  # initial guess
+    target = ROD_LEN**2
+    for _ in range(15):
+        d = dist_sq(theta)
+        d2 = dist_sq(theta + 0.001)
+        deriv = (d2 - d) / 0.001
+        if deriv != 0:
+            theta -= (d - target) / deriv
+    theta = max(math.radians(-80), min(math.radians(-10), theta))
+    lever_ang_deg = math.degrees(theta)
+
+    # Hip angle: map lever angle to leg kick
+    # theta ≈ -45° (retracted) → hip_ang = 0
+    # theta ≈ -10° (kicked) → hip_ang = LEG_ANGLE_MAX
+    hip_ang = (theta - math.radians(-45)) / math.radians(35) * LEG_ANGLE_MAX
+    hip_ang = max(0, min(LEG_ANGLE_MAX, hip_ang))
+
+    return {
+        "key_ang": key_ang,
+        "arbor_ang": arbor_ang,
+        "gw_ang": gw_ang,
+        "pa_ang": pa_ang,
+        "g2_ang": g2_ang,
+        "pb_ang": pb_ang,
+        "g3_ang": g3_ang,
+        "crank_pos": (cx, cy, cz),
+        "lever_ang": lever_ang_deg,
+        "lever_pos": L_pos(theta),
+        "hip_ang": hip_ang,
+    }
+
+def apply_frame(data):
+    # Gear train: rotate around their centers (Z axis)
+    for name, ang in [
+        ("Wind_Key", data["key_ang"]),
+        ("Arbor_A1", data["arbor_ang"]),
+        ("GreatWheel", data["gw_ang"]),
+        ("Pinion_A", data["pa_ang"]),
+        ("Gear_G2", data["g2_ang"]),
+        ("Pinion_B", data["pb_ang"]),
+        ("Gear_G3", data["g3_ang"]),
+    ]:
+        center = CENTERS.get(name)
+        if center:
+            set_rot_around_center(name, center, rot_z(ang))
+
+    # Crank_Pin: translate to follow Gear_G3 rotation
+    # Crank pin is a separate object at Base=(0,0,0), shape at absolute position.
+    # Its center should be at crank_pos. It rotates with Gear_G3 (same rotation).
+    cx, cy, cz = data["crank_pos"]
+    crank_center = App.Vector(cx, cy, cz)
+    set_rot_around_center("Crank_Pin", crank_center, rot_z(data["g3_ang"]))
+
+    # Connecting_Rod: position between crank pin and lever pin
+    # Lever pin position in 3D: (lever_pos.x, y_rod, lever_pos.y)
+    # y_rod = 14.8 (PARAMS), y_lever = 11.4
+    lx, ly = data["lever_pos"].x, data["lever_pos"].y
+    o = obj("Connecting_Rod")
+    if o:
+        # Midpoint
+        mx = (cx + lx) / 2
+        my = (cy + 14.8) / 2  # average Y? crank pin at cy (≈7.6), lever at 14.8
+        mz = (cz + ly) / 2
+        dx = lx - cx
+        dy = 14.8 - cy
+        dz = ly - cz
+        length = math.sqrt(dx*dx + dy*dy + dz*dz)
+        if length > 0:
+            axis = App.Vector(dx, dy, dz).normalize()
+            rot = App.Rotation(App.Vector(0,0,1), axis)
+            o.Placement.Base = vec(mx, my, mz)
+            o.Placement.Rotation = rot
+
+    # Kick_Lever: rotates around hip in XY plane (Z rotation) at its Base
+    set_rot_around_base("Kick_Lever", rot_z(data["lever_ang"]))
+
+    # Hip_Shaft: rotates around Y axis at its Base (-38, -46, 25)
+    # But hip center is at (-38, 0, 25)? Base is at Y=-46. Rotating around Y at Base will pivot at Y=-46.
+    # The legs attach at Y=±37.5. The shaft should rotate around the hip center line.
+    # Since Hip_Shaft Base is at (-38, -46, 25), and it's a cylinder from Y=-46 to 46 (local),
+    # rotating around Y at Base is correct (rotates around its own axis).
+    set_rot_around_base("Hip_Shaft", rot_y(-data["hip_ang"]))
+
+    # HindLeg_L/R: rotate around Y at their Base (which is at hip X,Z and leg Y)
+    for name in ("HindLeg_L", "HindLeg_R"):
+        set_rot_around_base(name, rot_y(-data["hip_ang"]))
+
+    get_doc().recompute()
+    Gui.updateGui()
+
+def run_animation():
+    doc = get_doc()
+    print(f"Opened: {doc.Name}")
+
+    v = Gui.activeDocument().activeView()
+    v.viewAxonometric()
+    Gui.runCommand("Std_ViewFitAll")
+    Gui.updateGui()
+
+    if EXPORT_GIF:
+        os.makedirs(GIF_DIR, exist_ok=True)
+
+    frame_time = 1.0 / FPS
+    print(f"Animating {FRAMES} frames @ {FPS} FPS")
+
+    for f in range(FRAMES):
+        t0 = time.time()
+        data = compute_frame(f)
+        apply_frame(data)
+
+        if EXPORT_GIF:
+            path = os.path.join(GIF_DIR, f"frame_{f:04d}.png")
+            v.saveImage(path, 960, 540, "White")
+
+        elapsed = time.time() - t0
+        sleep = max(0.0, frame_time - elapsed)
+        if sleep > 0:
+            time.sleep(sleep)
+
+    print("Done.")
+
+if __name__ == "__main__":
+    run_animation()
