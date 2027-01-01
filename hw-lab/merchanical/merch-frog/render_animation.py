@@ -11,8 +11,8 @@ import Part
 # ────────────────────────── SETTINGS ──────────────────────────
 FRAMES     = 240
 KEY_DEG    = 720
-OUTPUT_DIR = "/home/he/ai/hw-lab/mechanical/merch-frog/anim_frames"
-FCSTD      = "/home/he/ai/hw-lab/mechanical/merch-frog/merch_frog.FCStd"
+OUTPUT_DIR = "/home/he/ai/hw-lab/merchanical/merch-frog/anim_frames"
+FCSTD      = "/home/he/ai/hw-lab/merchanical/merch-frog/merch_frog.FCStd"
 # ────────────────────────────────────────────────────────────────
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)

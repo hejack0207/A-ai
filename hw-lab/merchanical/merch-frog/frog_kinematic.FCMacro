@@ -14,7 +14,7 @@ import os
 # -----------------------------------------------------------------------------
 # Configuration
 # -----------------------------------------------------------------------------
-BASE_DIR = "/home/he/ai/hw-lab/mechanical/merch-frog"
+BASE_DIR = "/home/he/ai/hw-lab/merchanical/merch-frog"
 DOC_NAME = "WindUpFrog"
 EXPORT_FRAMES = False
 FRAME_DIR = "/tmp/frog_kinematic_anim"

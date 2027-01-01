@@ -3,7 +3,7 @@ import JointObject
 import UtilsAssembly
 from FreeCAD import Vector, Rotation, Placement
 
-doc = App.openDocument("/home/he/ai/hw-lab/mechanical/merch-frog/merch_frog.FCStd")
+doc = App.openDocument("/home/he/ai/hw-lab/merchanical/merch-frog/merch_frog.FCStd")
 print("Doc:", doc.Name)
 
 asm = doc.getObject("FrogAssembly")

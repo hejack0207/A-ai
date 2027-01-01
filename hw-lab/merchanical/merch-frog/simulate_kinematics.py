@@ -12,7 +12,7 @@ import math
 import os
 
 # Load the model
-BASE_DIR = "/home/he/ai/hw-lab/mechanical/merch-frog"
+BASE_DIR = "/home/he/ai/hw-lab/merchanical/merch-frog"
 doc = App.openDocument(os.path.join(BASE_DIR, "merch_frog.FCStd"))
 
 # -----------------------------------------------------------------------------

@@ -14,7 +14,7 @@ def create_static_assembly():
     """Create complete static assembly of the wind-up frog"""
     doc = App.ActiveDocument
     if not doc or doc.Name != "merch_frog":
-        doc = App.openDocument("/home/he/ai/hw-lab/mechanical/merch-frog/merch_frog.FCStd")
+        doc = App.openDocument("/home/he/ai/hw-lab/merchanical/merch-frog/merch_frog.FCStd")
     
     print("=== Creating Static Assembly ===")
     

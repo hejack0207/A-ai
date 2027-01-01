@@ -25,7 +25,7 @@ GIF_DIR    = "/tmp/frog_anim"
 # ────────────────────────────────────────────────────────────────────
 
 DOC_NAME = "WindUpFrog"
-FCSTD    = "/home/he/ai/hw-lab/mechanical/merch-frog/merch_frog.FCStd"
+FCSTD    = "/home/he/ai/hw-lab/merchanical/merch-frog/merch_frog.FCStd"
 
 # ── Gear ratios (from PARAMS) ──
 # GreatWheel(40) → Pinion_A(10) → Gear_G2(16) → Pinion_B(10) → Gear_G3(20)

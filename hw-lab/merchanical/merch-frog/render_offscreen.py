@@ -4,7 +4,7 @@ Headless animation renderer for wind-up frog toy using FreeCADCmd + Coin3D offsc
 
 Run with: freecadcmd render_offscreen.py
 
-Outputs: /home/he/ai/hw-lab/mechanical/merch-frog/anim_frames/frame_XXXX.png
+Outputs: /home/he/ai/hw-lab/merchanical/merch-frog/anim_frames/frame_XXXX.png
 Then use ffmpeg to create GIF.
 """
 
@@ -15,8 +15,8 @@ import Part
 # ────────────────────────── SETTINGS ──────────────────────────
 FRAMES     = 240
 KEY_DEG    = 720
-OUTPUT_DIR = "/home/he/ai/hw-lab/mechanical/merch-frog/anim_frames"
-FCSTD      = "/home/he/he/ai/hw-lab/mechanical/merch-frog/merch_frog.FCStd"
+OUTPUT_DIR = "/home/he/ai/hw-lab/merchanical/merch-frog/anim_frames"
+FCSTD      = "/home/he/ai/hw-lab/merchanical/merch-frog/merch_frog.FCStd"
 WIDTH      = 960
 HEIGHT     = 540
 # ────────────────────────────────────────────────────────────────

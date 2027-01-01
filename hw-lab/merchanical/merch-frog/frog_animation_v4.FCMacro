@@ -18,7 +18,7 @@ GIF_DIR    = "/tmp/frog_anim_v4"
 # ────────────────────────────────────────────────────────────────────
 
 DOC_NAME = "merch_frog"
-FCSTD    = "/home/he/ai/hw-lab/mechanical/merch-frog/merch_frog.FCStd"
+FCSTD    = "/home/he/ai/hw-lab/merchanical/merch-frog/merch_frog.FCStd"
 
 # ── Gear ratios ──
 R_GW_PA = 40/10   # 4.0

@@ -2,7 +2,7 @@
 
     import xmlrpc.client
     s = xmlrpc.client.ServerProxy("http://127.0.0.1:9875")
-    s.execute_code("exec(open('/home/he/ai/hw-lab/mechanical/merch-frog/preview_views.py').read())\\nrender_all()")
+    s.execute_code("exec(open('/home/he/ai/hw-lab/merchanical/merch-frog/preview_views.py').read())\\nrender_all()")
 
 Produces docs/preview_*.png. Does not modify the model file.
 """
@@ -11,7 +11,7 @@ import time
 import FreeCAD as App
 import FreeCADGui as Gui
 
-BASE = "/home/he/ai/hw-lab/mechanical/merch-frog"
+BASE = "/home/he/ai/hw-lab/merchanical/merch-frog"
 FCSTD = os.path.join(BASE, "merch_frog.FCStd")
 DOCS = os.path.join(BASE, "docs")
 

@@ -3,7 +3,7 @@
 Run inside FreeCAD (GUI, via freecad-mcp `execute_code`) or headless with
 `freecadcmd build_frog.py`:
 
-    exec(compile(open('/home/he/ai/hw-lab/mechanical/merch-frog/build_frog.py').read(),
+    exec(compile(open('/home/he/ai/hw-lab/merchanical/merch-frog/build_frog.py').read(),
                  'build_frog.py', 'exec'))
 
 All dimensions in millimetres.  Origin: body centre in XY, Z = 0 at the ground
@@ -36,7 +36,7 @@ from FreeCAD import Vector
 try:
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 except NameError:                                    # exec() without __file__
-    BASE_DIR = "/home/he/ai/hw-lab/mechanical/merch-frog"
+    BASE_DIR = "/home/he/ai/hw-lab/merchanical/merch-frog"
 
 DOC_NAME = "WindUpFrog"
 

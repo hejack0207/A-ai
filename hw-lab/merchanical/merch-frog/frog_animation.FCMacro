@@ -32,7 +32,7 @@ GIF_DIR    = "/tmp/frog_anim"
 # ────────────────────────────────────────────────────────────────────
 
 DOC_NAME = "merch_frog"
-FCSTD    = "/home/he/ai/hw-lab/mechanical/merch-frog/merch_frog.FCStd"
+FCSTD    = "/home/he/ai/hw-lab/merchanical/merch-frog/merch_frog.FCStd"
 
 # Gear ratios (from build_frog.py PARAMS)
 # GreatWheel(42) → Pinion_A(10) → Gear_G2(38) → Pinion_B(9) → Gear_G3(34)
